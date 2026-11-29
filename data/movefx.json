@@ -2016,15 +2016,16 @@
         "at": "front"
       },
       "projectile": {
-        "fx": "Rock_Piece_Rotating.None",
-        "fps": 20,
-        "scale": 2.2,
+        "fx": "Ancient_Power_Back.None",
+        "fps": 12,
+        "scale": 2.0,
         "loop": true,
         "speed": 260,
         "radius": 12,
         "count": 3,
         "spread": 0.3,
-        "life": 1.5
+        "life": 1.5,
+        "tint": "#c8b088"
       },
       "hit": {
         "fx": "Rock_Pieces.None",
@@ -2305,9 +2306,10 @@
       "range": 9999,
       "time": 0.8,
       "over": {
-        "fx": "Psycho_Shift_Charge.None",
-        "fps": 40,
-        "scale": 1.2
+        "fx": "Natural_Gift.None",
+        "fps": 20,
+        "scale": 1.6,
+        "tint": "#f8b0e0"
       },
       "under": {
         "fx": "Moonlight_Sparkles.None",
@@ -2919,7 +2921,8 @@
         "length": 360,
         "width": 1.4,
         "time": 0.6,
-        "frameDriven": true
+        "frameDriven": true,
+        "tint": "#c8e8ff"
       },
       "hit": {
         "fx": "Air_Slash_Slash.None",
@@ -3693,8 +3696,8 @@
       "anim": "Attack",
       "range": 300,
       "projectile": {
-        "fx": "Weather_Ball_Fire.None",
-        "fps": 20,
+        "fx": "Drought_Orb.None",
+        "fps": 16,
         "scale": 1.2,
         "loop": true,
         "speed": 330,
@@ -3704,9 +3707,8 @@
         "trail": {
           "fx": "Ember.None",
           "fps": 24,
-          "scale": 1,
-          "every": 0.04,
-          "jitter": 6
+          "scale": 0.8,
+          "every": 0.05
         }
       },
       "hit": {
@@ -7429,9 +7431,9 @@
       "range": 9999,
       "time": 0.1,
       "over": {
-        "fx": "Metal_Burst_Charge.None",
-        "fps": 24,
-        "scale": 1.3
+        "fx": "Force_Palm.None",
+        "fps": 20,
+        "scale": 1.2
       },
       "stance": {
         "cat": "Physical",
@@ -7554,6 +7556,11 @@
       "extra": {
         "desc": "A tailwind blows behind its team for 12 s: their Speed is doubled.",
         "descKo": "12초 동안 팀 뒤로 순풍이 분다: 스피드 2배."
+      },
+      "under": {
+        "fx": "Tailwind.Dir1",
+        "fps": 20,
+        "scale": 1.4
       }
     },
     "reflect": {
@@ -7666,9 +7673,9 @@
       "range": 9999,
       "time": 0.5,
       "over": {
-        "fx": "Sparkle_RSE.None",
+        "fx": "Wrap_White_Back.None",
         "fps": 20,
-        "scale": 1.8
+        "scale": 1.6
       },
       "under": {
         "fx": "Gust_Wind.None",
@@ -7686,9 +7693,15 @@
       "range": 9999,
       "time": 0.5,
       "over": {
-        "fx": "Metal_Burst_Charge.None",
-        "fps": 24,
-        "scale": 1.4
+        "fx": "Rock_Polish.None",
+        "fps": 20,
+        "scale": 1.4,
+        "tint": "#b0b8c8"
+      },
+      "under": {
+        "fx": "Stat_White_Ring.None",
+        "fps": 16,
+        "scale": 2.0
       }
     },
     "taunt": {
@@ -8131,16 +8144,17 @@
       "anim": "Shoot",
       "range": 270,
       "projectile": {
-        "fx": "Rock_Piece_Rotating.None",
-        "fps": 20,
-        "scale": 1.4,
+        "fx": "Barrage.None",
+        "fps": 12,
+        "scale": 1.3,
         "loop": true,
         "speed": 380,
         "radius": 12,
         "life": 0.9,
         "gap": 0.09,
         "spread": 0.15,
-        "spin": 10
+        "spin": 12,
+        "tint": "#a89070"
       },
       "hit": {
         "fx": "Rock_Smash.None",
@@ -8712,9 +8726,9 @@
       "count": 1,
       "radius": 36,
       "under": {
-        "fx": "Wave_Circle_Pink.Dir5",
+        "fx": "Circle_Purple_Out.None",
         "fps": 16,
-        "scale": 2.0
+        "scale": 2.4
       },
       "hit": {
         "fx": "Psycho_Shift_Hit.None",
@@ -9722,9 +9736,9 @@
       "anim": "Shoot",
       "range": 260,
       "projectile": {
-        "fx": "Scary_Face.None",
-        "fps": 20,
-        "scale": 1.3,
+        "fx": "Emote_Angry.None",
+        "fps": 12,
+        "scale": 1.8,
         "loop": true,
         "speed": 280,
         "radius": 14,
@@ -9823,13 +9837,14 @@
       "anim": "Shoot",
       "range": 260,
       "projectile": {
-        "fx": "Scary_Face.None",
-        "fps": 20,
-        "scale": 1.3,
+        "fx": "Mean_Look_RSE.None",
+        "fps": 12,
+        "scale": 1.4,
         "loop": true,
         "speed": 360,
         "radius": 14,
-        "life": 1.3
+        "life": 1.3,
+        "tint": "#f8e060"
       },
       "hit": {
         "fx": "Mean_Look.None",
@@ -10577,14 +10592,15 @@
       "range": 9999,
       "time": 0.4,
       "over": {
-        "fx": "Synthesis_Sparkle.None",
+        "fx": "Sharpen.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#78d850"
       },
       "under": {
-        "fx": "Ingrain.None",
-        "fps": 20,
-        "scale": 1.2
+        "fx": "Stat_Green_Ring.None",
+        "fps": 16,
+        "scale": 2.0
       },
       "extra": {
         "desc": "Attack and Sp. Atk +1 (+2 in sun).",
@@ -11615,7 +11631,9 @@
         "speed": 200,
         "radius": 14,
         "life": 1.3,
-        "wobble": 10
+        "wobble": 12,
+        "count": 4,
+        "spread": 0.5
       },
       "hit": {
         "fx": "Feather.Flip",
@@ -12085,7 +12103,8 @@
         "width": 1.3,
         "time": 0.45,
         "fps": 20,
-        "growTime": 0.06
+        "growTime": 0.06,
+        "tint": "#f8a060"
       },
       "hit": {
         "fx": "Swallow_Red.None",
@@ -13305,9 +13324,9 @@
       "anim": "SpAttack",
       "range": 280,
       "projectile": {
-        "fx": "Light_Ball_Pink.None",
-        "fps": 24,
-        "scale": 1.1,
+        "fx": "Psycho_Shift_Charge.None",
+        "fps": 30,
+        "scale": 0.8,
         "loop": true,
         "speed": 300,
         "radius": 13,
@@ -13487,13 +13506,13 @@
       "projectile": {
         "fx": "Acid_Purple.None",
         "fps": 20,
-        "scale": 1.4,
+        "scale": 1.1,
         "loop": true,
         "speed": 300,
         "radius": 13,
         "life": 1.2,
         "count": 3,
-        "spread": 0.2
+        "spread": 0.25
       },
       "hit": {
         "fx": "Acid_Purple.None",
@@ -14485,7 +14504,8 @@
         "length": 360,
         "width": 1.7,
         "time": 0.6,
-        "frameDriven": true
+        "frameDriven": true,
+        "tint": "#c89858"
       },
       "hit": {
         "fx": "Draco_Meteor_Explosion.None",
@@ -15115,7 +15135,8 @@
         "time": 0.25,
         "fps": 30,
         "tile": true,
-        "growTime": 0.03
+        "growTime": 0.03,
+        "tint": "#f8f080"
       },
       "hit": {
         "fx": "Spark.None",
@@ -15192,7 +15213,14 @@
         "radius": 12,
         "life": 1.0,
         "frames": 5,
-        "homing": 2
+        "homing": 2,
+        "trail": {
+          "fx": "Light_Ball_Green.None",
+          "fps": 24,
+          "scale": 0.4,
+          "every": 0.06,
+          "frames": 5
+        }
       },
       "hit": {
         "fx": "Absorb.None",
@@ -15210,14 +15238,13 @@
       "anim": "SpAttack",
       "range": 260,
       "projectile": {
-        "fx": "Light_Ball_Green.None",
+        "fx": "Natural_Gift.None",
         "fps": 24,
-        "scale": 1.0,
+        "scale": 0.9,
         "loop": true,
         "speed": 300,
         "radius": 12,
         "life": 1.1,
-        "frames": 5,
         "homing": 2,
         "gap": 0.1,
         "spread": 0.25,
@@ -15875,8 +15902,8 @@
       "anim": "SpAttack",
       "range": 280,
       "projectile": {
-        "fx": "Water_Spout_Drop.None",
-        "fps": 20,
+        "fx": "Wind_Bubbles.None",
+        "fps": 12,
         "scale": 1.8,
         "loop": true,
         "speed": 300,
@@ -15884,11 +15911,12 @@
         "life": 1.2,
         "homing": 1.6,
         "trail": {
-          "fx": "Bubbles_White.None",
+          "fx": "Bubbles_Blue.None",
           "fps": 24,
-          "scale": 0.7,
-          "every": 0.04
-        }
+          "scale": 0.6,
+          "every": 0.05
+        },
+        "tint": "#58c8c0"
       },
       "hit": {
         "fx": "Brine_Splashes.None",
@@ -15953,15 +15981,14 @@
       "anim": "Shoot",
       "range": 250,
       "projectile": {
-        "fx": "Light_Ball_Green.None",
-        "fps": 24,
-        "scale": 0.9,
+        "fx": "Seed_RSE.None",
+        "fps": 10,
+        "scale": 1.8,
         "loop": true,
         "speed": 300,
         "radius": 12,
         "life": 1.1,
-        "frames": 5,
-        "spin": 6,
+        "spin": 10,
         "trail": {
           "fx": "Worry_Seed_Seed.None",
           "fps": 20,
@@ -15984,14 +16011,15 @@
       "anim": "Shoot",
       "range": 260,
       "projectile": {
-        "fx": "Light_Ball_Pink.None",
-        "fps": 24,
-        "scale": 1.0,
+        "fx": "Me_First_Ball.None",
+        "fps": 16,
+        "scale": 1.2,
         "loop": true,
         "speed": 320,
         "radius": 12,
         "life": 1.0,
-        "frames": 5
+        "frames": 5,
+        "tint": "#f898d0"
       },
       "hit": {
         "fx": "Heart_Swap_Hit.None",
@@ -16029,10 +16057,10 @@
       "range": 9999,
       "time": 0.5,
       "over": {
-        "fx": "Psycho_Shift_Charge.None",
-        "fps": 24,
-        "scale": 1.2,
-        "alpha": 0.7
+        "fx": "Me_First_Rings.None",
+        "fps": 20,
+        "scale": 1.6,
+        "tint": "#f0a0f0"
       },
       "under": {
         "fx": "Wave_Circle_Pink.Dir5",
@@ -16261,13 +16289,16 @@
       "anim": "Shoot",
       "range": 250,
       "projectile": {
-        "fx": "Water_Spout_Drop.None",
-        "fps": 20,
-        "scale": 1.6,
+        "fx": "Hydro_Pump_RSE.Dir1",
+        "fps": 12,
+        "scale": 1.4,
         "loop": true,
         "speed": 300,
         "radius": 14,
-        "life": 1.1
+        "life": 1.1,
+        "dirRows": false,
+        "rotate": true,
+        "rotOffset": -90
       },
       "hit": {
         "fx": "Water_Spout_Splash.None",
@@ -16321,7 +16352,8 @@
         "time": 0.4,
         "fps": 24,
         "tile": true,
-        "growTime": 0.05
+        "growTime": 0.05,
+        "tint": "#f8c840"
       },
       "hit": {
         "fx": "Charge_Beam_Hit.None",
@@ -16411,7 +16443,8 @@
         "length": 360,
         "width": 1.9,
         "time": 0.6,
-        "frameDriven": true
+        "frameDriven": true,
+        "tint": "#a8b0c8"
       },
       "hit": {
         "fx": "Metal_Burst_Hit.None",
@@ -16453,11 +16486,10 @@
         "radius": 22,
         "life": 1.8,
         "trail": {
-          "fx": "Ember.None",
-          "fps": 24,
-          "scale": 1.2,
-          "every": 0.03,
-          "jitter": 14
+          "fx": "Fire_Spin_Front.None",
+          "fps": 20,
+          "scale": 0.6,
+          "every": 0.06
         }
       },
       "hit": {
@@ -16484,7 +16516,7 @@
       "projectile": {
         "fx": "Air_Slash_Slash.None",
         "fps": 20,
-        "scale": 1.1,
+        "scale": 1.0,
         "loop": true,
         "speed": 420,
         "radius": 12,
@@ -16492,7 +16524,8 @@
         "gap": 0.05,
         "spread": 0.35,
         "max": 3,
-        "factor": 0.4
+        "factor": 0.4,
+        "tint": "#d0f0ff"
       },
       "hit": {
         "fx": "Air_Slash_Particle.Flip",
@@ -16949,14 +16982,13 @@
       "anim": "Shoot",
       "range": 260,
       "projectile": {
-        "fx": "Light_Ball_Pink.None",
-        "fps": 24,
-        "scale": 1.0,
+        "fx": "Power_Swap.None",
+        "fps": 20,
+        "scale": 2.2,
         "loop": true,
         "speed": 320,
         "radius": 13,
-        "life": 1.1,
-        "frames": 5
+        "life": 1.1
       },
       "hit": {
         "fx": "Heart_Swap_Hit.None",
@@ -17073,14 +17105,13 @@
       "anim": "Shoot",
       "range": 260,
       "projectile": {
-        "fx": "Light_Ball_Green.None",
-        "fps": 24,
-        "scale": 1.0,
+        "fx": "Guard_Swap.None",
+        "fps": 20,
+        "scale": 2.2,
         "loop": true,
         "speed": 320,
         "radius": 13,
-        "life": 1.1,
-        "frames": 5
+        "life": 1.1
       },
       "hit": {
         "fx": "Heart_Swap_Hit.None",
@@ -17562,9 +17593,9 @@
       "count": 1,
       "radius": 28,
       "under": {
-        "fx": "Wave_Circle_Pink.Dir5",
+        "fx": "Circle_Small_Purple_In.None",
         "fps": 16,
-        "scale": 1.4
+        "scale": 2.0
       },
       "hit": {
         "fx": "Psycho_Shift_Hit.None",
@@ -17952,11 +17983,12 @@
         "radius": 13,
         "life": 1.1,
         "trail": {
-          "fx": "Bubbles_White.None",
-          "fps": 24,
+          "fx": "Ice_Shard_Hit_Sparkle.None",
+          "fps": 20,
           "scale": 0.6,
-          "every": 0.04
-        }
+          "every": 0.07
+        },
+        "tint": "#a8e8ff"
       },
       "hit": {
         "fx": "Ice_Shard_Hit_Sparkle.None",
@@ -18471,9 +18503,9 @@
       "anim": "Shoot",
       "range": 260,
       "projectile": {
-        "fx": "Captivate_Heart.None",
-        "fps": 20,
-        "scale": 1.3,
+        "fx": "Emote_Happy.None",
+        "fps": 12,
+        "scale": 1.8,
         "loop": true,
         "speed": 260,
         "radius": 13,
@@ -18796,9 +18828,10 @@
       "range": 9999,
       "time": 0.4,
       "over": {
-        "fx": "Gust_Wind.None",
-        "fps": 24,
-        "scale": 1.6
+        "fx": "Me_First_Rings.None",
+        "fps": 20,
+        "scale": 1.8,
+        "tint": "#f8f0a0"
       },
       "under": {
         "fx": "Wave_Circle_White.Dir5",
@@ -19281,13 +19314,18 @@
       "range": 9999,
       "time": 0.3,
       "over": {
-        "fx": "Synthesis_Sparkle.None",
-        "fps": 20,
-        "scale": 1.6
+        "fx": "Moonlight_Sparkles_2.None",
+        "fps": 16,
+        "scale": 2.0
       },
       "extra": {
         "desc": "Cures its burn, poison or paralysis.",
         "descKo": "화상·독·마비를 고친다."
+      },
+      "under": {
+        "fx": "Circle_Small_Blue_Out.None",
+        "fps": 16,
+        "scale": 2.4
       }
     },
     "embargo": {
@@ -19448,9 +19486,9 @@
         "at": "front"
       },
       "projectile": {
-        "fx": "Air_Slash_Slash.None",
-        "fps": 20,
-        "scale": 1.3,
+        "fx": "Psycho_Cut_Ranger.Dir2",
+        "fps": 14,
+        "scale": 1.4,
         "loop": true,
         "speed": 430,
         "radius": 13,
@@ -19458,7 +19496,10 @@
         "gap": 0.05,
         "spread": 0.3,
         "max": 3,
-        "factor": 0.4
+        "factor": 0.4,
+        "tint": "#e8f8ff",
+        "dirRows": false,
+        "rotate": true
       },
       "hit": {
         "fx": "Air_Slash_Particle.Flip",
@@ -19515,13 +19556,14 @@
       "anim": "Shoot",
       "range": 260,
       "projectile": {
-        "fx": "Acid_Purple.None",
-        "fps": 20,
+        "fx": "Sludge.None",
+        "fps": 12,
         "scale": 1.6,
         "loop": true,
         "speed": 260,
         "radius": 13,
-        "life": 1.1
+        "life": 1.1,
+        "tint": "#a060d0"
       },
       "hit": {
         "fx": "Smoke_Purple.None",
@@ -19538,9 +19580,9 @@
       "anim": "Shoot",
       "range": 260,
       "projectile": {
-        "fx": "Fire_Spin_Fireball.None",
-        "fps": 20,
-        "scale": 1.4,
+        "fx": "Weather_Ball_Fire_1.None",
+        "fps": 16,
+        "scale": 1.6,
         "loop": true,
         "speed": 300,
         "radius": 13,
@@ -20679,9 +20721,9 @@
       "anim": "Shoot",
       "range": 300,
       "projectile": {
-        "fx": "Feather.Flip",
+        "fx": "Arrow_Shot.Dir2",
         "fps": 20,
-        "scale": 1.4,
+        "scale": 1.2,
         "loop": true,
         "speed": 460,
         "radius": 11,
@@ -20689,7 +20731,10 @@
         "gap": 0.06,
         "spread": 0.12,
         "max": 3,
-        "factor": 0.34
+        "factor": 0.34,
+        "dirRows": false,
+        "rotate": true,
+        "rotOffset": -90
       },
       "hit": {
         "fx": "Hit_Super_Effective.None",
