@@ -2299,7 +2299,8 @@
       "hit": {
         "fx": "Light_Ball_Pink.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.6,
+        "frames": 7
       }
     },
     "darkvoid": {
@@ -5275,7 +5276,8 @@
       "hit": {
         "fx": "Light_Ball_Pink.None",
         "fps": 40,
-        "scale": 0.9
+        "scale": 0.9,
+        "frames": 7
       },
       "tint": "rgba(255,200,240,0.25)",
       "shake": 2,
