@@ -191,6 +191,9 @@ export class Fighter {
     if (k === 'spe' && sideOn(this.game, this.team, 'tailwind')) v *= 2;
     if (k === 'spe' && sideOn(this.game, this.team, 'swamp')) v *= 0.5; // Grass + Water Pledge
     if (k === 'spe' && ab(this, 'slushrush') && w === 'snowscape') v *= 2;
+    if (k === 'spe' && ab(this, 'surgesurfer') && terrainNow(this.game) === 'electric') v *= 2; // Surge Surfer
+    if (k === 'atk' && ab(this, 'gorillatactics')) v *= 1.5; // Gorilla Tactics
+    if (k === 'def' && ab(this, 'furcoat')) v *= 2; // Fur Coat
     if (k === 'def' && ab(this, 'grasspelt') && terrainNow(this.game) === 'grassy') v *= 1.5;
     if (k === 'spa' && ab(this, 'minus') && this.game.fighters?.some((o) => o !== this && !o.ko && o.team === this.team)) v *= 1.5;
     // Shields Down: below half HP Minior's core is exposed (faster and stronger, but fragile).
@@ -514,7 +517,9 @@ export class Fighter {
 
   /** Struggle time: no way to deal damage and nothing thrown for 5 s. */
   wantsStruggle(opp) {
-    return !this.lock && !this.encore && !!opp && this.cantHurt() && (this.game.fightTime || 0) - (this.lastAttackAt ?? this.enteredAt ?? 0) > 5 && this.distTo(opp) < 220;
+    // Also a safety net: blocked from attacking for 15 s (Imprison, Disable, immunities...), it struggles.
+    const idle = (this.game.fightTime || 0) - (this.lastAttackAt ?? this.enteredAt ?? 0);
+    return !this.lock && !this.encore && !!opp && (this.cantHurt() ? idle > 5 : idle > 15) && this.distTo(opp) < 220;
   }
 
   /** No skill that can deal damage (Counter / Mirror Coat only answer hits). */

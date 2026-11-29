@@ -43,7 +43,7 @@ export function startCast(game, c, t, id) {
   cast.release = () => {
     if (cast.released) return;
     cast.released = true;
-    c.cd[id] = move.cooldown * (c.mods?.cooldownMul ?? 1) * (def.extra?.cdMul ?? 1);
+    c.cd[id] = move.cooldown * (c.mods?.cooldownMul ?? 1) * (def.extra?.cdMul ?? 1) * (ab(c, 'gorillatactics') ? 1.25 : 1);
     game.onMoveUsed?.(c, id);
   };
   cast.finish = () => {

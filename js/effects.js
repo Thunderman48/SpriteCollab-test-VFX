@@ -49,6 +49,8 @@ export function moveType(f, m) {
   if (m.id === 'revelationdance') return f.types[0];
   if (m.type === 'Normal' && ab(f, 'pixilate')) return 'Fairy';
   if (m.type === 'Normal' && ab(f, 'refrigerate')) return 'Ice';
+  if (m.type === 'Normal' && ab(f, 'galvanize')) return 'Electric'; // Galvanize
+  if (m.id === 'ragingbull' && /^taurospaldea/.test(f.data?.key || '')) return { taurospaldeacombat: 'Fighting', taurospaldeablaze: 'Fire', taurospaldeaaqua: 'Water' }[f.data.key];
   if (m.flags?.includes('sound') && ab(f, 'liquidvoice')) return 'Water';
   return m.type;
 }
@@ -56,7 +58,7 @@ export function moveType(f, m) {
 /** Priority (faster wind-up): the move's own priority, or Gale Wings on Flying moves at full HP. */
 export const hasPriority = (f, m) =>
   m.priority > 0 ||
-  (m.id === 'grassyglide' && f.game?.terrain?.id === 'grassy') || (ab(f, 'triage') && (TRIAGE.includes(m.id) || !!m.heal || !!m.drain)) || (ab(f, 'galewings') && m.type === 'Flying' && f.hp >= f.maxHp) || (ab(f, 'prankster') && m.category === 'Status');
+  (m.id === 'grassyglide' && f.game?.terrain?.id === 'grassy') || (ab(f, 'triage') && (TRIAGE.includes(m.id) || !!m.heal || !!m.drain)) || (!!f.quickDrawRoll && m.category !== 'Status') || (ab(f, 'galewings') && m.type === 'Flying' && f.hp >= f.maxHp) || (ab(f, 'prankster') && m.category === 'Status');
 const TRIAGE = ['floralhealing', 'healpulse', 'wish', 'lifedew', 'junglehealing', 'synthesis', 'moonlight', 'morningsun', 'roost', 'recover', 'softboiled', 'milkdrink', 'shoreup', 'rest'];
 /** Grounded (not flying / Levitate): affected by terrain. */
 const grounded = (f) => f.smackT > 0 || f.game?.gravity?.t > 0 || (!(f.magnetT > 0) && !f.data.flying && !ab(f, 'levitate'));
@@ -187,6 +189,7 @@ export function statusBlock(game, f, id, source) {
   if (f.status) return 'has';
   if (f.statusImmune > 0) return 'immune';
   if (id === 'slp' && (game.fightTime || 0) < (game.uproarUntil || 0)) return 'immune'; // Uproar
+  if ((id === 'psn' || id === 'tox') && [f, ...allies(game, f)].some((o) => ab(o, 'pastelveil'))) return 'immune'; // Pastel Veil
   const types = f.types;
   if (id === 'brn' && types.includes('Fire')) return 'type';
   if (id === 'par' && (types.includes('Electric') || ab(f, 'limber'))) return 'type';
@@ -587,6 +590,16 @@ export function onEntry(game, f) {
   const foes = game.enemiesOf(f);
   f.enteredAt = game.fightTime || 0; // Fake Out works only right after entering
   f.usedMoves = new Set(); // Last Resort counts again
+  if (ab(f, 'curiousmedicine')) for (const o of allies(game, f)) if (Object.keys(o.boosts).length) {
+    ability(game, f);
+    o.boosts = {};
+    say(game, 'boostsCleared', { who: game.who(o) });
+  }
+  if (ab(f, 'screencleaner') && (game.sides || []).some((sd) => sd.reflect || sd.lightscreen || sd.auroraveil)) {
+    ability(game, f);
+    for (const sd of game.sides) for (const k of ['reflect', 'lightscreen', 'auroraveil']) delete sd[k];
+    say(game, 'screensCleared');
+  }
   if (ab(f, 'terashift') && !f.tera) {
     // Tera Shift: Terapagos shifts into its Terastal Form (its ability becomes Tera Shell).
     f.tera = true;
@@ -744,6 +757,7 @@ export function beforeCast(game, f, target, id) {
     f.castGap = 0.8;
     return false;
   }
+  f.quickDrawRoll = ab(f, 'quickdraw') && Math.random() < 0.3; // Quick Draw
   if (f.loveT > 0 && Math.random() < 0.5) {
     say(game, 'immobilizedLove', { who: game.who(f) });
     fxAt(game, MOVEFX.moves.attract?.hit, f, { dy: -14 });
@@ -1283,7 +1297,8 @@ export function damageMods(game, att, def, cast) {
     power = r >= 5 ? 120 : r >= 4 ? 100 : r >= 3 ? 80 : r >= 2 ? 60 : 40;
   }
   if (m.id === 'acrobatics' && (!att.item || att.itemSpent)) power *= 2;
-  if (m.id === 'hex' && (def.status || ab(def, 'comatose'))) power *= 2;
+  if ((m.id === 'hex' || m.id === 'infernalparade') && (def.status || ab(def, 'comatose'))) power *= 2;
+  if (type !== m.type && m.type === 'Normal' && ab(att, 'galvanize')) mul *= 1.2;
   if (m.id === 'ragefist') power = Math.min(350, 50 + 50 * (att.timesHit || 0));
   // Gyro Ball: stronger the slower the user is. Electro Ball: stronger the faster it is.
   if (m.id === 'gyroball') power = Math.max(1, Math.min(150, Math.floor((25 * def.statVal('spe')) / att.statVal('spe')) + 1));
@@ -1400,7 +1415,7 @@ export function damageMods(game, att, def, cast) {
   // Protosynthesis: in sun its best stat is ×1.3 (handled in statVal); Photon Geyser hits with its better attack.
   let offStat = m.offStat;
   let defStat = m.defStat;
-  if ((m.id === 'photongeyser' || m.id === 'terablast' || m.id === 'terastarstorm') && att.statVal('atk') > att.statVal('spa')) {
+  if (((m.id === 'photongeyser' || m.id === 'terablast' || m.id === 'terastarstorm') && att.statVal('atk') > att.statVal('spa')) || (m.id === 'shellsidearm' && att.statVal('atk') / def.statVal('def') > att.statVal('spa') / def.statVal('spd'))) {
     offStat = 'atk';
     defStat = 'def';
   }
@@ -1537,6 +1552,15 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
       if (tr === 'grassy') inflict(game, def, 'slp', att);
       else if (tr === 'misty') boost(game, def, { spa: -1 }, att);
       else if (tr === 'psychic') boost(game, def, { spe: -1 }, att);
+    }
+    if (m.id === 'eeriespell' && def.alive && def.lastMove && def.cd[def.lastMove] !== undefined) {
+      def.cd[def.lastMove] = Math.max(def.cd[def.lastMove], 0) + 3;
+      say(game, 'eerieSpelled', { who: game.who(def), move: DB.moves[def.lastMove].name });
+    }
+    if (m.id === 'ceaselessedge' && first) for (let i = 0; i < 2; i++) game.placeHazard?.(att, 'spikes', def.x + (Math.random() - 0.5) * 60, def.y + (Math.random() - 0.5) * 36);
+    if (m.id === 'triplearrows' && first && def.alive) {
+      if (chance(50 * sg)) boost(game, def, { def: -1 }, att);
+      if (chance(30 * sg)) flinch(game, def, att);
     }
     if (def.shellPop) {
       def.shellPop = false;
@@ -1682,7 +1706,7 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
         ability(game, def);
         confuse(game, att);
       }
-      if (ab(def, 'gooey')) {
+      if (ab(def, 'gooey') || ab(def, 'tanglinghair')) {
         ability(game, def);
         boost(game, att, { spe: -1 }, def);
       }
@@ -2613,7 +2637,7 @@ export function onKnockOut(game, killer, move = null, victim = null) {
     hurt(game, killer, 0.12, '#f8a858');
   }
   // Receiver: takes over the ability of a partner who fainted.
-  if (victim) for (const f of allies(game, victim)) if (ab(f, 'receiver') && !UNSUPPRESSED.includes(victim.ability)) {
+  if (victim) for (const f of allies(game, victim)) if ((ab(f, 'receiver') || ab(f, 'powerofalchemy')) && !UNSUPPRESSED.includes(victim.ability)) {
     ability(game, f);
     f.ability = victim.ability;
   }

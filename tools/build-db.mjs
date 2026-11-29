@@ -18,11 +18,16 @@ const toId = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 // Learnable moves: the species and its pre-evolutions.
 async function learnset(species) {
   const out = {};
-  let sp = Dex.species.get(species);
-  while (sp?.exists) {
-    Object.assign(out, (await Dex.learnsets.get(sp.id))?.learnset || {});
-    sp = sp.prevo ? Dex.species.get(sp.prevo) : null;
-  }
+  const s = Dex.species.get(species);
+  const walk = async (sp) => {
+    while (sp?.exists) {
+      Object.assign(out, (await Dex.learnsets.get(sp.id))?.learnset || {});
+      sp = sp.prevo ? Dex.species.get(sp.prevo) : null;
+    }
+  };
+  await walk(s);
+  // Formes that change from the base Pokémon (Rotom appliances, Megas...) also know its moves.
+  if (s.changesFrom || s.battleOnly || Object.keys(out).length < 10) await walk(Dex.species.get(s.baseSpecies));
   return out;
 }
 
@@ -98,7 +103,7 @@ for (const r of roster) {
     key: r.key,
     name: s.name,
     dex: s.num,
-    spriteId: String(s.num).padStart(4, '0'),
+    spriteId: String(s.num).padStart(4, '0') + (r.form ? `/${r.form}` : ''),
     types: s.types,
     baseStats: s.baseStats,
     bst: Object.values(s.baseStats).reduce((a, b) => a + b, 0),

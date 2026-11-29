@@ -13189,5 +13189,263 @@
     "target": "normal",
     "cooldown": 10,
     "shortDesc": "User becomes the same type as the target."
+  },
+  "shadowbone": {
+    "id": "shadowbone",
+    "name": "Shadow Bone",
+    "type": "Ghost",
+    "category": "Physical",
+    "power": 85,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "20% chance to lower the target's Defense by 1.",
+    "secondary": [
+      {
+        "chance": 20,
+        "boosts": {
+          "def": -1
+        }
+      }
+    ]
+  },
+  "shellsidearm": {
+    "id": "shellsidearm",
+    "name": "Shell Side Arm",
+    "type": "Poison",
+    "category": "Special",
+    "power": 90,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "20% psn. Physical+contact if it would be stronger.",
+    "secondary": [
+      {
+        "chance": 20,
+        "status": "psn"
+      }
+    ]
+  },
+  "eeriespell": {
+    "id": "eeriespell",
+    "name": "Eerie Spell",
+    "type": "Psychic",
+    "category": "Special",
+    "power": 80,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "Removes 3 PP from the target's last move.",
+    "secondary": [
+      {
+        "chance": 100
+      }
+    ],
+    "flags": [
+      "sound"
+    ]
+  },
+  "strangesteam": {
+    "id": "strangesteam",
+    "name": "Strange Steam",
+    "type": "Fairy",
+    "category": "Special",
+    "power": 90,
+    "accuracy": 95,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "20% chance to confuse the target.",
+    "secondary": [
+      {
+        "chance": 20,
+        "volatile": "confusion"
+      }
+    ]
+  },
+  "freezingglare": {
+    "id": "freezingglare",
+    "name": "Freezing Glare",
+    "type": "Psychic",
+    "category": "Special",
+    "power": 90,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "10% chance to freeze the target.",
+    "secondary": [
+      {
+        "chance": 10,
+        "status": "frz"
+      }
+    ]
+  },
+  "thunderouskick": {
+    "id": "thunderouskick",
+    "name": "Thunderous Kick",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 90,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "100% chance to lower the target's Defense by 1.",
+    "secondary": [
+      {
+        "chance": 100,
+        "boosts": {
+          "def": -1
+        }
+      }
+    ],
+    "flags": [
+      "contact"
+    ]
+  },
+  "fierywrath": {
+    "id": "fierywrath",
+    "name": "Fiery Wrath",
+    "type": "Dark",
+    "category": "Special",
+    "power": 90,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "cooldown": 4.5,
+    "shortDesc": "20% chance to make the foe(s) flinch.",
+    "secondary": [
+      {
+        "chance": 20,
+        "volatile": "flinch"
+      }
+    ]
+  },
+  "infernalparade": {
+    "id": "infernalparade",
+    "name": "Infernal Parade",
+    "type": "Ghost",
+    "category": "Special",
+    "power": 60,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "30% burn. 2× power if target is already statused.",
+    "secondary": [
+      {
+        "chance": 30,
+        "status": "brn"
+      }
+    ]
+  },
+  "ceaselessedge": {
+    "id": "ceaselessedge",
+    "name": "Ceaseless Edge",
+    "type": "Dark",
+    "category": "Physical",
+    "power": 65,
+    "accuracy": 90,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "Sets a layer of Spikes on the opposing side.",
+    "secondary": [
+      {
+        "chance": 100
+      }
+    ],
+    "flags": [
+      "contact",
+      "slicing"
+    ]
+  },
+  "bittermalice": {
+    "id": "bittermalice",
+    "name": "Bitter Malice",
+    "type": "Ghost",
+    "category": "Special",
+    "power": 75,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "100% chance to lower the target's Attack by 1.",
+    "secondary": [
+      {
+        "chance": 100,
+        "boosts": {
+          "atk": -1
+        }
+      }
+    ]
+  },
+  "shelter": {
+    "id": "shelter",
+    "name": "Shelter",
+    "type": "Steel",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 10,
+    "priority": 0,
+    "target": "self",
+    "cooldown": 15,
+    "shortDesc": "Raises the user's Defense by 2.",
+    "boosts": {
+      "def": 2
+    }
+  },
+  "triplearrows": {
+    "id": "triplearrows",
+    "name": "Triple Arrows",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 90,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "High crit. Target: 50% -1 Defense, 30% flinch.",
+    "secondary": [
+      {
+        "chance": 50,
+        "boosts": {
+          "def": -1
+        }
+      },
+      {
+        "chance": 30,
+        "volatile": "flinch"
+      }
+    ],
+    "critRatio": 2
   }
 }

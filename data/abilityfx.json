@@ -1344,5 +1344,55 @@
     "ko": "증기기관",
     "desc": "Hit by a Fire or Water move: Speed +6.",
     "descKo": "불꽃이나 물 기술에 맞으면 스피드 +6."
+  },
+  "surgesurfer": {
+    "ko": "서핑테일",
+    "desc": "On Electric Terrain its Speed doubles.",
+    "descKo": "일렉트릭필드에서 스피드가 2배가 된다."
+  },
+  "tanglinghair": {
+    "ko": "컬리헤어",
+    "desc": "A foe that touches it gets tangled: Speed −1.",
+    "descKo": "접촉한 상대의 스피드 −1."
+  },
+  "furcoat": {
+    "ko": "퍼코트",
+    "desc": "Thick fur: physical attacks deal half damage.",
+    "descKo": "두꺼운 털: 물리 공격의 데미지가 절반."
+  },
+  "galvanize": {
+    "ko": "일렉트릭스킨",
+    "desc": "Its Normal moves become Electric type and ×1.2.",
+    "descKo": "노말 기술이 전기 타입이 되고 위력 1.2배."
+  },
+  "powerofalchemy": {
+    "ko": "화학의힘",
+    "desc": "In 2vs2: takes over the ability of a partner that faints.",
+    "descKo": "2vs2: 쓰러진 동료의 특성을 이어받는다."
+  },
+  "pastelveil": {
+    "ko": "파스텔베일",
+    "desc": "It and its partner can't be poisoned.",
+    "descKo": "자신과 동료가 독 상태가 되지 않는다."
+  },
+  "quickdraw": {
+    "ko": "퀵드로",
+    "desc": "30% of its attacks wind up as fast as priority moves.",
+    "descKo": "공격의 30%가 우선도 기술처럼 빠르게 나간다."
+  },
+  "curiousmedicine": {
+    "ko": "기묘한약",
+    "desc": "On entry it resets its partner's stat changes.",
+    "descKo": "등장하면 동료의 능력 변화를 원래대로 되돌린다."
+  },
+  "screencleaner": {
+    "ko": "배리어프리",
+    "desc": "On entry it clears every Reflect, Light Screen and Aurora Veil.",
+    "descKo": "등장하면 양쪽의 리플렉터·빛의장막·오로라베일을 없앤다."
+  },
+  "gorillatactics": {
+    "ko": "무아지경",
+    "desc": "Attack ×1.5, but its moves recharge 25% slower.",
+    "descKo": "공격이 1.5배가 되지만 기술의 재사용 시간이 25% 늘어난다."
   }
 }

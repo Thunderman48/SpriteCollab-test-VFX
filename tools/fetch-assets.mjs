@@ -63,7 +63,7 @@ const credits = [];
 const tasks = [];
 
 for (const r of roster) {
-  const id = String(r.dex).padStart(4, '0');
+  const id = String(r.dex).padStart(4, '0') + (r.form ? `/${r.form}` : ''); // forms live in a sub-folder (e.g. 0026/0001 = Alolan Raichu)
   const xml = await get(`${SC}/sprite/${id}/AnimData.xml`, { text: true });
   if (!xml) continue;
   mkdirSync(join(root, `assets/sprites/${id}`), { recursive: true });
@@ -143,7 +143,7 @@ console.log(`Items: ${items.filter(Boolean).length}/${itemfx.items.length}`);
 // Manifest of what was actually downloaded, so the game never requests missing files.
 const manifest = { sprites: {}, portraits: {} };
 for (const r of roster) {
-  const id = String(r.dex).padStart(4, '0');
+  const id = String(r.dex).padStart(4, '0') + (r.form ? `/${r.form}` : ''); // forms live in a sub-folder (e.g. 0026/0001 = Alolan Raichu)
   const list = (d) => (existsSync(join(root, d)) ? readdirSync(join(root, d)).filter((f) => f.endsWith('.png')).sort() : []);
   manifest.sprites[id] = list(`assets/sprites/${id}`).map((f) => f.replace('-Anim.png', ''));
   manifest.portraits[id] = list(`assets/portraits/${id}`).map((f) => f.replace('.png', ''));
