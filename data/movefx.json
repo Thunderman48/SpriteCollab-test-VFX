@@ -658,8 +658,9 @@
       "hit": {
         "fx": "Cut.Dir8",
         "fps": 30,
-        "scale": 1.2,
-        "dirRows": true
+        "scale": 1.5,
+        "dirRows": true,
+        "tint": "#a080f8"
       },
       "hit2": {
         "fx": "Dragon_Pulse_Particle_Purple.Dir2",
@@ -1420,9 +1421,8 @@
       "lunge": 36,
       "hit": {
         "fx": "Bite.Dir8",
-        "fps": 14,
-        "scale": 1.3,
-        "dirRows": true
+        "fps": 20,
+        "scale": 1.6
       },
       "style": "clamp",
       "hold": 0.45
@@ -2463,6 +2463,11 @@
         "fps": 20,
         "scale": 1.2,
         "oy": -20
+      },
+      "under": {
+        "fx": "Wave_Circle_Blue.Dir5",
+        "fps": 16,
+        "scale": 2.4
       }
     },
     "sunnyday": {
@@ -6876,12 +6881,12 @@
       "hit": {
         "fx": "Megahorn_Front.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.5
       },
       "hit2": {
         "fx": "Absorb.None",
-        "fps": 24,
-        "scale": 1.4
+        "fps": 20,
+        "scale": 1.6
       }
     },
     "fellstinger": {
@@ -12093,8 +12098,7 @@
       "hit": {
         "fx": "Bite.Dir8",
         "fps": 20,
-        "scale": 1.4,
-        "dirRows": true
+        "scale": 1.8
       },
       "hit2": {
         "fx": "Hit_Super_Effective.None",
@@ -12405,8 +12409,8 @@
       "lunge": 38,
       "hit": {
         "fx": "Scratch.Dir1",
-        "fps": 24,
-        "scale": 1.2
+        "fps": 20,
+        "scale": 1.6
       },
       "style": "flurry",
       "randomHits": true,
@@ -12414,6 +12418,11 @@
       "extra": {
         "desc": "Rakes with claws, 2-5 times.",
         "descKo": "손톱으로 2~5번 할퀸다."
+      },
+      "hit2": {
+        "fx": "Fury_Swipes.None",
+        "fps": 20,
+        "scale": 1.4
       }
     },
     "furycutter": {
@@ -15232,8 +15241,10 @@
       "hitGap": 0.07,
       "hit": {
         "fx": "Hit_Neutral.None",
-        "fps": 24,
-        "scale": 1.1
+        "fps": 20,
+        "scale": 1.5,
+        "tint": "#f0d8b0",
+        "tintAmt": 0.6
       },
       "shake": 3,
       "extra": {
@@ -15293,7 +15304,9 @@
       "hit": {
         "fx": "Hit_Neutral.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.6,
+        "tint": "#f8f0d8",
+        "tintAmt": 0.5
       },
       "style": "slam",
       "hop": 14,
@@ -15647,12 +15660,17 @@
       "hit": {
         "fx": "Wood_Hammer_Sticks.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.6
       },
       "style": "basic",
       "extra": {
         "desc": "Pokes with a sharp branch.",
         "descKo": "뾰족한 나뭇가지로 찌른다."
+      },
+      "hit2": {
+        "fx": "Leaf_Storm_Hit.None",
+        "fps": 20,
+        "scale": 1.0
       }
     },
     "babydolleyes": {
@@ -18367,7 +18385,7 @@
       "hit": {
         "fx": "Torment.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.8
       },
       "extra": {
         "desc": "Torments the target for 6 s: it can't use the same skill twice in a row.",
@@ -18384,12 +18402,19 @@
       "hit": {
         "fx": "Night_Slash_Hit.None",
         "fps": 20,
-        "scale": 1.3
+        "scale": 1.6
       },
       "shake": 4,
       "extra": {
         "desc": "Swings its body around, hitting everything nearby.",
         "descKo": "몸을 휘둘러 주위의 모두를 공격한다."
+      },
+      "hit2": {
+        "fx": "Wide_Slash.Dir8",
+        "fps": 24,
+        "scale": 1.2,
+        "dirRows": true,
+        "tint": "#706070"
       }
     },
     "imprison": {
@@ -19253,9 +19278,10 @@
       "range": 9999,
       "time": 0.5,
       "over": {
-        "fx": "Natural_Gift_Sparkle.None",
+        "fx": "Natural_Gift.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.6,
+        "tint": "#f8d080"
       },
       "extra": {
         "desc": "Tea time! Every Pokémon on the field eats its berry.",
@@ -19628,13 +19654,18 @@
       "hit": {
         "fx": "Revenge.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 2.0
       },
       "style": "basic",
       "shake": 4,
       "extra": {
         "desc": "×2 if the user was hit in the last 2 s.",
         "descKo": "2초 안에 공격받았다면 위력 2배."
+      },
+      "hit2": {
+        "fx": "Mega_Background_Red.None",
+        "fps": 20,
+        "scale": 0.5
       }
     },
     "refresh": {
@@ -20176,13 +20207,20 @@
       "hit": {
         "fx": "Fangs_RSE.None",
         "fps": 20,
-        "scale": 1.5
+        "scale": 2.0
       },
       "style": "clamp",
       "hold": 0.3,
       "extra": {
         "desc": "Huge sharp fangs. 10% flinch.",
         "descKo": "날카로운 앞니. 10% 풀죽음."
+      },
+      "hit2": {
+        "fx": "Hit_Super_Effective.None",
+        "fps": 20,
+        "scale": 1.0,
+        "tint": "#f0e0c0",
+        "tintAmt": 0.6
       }
     },
     "steamroller": {
