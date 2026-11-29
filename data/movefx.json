@@ -3300,9 +3300,9 @@
       "radius": 30,
       "crash": 0.5,
       "land": {
-        "fx": "Head_Smash_Back.None",
-        "fps": 24,
-        "scale": 0.9
+        "fx": "Rock_Smash_Front.None",
+        "fps": 20,
+        "scale": 1.8
       },
       "ghostTint": "#f8a060",
       "shake": 7,
@@ -16653,10 +16653,10 @@
       "range": 70,
       "lunge": 48,
       "hit": {
-        "fx": "Head_Smash_Back.None",
-        "fps": 24,
-        "scale": 0.85,
-        "alpha": 0.85
+        "fx": "Iron_Head.None",
+        "fps": 20,
+        "scale": 1.3,
+        "tint": "#f0d8a8"
       },
       "style": "basic",
       "extra": {
@@ -17523,9 +17523,9 @@
         "descKo": "독침. 30% 독."
       },
       "hit2": {
-        "fx": "Poison_Trap_Spike.None",
+        "fx": "Smoke_Purple.None",
         "fps": 20,
-        "scale": 0.8
+        "scale": 0.9
       }
     },
     "sandattack": {
@@ -19231,9 +19231,10 @@
         "descKo": "긴 준비 동안 머리를 숙여 방어 +1, 그리고 돌진한다."
       },
       "hit2": {
-        "fx": "Head_Smash_Back.None",
-        "fps": 24,
-        "scale": 0.6
+        "fx": "Iron_Head.None",
+        "fps": 20,
+        "scale": 1.4,
+        "tint": "#e8c890"
       }
     },
     "pursuit": {
