@@ -546,6 +546,7 @@ export function tickFighter(game, f, dt) {
 export function onEntry(game, f) {
   const foes = game.enemiesOf(f);
   f.enteredAt = game.fightTime || 0; // Fake Out works only right after entering
+  f.usedMoves = new Set(); // Last Resort counts again
   if (ab(f, 'terashift') && !f.tera) {
     // Tera Shift: Terapagos shifts into its Terastal Form (its ability becomes Tera Shell).
     f.tera = true;
@@ -691,12 +692,21 @@ export function adjustDamage(game, att, def, dmg) {
 
 // ---------- casting ----------
 /** Paralysis may stop a cast; confusion may make it hit itself. Returns false if the cast is lost. */
+/** Last Resort: every other move has been used since it came in. */
+const lastResortReady = (f) => f.moves.every((x) => x === 'lastresort' || f.usedMoves?.has(x));
 export function beforeCast(game, f, target, id) {
   if (f.status?.id === 'par' && Math.random() < 0.2) {
     say(game, 'fullPara', { who: game.who(f) });
     float(game, f, t('stn_par'), '#f8e048');
     fxAt(game, MOVEFX.status.par, f);
     f.castGap = 0.8;
+    return false;
+  }
+  if (id === 'lastresort' && !lastResortReady(f)) {
+    say(game, 'lastResortFail', { who: game.who(f) });
+    float(game, f, t('failed'), '#c8c8c8');
+    f.cd[id] = 2;
+    f.castGap = 0.5;
     return false;
   }
   if (f.powderT > 0 && DB.moves[id]?.category !== 'Status' && moveType(f, DB.moves[id]) === 'Fire') {
@@ -751,6 +761,7 @@ export function wantsMove(game, f, id, foe) {
     if (id === 'auroraveil') return w === 'snowscape' && !sideOn(game, f.team, id);
     if (SIDE_TIME[id]) return !sideOn(game, f.team, id);
     if (id === 'sleeptalk') return f.status?.id === 'slp';
+    if (id === 'splash') return f.moves.every((x) => x === 'splash' || (f.cd[x] || 0) > 0); // only when it has nothing better to do
     if (id === 'charge') return !f.charged && f.moves.some((x) => DB.moves[x]?.type === 'Electric' && DB.moves[x].category !== 'Status');
     if (id === 'autotomize') return stageOf(f, 'spe') < 3;
     if (id === 'shoreup') return f.hp < f.maxHp * 0.6;
@@ -824,6 +835,7 @@ export function wantsMove(game, f, id, foe) {
     if (id === 'psychoshift') return !!f.status && !foe.status && !statusBlock(game, foe, f.status.id, f);
     if (id === 'spicyextract') return stageOf(foe, 'def') > -4 && foe.moves.every((x) => DB.moves[x]?.category !== 'Physical');
     if (id === 'teeterdance') return foe.confusedT <= 0 && f.distTo(foe) < 120;
+    if (id === 'smokescreen') return !(foe.inkT > 0);
     if (id === 'powder') return !(foe.powderT > 0) && foe.moves.some((x) => DB.moves[x]?.type === 'Fire' && DB.moves[x].category !== 'Status');
     if (id === 'spite') return !!foe.lastMove && (foe.cd[foe.lastMove] || 0) < 1;
     if (id === 'swagger' || id === 'flatter') return foe.confusedT <= 0;
@@ -840,6 +852,7 @@ export function wantsMove(game, f, id, foe) {
   if (effectiveness(type, scrappy || arrows ? foe.types.filter((x) => x !== (arrows ? 'Flying' : 'Ghost')) : foe.types) === 0) return false;
   if (!breaks(f) && immuneAbility(foe, type) && id !== 'thousandarrows') return false;
   if (id === 'solarbeam' && w === 'raindance') return Math.random() < 0.02;
+  if (id === 'lastresort') return lastResortReady(f);
   if (id === 'upperhand') return !!foe.cast && !foe.cast.released;
   if (OHKO.includes(id)) return !(ab(foe, 'sturdy') && !breaks(f)) && !(id === 'sheercold' && foe.types.includes('Ice'));
   if (id === 'fakeout' || id === 'firstimpression') return (game.fightTime || 0) - (f.enteredAt || 0) < 4;
@@ -1144,6 +1157,8 @@ export function damageMods(game, att, def, cast) {
     att.helpT = 0;
     mul *= 1.5;
   }
+  // Round: a duet — doubled right after its partner sang.
+  if (m.id === 'round' && game.lastRound && game.lastRound.team === att.team && game.lastRound.by !== att && (game.fightTime || 0) - game.lastRound.at < 2) power *= 2;
   if (m.id === 'storedpower') power = 20 + 20 * Object.values(att.boosts).reduce((n, b) => n + Math.max(0, b.n), 0);
   if (m.id === 'crushgrip') power = Math.max(1, Math.floor((120 * def.hp) / def.maxHp));
   if (m.id === 'weatherball' && weatherNow(game)) power *= 2;
@@ -1161,7 +1176,7 @@ export function damageMods(game, att, def, cast) {
   if (m.id === 'furycutter') power = Math.min(160, 40 * 2 ** ((att.streak?.id === 'furycutter' ? att.streak.n : 1) - 1));
   if (m.id === 'echoedvoice') power = Math.min(200, 40 * (att.streak?.id === 'echoedvoice' ? att.streak.n : 1));
   if (m.id === 'spitup') power = 100 * (att.spitStock || 1);
-  if (m.id === 'reversal') {
+  if (m.id === 'reversal' || m.id === 'flail') {
     const r = att.hp / att.maxHp;
     power = r <= 0.04 ? 200 : r <= 0.1 ? 150 : r <= 0.2 ? 100 : r <= 0.35 ? 80 : r <= 0.69 ? 40 : 20;
   }
@@ -1230,7 +1245,7 @@ export function damageMods(game, att, def, cast) {
     eff: defAb(att, def, 'terashell') && def.hp >= def.maxHp && eff > 0 && !typeless ? ((def.shellPop = true), 0.5) : scrappy || typeless ? eff : undefined,
     offFrom: m.id === 'foulplay' ? 'def' : null, // Foul Play uses the target's Attack
     // Seismic Toss: damage equal to the user's level. Ruination: 1/8 of the target's current HP.
-    fixed: OHKO.includes(m.id) ? Math.max(1, Math.ceil(def.hp)) : m.id === 'finalgambit' ? Math.max(1, Math.round(att.hp)) : m.id === 'seismictoss' || m.id === 'nightshade' ? LEVEL : m.id === 'ruination' || m.id === 'superfang' ? Math.max(1, Math.floor(def.hp / 8)) : m.id === 'comeuppance' ? Math.max(1, Math.round((att.lastHurtDmg || 0) * 1.5)) : 0,
+    fixed: m.id === 'dragonrage' ? 40 : OHKO.includes(m.id) ? Math.max(1, Math.ceil(def.hp)) : m.id === 'finalgambit' ? Math.max(1, Math.round(att.hp)) : m.id === 'seismictoss' || m.id === 'nightshade' ? LEVEL : m.id === 'ruination' || m.id === 'superfang' ? Math.max(1, Math.floor(def.hp / 8)) : m.id === 'comeuppance' ? Math.max(1, Math.round((att.lastHurtDmg || 0) * 1.5)) : 0,
     noCrit: defAb(att, def, 'shellarmor') || defAb(att, def, 'battlearmor'),
     critMul: ab(att, 'sniper') ? 2.25 : 1.5,
     noKnock: ab(def, 'stalwart'),
@@ -1377,6 +1392,10 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
     if (dmg > 0 && def.alive && ab(def, 'electromorphosis') && !def.charged) {
       ability(game, def);
       def.charged = true;
+    }
+    if ((m.id === 'mudslap' || (m.id === 'leaftornado' && chance(50 * sg))) && def.alive) {
+      def.inkT = 3; // can't aim well
+      say(game, 'blinded', { who: game.who(def) });
     }
     if (m.id === 'octazooka' && def.alive) {
       def.inkT = 4;
@@ -1591,6 +1610,10 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
         att._cantHurt = undefined;
         say(game, 'sketched', { who: game.who(att), move: DB.moves[id2].name });
       }
+    } else if (m.id === 'smokescreen') {
+      ok = true;
+      def.inkT = 3;
+      say(game, 'blinded', { who: game.who(def) });
     } else if (m.id === 'powder') {
       ok = !def.types.includes('Grass') && !ab(def, 'overcoat');
       if (ok) {
@@ -1692,6 +1715,8 @@ export function onMoveUsed(game, c, id) {
     }, null);
   }
   if (id === 'struggle') game.after(0.4, () => game.recoil(c, Math.ceil(c.maxHp * 0.025)), null);
+  (c.usedMoves ||= new Set()).add(id);
+  if (id === 'round') game.lastRound = { team: c.team, by: c, at: game.fightTime || 0 };
   if (id === 'electroshot' || id === 'meteorbeam') boost(game, c, { spa: 1 }, c);
   const xs = MOVEFX.moves[id]?.extra;
   if (xs?.afterBoost) game.after(0.6, () => c.alive && boost(game, c, xs.afterBoost, c), null);
@@ -1865,6 +1890,10 @@ export function selfMove(game, c, cast) {
   if (m.id === 'endure') {
     c.endureT = 0.8;
     return say(game, 'protectLog', { who: game.who(c) });
+  }
+  if (m.id === 'splash') {
+    game.addEffect(new FloatText('...', c.x, c.y - 26, '#c8c8c8'));
+    return say(game, 'nothingHappened');
   }
   if (m.id === 'helpinghand') {
     const mate = allies(game, c).find((o) => !o.commanding);

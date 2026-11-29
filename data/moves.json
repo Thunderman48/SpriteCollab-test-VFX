@@ -9649,5 +9649,551 @@
     "flags": [
       "contact"
     ]
+  },
+  "splash": {
+    "id": "splash",
+    "name": "Splash",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 40,
+    "priority": 0,
+    "target": "self",
+    "cooldown": 3.75,
+    "shortDesc": "No competitive use."
+  },
+  "flail": {
+    "id": "flail",
+    "name": "Flail",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "More power the less HP the user has left.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "tackle": {
+    "id": "tackle",
+    "name": "Tackle",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 35,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 1.29,
+    "shortDesc": "No additional effect.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "scratch": {
+    "id": "scratch",
+    "name": "Scratch",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 35,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 1.29,
+    "shortDesc": "No additional effect.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "pound": {
+    "id": "pound",
+    "name": "Pound",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 35,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 1.29,
+    "shortDesc": "No additional effect.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "ember": {
+    "id": "ember",
+    "name": "Ember",
+    "type": "Fire",
+    "category": "Special",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 25,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 1.8,
+    "shortDesc": "10% chance to burn the target.",
+    "secondary": [
+      {
+        "chance": 10,
+        "status": "brn"
+      }
+    ]
+  },
+  "watergun": {
+    "id": "watergun",
+    "name": "Water Gun",
+    "type": "Water",
+    "category": "Special",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 25,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 1.8,
+    "shortDesc": "No additional effect."
+  },
+  "vinewhip": {
+    "id": "vinewhip",
+    "name": "Vine Whip",
+    "type": "Grass",
+    "category": "Physical",
+    "power": 45,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 25,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 1.8,
+    "shortDesc": "No additional effect.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "thundershock": {
+    "id": "thundershock",
+    "name": "Thunder Shock",
+    "type": "Electric",
+    "category": "Special",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 30,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 1.5,
+    "shortDesc": "10% chance to paralyze the target.",
+    "secondary": [
+      {
+        "chance": 10,
+        "status": "par"
+      }
+    ]
+  },
+  "peck": {
+    "id": "peck",
+    "name": "Peck",
+    "type": "Flying",
+    "category": "Physical",
+    "power": 35,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 35,
+    "priority": 0,
+    "target": "any",
+    "cooldown": 1.29,
+    "shortDesc": "No additional effect.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "doublekick": {
+    "id": "doublekick",
+    "name": "Double Kick",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 30,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 30,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 1.5,
+    "shortDesc": "Hits 2 times in one turn.",
+    "multihit": 2,
+    "flags": [
+      "contact"
+    ]
+  },
+  "absorb": {
+    "id": "absorb",
+    "name": "Absorb",
+    "type": "Grass",
+    "category": "Special",
+    "power": 20,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 25,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 1.8,
+    "shortDesc": "User recovers 50% of the damage dealt.",
+    "drain": 0.5
+  },
+  "megadrain": {
+    "id": "megadrain",
+    "name": "Mega Drain",
+    "type": "Grass",
+    "category": "Special",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "User recovers 50% of the damage dealt.",
+    "drain": 0.5
+  },
+  "withdraw": {
+    "id": "withdraw",
+    "name": "Withdraw",
+    "type": "Water",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 40,
+    "priority": 0,
+    "target": "self",
+    "cooldown": 3.75,
+    "shortDesc": "Raises the user's Defense by 1.",
+    "boosts": {
+      "def": 1
+    }
+  },
+  "mudslap": {
+    "id": "mudslap",
+    "name": "Mud-Slap",
+    "type": "Ground",
+    "category": "Special",
+    "power": 20,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "100% chance to lower the target's accuracy by 1.",
+    "secondary": [
+      {
+        "chance": 100,
+        "boosts": {
+          "accuracy": -1
+        }
+      }
+    ]
+  },
+  "leaftornado": {
+    "id": "leaftornado",
+    "name": "Leaf Tornado",
+    "type": "Grass",
+    "category": "Special",
+    "power": 65,
+    "accuracy": 90,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "50% chance to lower the target's accuracy by 1.",
+    "secondary": [
+      {
+        "chance": 50,
+        "boosts": {
+          "accuracy": -1
+        }
+      }
+    ]
+  },
+  "leafage": {
+    "id": "leafage",
+    "name": "Leafage",
+    "type": "Grass",
+    "category": "Physical",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 40,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 1.13,
+    "shortDesc": "No additional effect."
+  },
+  "branchpoke": {
+    "id": "branchpoke",
+    "name": "Branch Poke",
+    "type": "Grass",
+    "category": "Physical",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 40,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 1.13,
+    "shortDesc": "No additional effect.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "babydolleyes": {
+    "id": "babydolleyes",
+    "name": "Baby-Doll Eyes",
+    "type": "Fairy",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 30,
+    "priority": 1,
+    "target": "normal",
+    "cooldown": 5,
+    "shortDesc": "Lowers the target's Attack by 1.",
+    "boosts": {
+      "atk": -1
+    }
+  },
+  "disarmingvoice": {
+    "id": "disarmingvoice",
+    "name": "Disarming Voice",
+    "type": "Fairy",
+    "category": "Special",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 15,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "cooldown": 3,
+    "shortDesc": "This move does not check accuracy. Hits foes.",
+    "flags": [
+      "sound"
+    ]
+  },
+  "sweetkiss": {
+    "id": "sweetkiss",
+    "name": "Sweet Kiss",
+    "type": "Fairy",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 75,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 15,
+    "shortDesc": "Causes the target to become confused.",
+    "volatile": "confusion"
+  },
+  "forcepalm": {
+    "id": "forcepalm",
+    "name": "Force Palm",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "30% chance to paralyze the target.",
+    "secondary": [
+      {
+        "chance": 30,
+        "status": "par"
+      }
+    ],
+    "flags": [
+      "contact"
+    ]
+  },
+  "lastresort": {
+    "id": "lastresort",
+    "name": "Last Resort",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 140,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "Fails unless each known move has been used.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "dragonrage": {
+    "id": "dragonrage",
+    "name": "Dragon Rage",
+    "type": "Dragon",
+    "category": "Special",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Deals 40 HP of damage to the target."
+  },
+  "astonish": {
+    "id": "astonish",
+    "name": "Astonish",
+    "type": "Ghost",
+    "category": "Physical",
+    "power": 30,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "30% chance to make the target flinch.",
+    "secondary": [
+      {
+        "chance": 30,
+        "volatile": "flinch"
+      }
+    ],
+    "flags": [
+      "contact"
+    ]
+  },
+  "faketears": {
+    "id": "faketears",
+    "name": "Fake Tears",
+    "type": "Dark",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 7.5,
+    "shortDesc": "Lowers the target's Sp. Def by 2.",
+    "boosts": {
+      "spd": -2
+    }
+  },
+  "acidarmor": {
+    "id": "acidarmor",
+    "name": "Acid Armor",
+    "type": "Poison",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 20,
+    "priority": 0,
+    "target": "self",
+    "cooldown": 7.5,
+    "shortDesc": "Raises the user's Defense by 2.",
+    "boosts": {
+      "def": 2
+    }
+  },
+  "round": {
+    "id": "round",
+    "name": "Round",
+    "type": "Normal",
+    "category": "Special",
+    "power": 60,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "Power doubles if others used Round this turn.",
+    "flags": [
+      "sound"
+    ]
+  },
+  "honeclaws": {
+    "id": "honeclaws",
+    "name": "Hone Claws",
+    "type": "Dark",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 15,
+    "priority": 0,
+    "target": "self",
+    "cooldown": 10,
+    "shortDesc": "Raises the user's Attack and accuracy by 1.",
+    "boosts": {
+      "atk": 1,
+      "accuracy": 1
+    }
+  },
+  "smokescreen": {
+    "id": "smokescreen",
+    "name": "Smokescreen",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 7.5,
+    "shortDesc": "Lowers the target's accuracy by 1.",
+    "boosts": {
+      "accuracy": -1
+    }
+  },
+  "volttackle": {
+    "id": "volttackle",
+    "name": "Volt Tackle",
+    "type": "Electric",
+    "category": "Physical",
+    "power": 120,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "Has 33% recoil. 10% chance to paralyze target.",
+    "secondary": [
+      {
+        "chance": 10,
+        "status": "par"
+      }
+    ],
+    "recoil": 0.33,
+    "flags": [
+      "contact"
+    ]
   }
 }
