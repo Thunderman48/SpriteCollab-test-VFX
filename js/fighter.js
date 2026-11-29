@@ -301,7 +301,7 @@ export class Fighter {
     if (this.hp <= 0) return this.faint();
     const berryAt = ab(this, 'gluttony') ? 0.75 : 0.5;
     const unnerved = this.game.enemiesOf?.(this).some((e) => ab(e, 'unnerve'));
-    if (this.mods.sitrus && !this.itemSpent && !unnerved && this.hp < this.maxHp * berryAt) {
+    if (this.mods.sitrus && !this.itemSpent && !unnerved && !(this.embargoT > 0) && this.hp < this.maxHp * berryAt) {
       const healed = this.heal(Math.round(this.maxHp * this.mods.sitrus * (ab(this, 'ripen') ? 2 : 1))); // Ripen doubles it
       this.useItem(t('sitrus', { who: this.game.who(this), item: `<span class="yellow">${itemName(this.item)}</span>`, n: healed }));
       if (ab(this, 'cheekpouch')) this.heal(this.maxHp / 3); // Cheek Pouch

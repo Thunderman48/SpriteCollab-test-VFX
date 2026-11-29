@@ -28,7 +28,10 @@ export const setHitMove = (m) => {
   hitMove = m;
 };
 const breaks = (att) => ab(att, 'moldbreaker') || ab(att, 'turboblaze') || ab(att, 'teravolt') || !!hitMove?.ignoreAbility;
-const STOMPS = ['stomp', 'bodyslam', 'heavyslam', 'heatcrash', 'dragonrush', 'flyingpress', 'steamroller'];
+const HP_TYPES = ['Fighting', 'Flying', 'Poison', 'Ground', 'Rock', 'Bug', 'Ghost', 'Steel', 'Fire', 'Water', 'Grass', 'Electric', 'Psychic', 'Ice', 'Dragon', 'Dark'];
+/** Hidden Power: a type of its own, fixed for each species. */
+export const hiddenPowerType = (f) => HP_TYPES[[...(f.data?.key || '')].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7) % HP_TYPES.length];
+const STOMPS = ['steamroller', 'stomp', 'bodyslam', 'heavyslam', 'heatcrash', 'dragonrush', 'flyingpress', 'steamroller'];
 const AREA = ['burst', 'targetArea', 'delayed'];
 const PLEDGES = ['grasspledge', 'waterpledge', 'firepledge'];
 const PLEDGE_FIELD = { 'firepledge+grasspledge': ['seaoffire', 'foe', 'seaOfFire'], 'firepledge+waterpledge': ['rainbow', 'own', 'rainbow'], 'grasspledge+waterpledge': ['swamp', 'foe', 'swamp'] };
@@ -41,6 +44,7 @@ export function moveType(f, m) {
   if (m.id === 'weatherball') return { sunnyday: 'Fire', raindance: 'Water', sandstorm: 'Rock', snowscape: 'Ice' }[weatherNow(f.game)] || 'Normal';
   if (m.id === 'aurawheel' && f.hangry) return 'Dark';
   if (m.id === 'terablast') return f.types[0];
+  if (m.id === 'hiddenpower') return hiddenPowerType(f);
   if (m.id === 'terrainpulse') return { electric: 'Electric', grassy: 'Grass', misty: 'Fairy', psychic: 'Psychic' }[f.game?.terrain?.id] || 'Normal'; // Tera Blast: the user's (Tera) type
   if (m.id === 'revelationdance') return f.types[0];
   if (m.type === 'Normal' && ab(f, 'pixilate')) return 'Fairy';
@@ -342,6 +346,12 @@ export function tickFighter(game, f, dt) {
   f.throatT = Math.max(0, (f.throatT || 0) - dt);
   f.loveT = Math.max(0, (f.loveT || 0) - dt);
   f.tormentT = Math.max(0, (f.tormentT || 0) - dt);
+  f.focusT = Math.max(0, (f.focusT || 0) - dt);
+  f.rageT = Math.max(0, (f.rageT || 0) - dt);
+  f.teleT = Math.max(0, (f.teleT || 0) - dt);
+  f.coatT = Math.max(0, (f.coatT || 0) - dt);
+  f.embargoT = Math.max(0, (f.embargoT || 0) - dt);
+  if (f.nightmare && f.status?.id !== 'slp') f.nightmare = false;
   f.imprisonT = Math.max(0, (f.imprisonT || 0) - dt);
   f.scentT = Math.max(0, (f.scentT || 0) - dt);
   f.lockOnT = Math.max(0, (f.lockOnT || 0) - dt);
@@ -473,6 +483,7 @@ export function tickFighter(game, f, dt) {
     hurt(game, f, 0.03, '#f88830');
     fxAt(game, MOVEFX.status.burnGround || MOVEFX.status.brn, f, { layer: 'under' });
   }
+  if (f.nightmare && perSecond && f.alive && !ab(f, 'magicguard')) hurt(game, f, 0.06, '#a058f8'); // Nightmare
   if (f.cursed && perSecond && f.alive) {
     hurt(game, f, 0.025, '#a058f8');
     fxAt(game, MOVEFX.status.curse, f, { dy: -20 });
@@ -778,7 +789,7 @@ export function beforeCast(game, f, target, id) {
 }
 
 /** Is the attacker allowed to land a hit through the defender's dodge? (No Guard) */
-export const noGuard = (att, def) => ab(att, 'noguard') || ab(def, 'noguard') || att?.lockOnT > 0 || def?.scentT > 0; // Sweet Scent: can't dodge // Lock-On: sure to hit
+export const noGuard = (att, def) => ab(att, 'noguard') || ab(def, 'noguard') || att?.lockOnT > 0 || def?.scentT > 0 || def?.teleT > 0; // Sweet Scent: can't dodge // Lock-On: sure to hit
 
 const SELF_BUFF = (m) => m.category === 'Status' && m.target === 'self' && m.boosts;
 // Healing skills (Moonlight / Synthesis heal by weather, so the data has no fixed fraction).
@@ -818,6 +829,14 @@ export function wantsMove(game, f, id, foe) {
     if (id === 'mirrormove' || id === 'copycat') return !!foe?.lastMove && (game.fightTime || 0) - (foe.lastMoveAt || 0) < 2 && !!MOVEFX.moves[foe.lastMove] && !['mirrormove', 'copycat', 'transform', 'sketch'].includes(foe.lastMove) && f.distTo(foe) < (MOVEFX.moves[foe.lastMove].range || 200);
     if (id === 'conversion') return !f.colorType;
     if (id === 'endure') return f.hp < f.maxHp * 0.3 && threatened(game, f);
+    if (id === 'laserfocus') return !(f.focusT > 0);
+    if (id === 'magiccoat') return game.enemiesOf(f).some((e) => e.cast && !e.cast.released && e.cast.move.category === 'Status' && MOVEFX.moves[e.cast.id]?.behavior !== 'self');
+    if (id === 'craftyshield') return [f, ...allies(game, f)].some((o) => game.enemiesOf(o).some((e) => e.cast && !e.cast.released && e.cast.move.category === 'Status' && MOVEFX.moves[e.cast.id]?.behavior !== 'self'));
+    if (id === 'refresh') return ['brn', 'psn', 'tox', 'par'].includes(f.status?.id);
+    if (id === 'mudsport') return !!foe && (game.fightTime || 0) > (game.mudSportUntil || 0) && foe.moves.some((x) => DB.moves[x]?.type === 'Electric' && DB.moves[x].category !== 'Status');
+    if (id === 'watersport') return !!foe && (game.fightTime || 0) > (game.waterSportUntil || 0) && foe.moves.some((x) => DB.moves[x]?.type === 'Fire' && DB.moves[x].category !== 'Status');
+    if (id === 'celebrate') return f.moves.every((x) => x === 'celebrate' || (f.cd[x] || 0) > 0);
+    if (id === 'aromaticmist') return allies(game, f).some((o) => stageOf(o, 'spd') < 3);
     if (id === 'imprison') return !(f.imprisonT > 0) && !!foe && foe.moves.some((x) => x !== 'imprison' && f.moves.includes(x));
     if (id === 'recycle') return !!f.item && f.itemSpent;
     if (id === 'afteryou') return allies(game, f).some((o) => Object.values(o.cd).some((v) => v > 1.5));
@@ -898,6 +917,12 @@ export function wantsMove(game, f, id, foe) {
     if (id === 'psychoshift') return !!f.status && !foe.status && !statusBlock(game, foe, f.status.id, f);
     if (id === 'spicyextract') return stageOf(foe, 'def') > -4 && foe.moves.every((x) => DB.moves[x]?.category !== 'Physical');
     if (id === 'teeterdance') return foe.confusedT <= 0 && f.distTo(foe) < 120;
+    if (id === 'telekinesis') return !(foe.teleT > 0);
+    if (id === 'embargo') return !!foe.item && !foe.itemSpent && !(foe.embargoT > 0);
+    if (id === 'nightmare') return foe.status?.id === 'slp' && !foe.nightmare;
+    if (id === 'venomdrench') return foe.status?.id === 'psn' || foe.status?.id === 'tox';
+    if (id === 'reflecttype') return foe.types.join() !== f.types.join() && Math.random() < 0.2;
+    if (id === 'flash') return !(foe.inkT > 0);
     if (id === 'torment') return !(foe.tormentT > 0);
     if (id === 'block') return (game.mode?.party || 1) > 1 && !(foe.trapT > 0);
     if (id === 'sweetscent') return foe.decoys > 0 || foe.minT > 0 || (f.distTo(foe) < 110 && !(foe.scentT > 0));
@@ -944,6 +969,8 @@ export function wantsMove(game, f, id, foe) {
   if (id === 'lastresort') return lastResortReady(f);
   if (id === 'endeavor') return foe.hp - f.hp > foe.maxHp * 0.25;
   if (id === 'steelbeam') return f.hp > f.maxHp * 0.55 || foe.hp < foe.maxHp * 0.3;
+  if (id === 'synchronoise') return foe.types.some((x) => f.types.includes(x));
+  if (id === 'wakeupslap') return foe.status?.id === 'slp' || Math.random() < 0.5;
   if (id === 'upperhand') return !!foe.cast && !foe.cast.released;
   if (OHKO.includes(id)) return !(ab(foe, 'sturdy') && !breaks(f)) && !(id === 'sheercold' && foe.types.includes('Ice'));
   if (id === 'fakeout' || id === 'firstimpression') return (game.fightTime || 0) - (f.enteredAt || 0) < 4;
@@ -1097,6 +1124,12 @@ function preHitInner(game, att, def, cast) {
       for (const k of ['reflect', 'lightscreen', 'auroraveil']) delete game.sides[def.team][k];
       say(game, 'screensBroke', { team: def.team + 1 });
     }
+    if (m.category === 'Status' && sideOn(game, def.team, 'craftyshield')) {
+      say(game, 'guarded', { who: game.who(def) });
+      return true;
+    }
+    if (m.id === 'synchronoise' && !def.types.some((x) => att.types.includes(x))) return nope();
+    if (def.teleT > 0 && m.category !== 'Status' && moveType(att, m) === 'Ground') return nope(); // lifted by Telekinesis
     if (m.category !== 'Status' && sideOn(game, def.team, 'quickguard') && hasPriority(att, m)) {
       say(game, 'guarded', { who: game.who(def) });
       return true;
@@ -1264,6 +1297,17 @@ export function damageMods(game, att, def, cast) {
   const eff = typeless ? 1 : effectiveness(type, scrappy ? def.types.filter((x) => x !== 'Ghost' && !(m.id === 'thousandarrows' && x === 'Flying')) : def.types);
   if (m.id === 'lastrespects') power = 50 + 50 * (game.parties?.[att.slot]?.members.filter((o) => o !== att && o.ko).length || 0);
   if (STOMPS.includes(m.id) && def.minT > 0) power *= 2;
+  if (m.id === 'return') power = 102;
+  if (m.id === 'revenge' && (game.fightTime || 0) - (att.lastHurtAt ?? -99) < 2) power *= 2;
+  if (m.id === 'wakeupslap' && def.status?.id === 'slp') power *= 2;
+  if (m.id === 'smellingsalts' && def.status?.id === 'par') power *= 2;
+  if (m.id === 'punishment') power = Math.min(200, 60 + 20 * Object.values(def.boosts).reduce((n, b) => n + Math.max(0, b.n), 0));
+  if (m.id === 'wringout') power = Math.max(1, Math.floor((120 * def.hp) / def.maxHp));
+  if (m.id === 'trumpcard') power = [40, 50, 60, 80, 200][Math.min(4, (att.trumpN || 1) - 1)];
+  if (m.id === 'magnitude') power = cast.magnitude || 70;
+  if (m.id === 'pursuit' && def.moving && Math.cos(def.facing - att.angleTo(def)) > 0.3) power *= 2; // running away
+  if (type === 'Electric' && (game.fightTime || 0) < (game.mudSportUntil || 0)) mul *= 0.33;
+  if (type === 'Fire' && (game.fightTime || 0) < (game.waterSportUntil || 0)) mul *= 0.33;
   if (m.id === 'terrainpulse' && terrainNow(game) && grounded(att)) power *= 2;
   if ((m.id === 'rollout' || m.id === 'iceball') && att.curled) power *= 2; // after Defense Curl // stomping a Minimized target
   if (m.category === 'Special' && allies(game, att).some((o) => ab(o, 'battery'))) mul *= 1.3; // Battery
@@ -1362,7 +1406,11 @@ export function damageMods(game, att, def, cast) {
   }
   if (x.punish && def.cast) mul *= x.punish; // Sucker Punch
   const stab = ab(att, 'protean') || ab(att, 'libero') || att.types.includes(type) ? (ab(att, 'adaptability') ? 2 : 1.5) : 1;
-  const critStage = m.willCrit || (ab(att, 'merciless') && (def.status?.id === 'psn' || def.status?.id === 'tox')) ? 3 : (m.critRatio ? m.critRatio - 1 : 0) + stageOf(att, 'crit') + (ab(att, 'superluck') ? 1 : 0);
+  if (att.focusT > 0 || cast.laser) {
+    cast.laser = true;
+    att.focusT = 0;
+  }
+  const critStage = cast.laser || m.willCrit || (ab(att, 'merciless') && (def.status?.id === 'psn' || def.status?.id === 'tox')) ? 3 : (m.critRatio ? m.critRatio - 1 : 0) + stageOf(att, 'crit') + (ab(att, 'superluck') ? 1 : 0);
   return {
     mul, power, stab, critStage, type,
     offStat, // Body Press attacks with Defense
@@ -1371,7 +1419,7 @@ export function damageMods(game, att, def, cast) {
     eff: m.id === 'flyingpress' ? effectiveness('Fighting', def.types) * effectiveness('Flying', def.types) : defAb(att, def, 'terashell') && def.hp >= def.maxHp && eff > 0 && !typeless ? ((def.shellPop = true), 0.5) : scrappy || typeless ? eff : undefined,
     offFrom: m.id === 'foulplay' ? 'def' : null, // Foul Play uses the target's Attack
     // Seismic Toss: damage equal to the user's level. Ruination: 1/8 of the target's current HP.
-    fixed: m.id === 'endeavor' ? Math.max(1, Math.ceil(def.hp - att.hp)) : m.id === 'dragonrage' ? 40 : OHKO.includes(m.id) ? Math.max(1, Math.ceil(def.hp)) : m.id === 'finalgambit' ? Math.max(1, Math.round(att.hp)) : m.id === 'seismictoss' || m.id === 'nightshade' ? LEVEL : m.id === 'ruination' || m.id === 'superfang' ? Math.max(1, Math.floor(def.hp / 8)) : m.id === 'comeuppance' ? Math.max(1, Math.round((att.lastHurtDmg || 0) * 1.5)) : 0,
+    fixed: m.id === 'sonicboom' ? 20 : m.id === 'psywave' ? Math.round(LEVEL * (0.5 + Math.random())) : m.id === 'naturesmadness' ? Math.max(1, Math.floor(def.hp / 2)) : m.id === 'endeavor' ? Math.max(1, Math.ceil(def.hp - att.hp)) : m.id === 'dragonrage' ? 40 : OHKO.includes(m.id) ? Math.max(1, Math.ceil(def.hp)) : m.id === 'finalgambit' ? Math.max(1, Math.round(att.hp)) : m.id === 'seismictoss' || m.id === 'nightshade' ? LEVEL : m.id === 'ruination' || m.id === 'superfang' ? Math.max(1, Math.floor(def.hp / 8)) : m.id === 'comeuppance' ? Math.max(1, Math.round((att.lastHurtDmg || 0) * 1.5)) : 0,
     noCrit: defAb(att, def, 'shellarmor') || defAb(att, def, 'battlearmor'),
     critMul: ab(att, 'sniper') ? 2.25 : 1.5,
     noKnock: ab(def, 'stalwart'),
@@ -1472,6 +1520,23 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
     if (m.id === 'throatchop' && def.alive) {
       def.throatT = 4;
       say(game, 'throatChopped', { who: game.who(def) });
+    }
+    if (def.rageT > 0 && dmg > 0 && def.alive && att !== def) boost(game, def, { atk: 1 }, def); // Rage
+    if (ab(def, 'steamengine') && ['Fire', 'Water'].includes(moveType(att, m)) && def.alive) {
+      ability(game, def);
+      boost(game, def, { spe: 6 }, def);
+    }
+    if ((m.id === 'wakeupslap' && def.status?.id === 'slp') || (m.id === 'smellingsalts' && def.status?.id === 'par')) cureStatus(game, def);
+    if (m.id === 'flameburst' && first) for (const o of allies(game, def)) if (o.distTo(def) < 80 && !ab(o, 'magicguard')) hurt(game, o, 0.06, '#f88830');
+    if (m.id === 'coreenforcer' && def.alive && (game.fightTime || 0) - (def.lastMoveAt ?? -99) < 3 && !UNSUPPRESSED.includes(def.ability)) {
+      def.gastroT = 10;
+      say(game, 'gastroLog', { who: game.who(def) });
+    }
+    if (m.id === 'secretpower' && def.alive && chance(30 * sg)) {
+      const tr = terrainNow(game);
+      if (tr === 'grassy') inflict(game, def, 'slp', att);
+      else if (tr === 'misty') boost(game, def, { spa: -1 }, att);
+      else if (tr === 'psychic') boost(game, def, { spe: -1 }, att);
     }
     if (def.shellPop) {
       def.shellPop = false;
@@ -1639,7 +1704,7 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
   // Status moves aimed at a foe (Will-O-Wisp, Thunder Wave, Toxic, Confuse Ray, Dark Void).
   if (m.category === 'Status' && first) {
     let ok = false;
-    if (ab(def, 'magicbounce') && att.alive && att !== def) {
+    if ((ab(def, 'magicbounce') || def.coatT > 0) && att.alive && att !== def) {
       // Bounced back at the user.
       ability(game, def);
       if (m.status) inflict(game, att, m.status, def);
@@ -1744,6 +1809,31 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
         att._cantHurt = undefined;
         say(game, 'sketched', { who: game.who(att), move: DB.moves[id2].name });
       }
+    } else if (m.id === 'telekinesis') {
+      ok = !(def.teleT > 0);
+      if (ok) {
+        def.teleT = 3;
+        say(game, 'lifted', { who: game.who(def) });
+      }
+    } else if (m.id === 'embargo') {
+      ok = !(def.embargoT > 0);
+      if (ok) {
+        def.embargoT = 5;
+        say(game, 'embargoed', { who: game.who(def) });
+      }
+    } else if (m.id === 'nightmare') {
+      ok = def.status?.id === 'slp' && !def.nightmare;
+      if (ok) {
+        def.nightmare = true;
+        say(game, 'nightmared', { who: game.who(def) });
+      }
+    } else if (m.id === 'venomdrench') {
+      ok = def.status?.id === 'psn' || def.status?.id === 'tox';
+      if (ok) boost(game, def, { atk: -1, spa: -1, spe: -1 }, att);
+    } else if (m.id === 'reflecttype') {
+      ok = true;
+      att.reflectTypes = [...def.types];
+      say(game, 'typeReflected', { who: game.who(att), foe: game.who(def) });
     } else if (m.id === 'torment') {
       ok = !(def.tormentT > 0);
       if (ok) {
@@ -1850,7 +1940,7 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
       game.clearAllHazards?.();
       for (const k of ['reflect', 'lightscreen', 'auroraveil', 'safeguard']) if (game.sides?.[def.team]) delete game.sides[def.team][k];
       say(game, 'defogged');
-    } else if (m.id === 'smokescreen' || m.id === 'sandattack') {
+    } else if (m.id === 'smokescreen' || m.id === 'sandattack' || m.id === 'flash') {
       ok = true;
       def.inkT = 3;
       say(game, 'blinded', { who: game.who(def) });
@@ -1945,6 +2035,17 @@ export function onMoveUsed(game, c, id) {
     const r = Math.random();
     c.presentPower = r < 0.4 ? 40 : r < 0.7 ? 80 : r < 0.8 ? 120 : 0; // 0 = it heals the target
   }
+  if (id === 'rage') c.rageT = 3;
+  if (id === 'skullbash') boost(game, c, { def: 1 }, c);
+  if (id === 'trumpcard') c.trumpN = (c.trumpN || 0) + 1;
+  if (id === 'magnitude') {
+    // Magnitude: rolls its strength when it goes off.
+    const r = Math.random();
+    const [n, pow] = r < 0.05 ? [4, 10] : r < 0.15 ? [5, 30] : r < 0.35 ? [6, 50] : r < 0.65 ? [7, 70] : r < 0.85 ? [8, 90] : r < 0.95 ? [9, 110] : [10, 150];
+    if (c.cast) c.cast.magnitude = pow;
+    say(game, 'magnitudeLog', { n });
+  }
+  if (id === 'vitalthrow') c.lockOnT = Math.max(c.lockOnT || 0, 1);
   if (id === 'shockwave' || id === 'falsesurrender') c.lockOnT = Math.max(c.lockOnT || 0, 1); // can't be dodged
   if (id === 'defensecurl') c.curled = true;
   if (id === 'uproar') {
@@ -2154,6 +2255,37 @@ export function selfMove(game, c, cast) {
   if (m.id === 'endure') {
     c.endureT = 0.8;
     return say(game, 'protectLog', { who: game.who(c) });
+  }
+  if (m.id === 'laserfocus') {
+    c.focusT = 4;
+    return say(game, 'focusing', { who: game.who(c) });
+  }
+  if (m.id === 'magiccoat') {
+    c.coatT = 1.2;
+    return say(game, 'coated', { who: game.who(c) });
+  }
+  if (m.id === 'craftyshield') {
+    game.sides ||= [{}, {}];
+    game.sides[c.team].craftyshield = 1.2;
+    return say(game, 'side_craftyshield', { team: c.team + 1 });
+  }
+  if (m.id === 'refresh') {
+    if (!['brn', 'psn', 'tox', 'par'].includes(c.status?.id)) return float(game, c, t('failed'), '#c8c8c8');
+    return cureStatus(game, c);
+  }
+  if (m.id === 'mudsport' || m.id === 'watersport') {
+    game[m.id === 'mudsport' ? 'mudSportUntil' : 'waterSportUntil'] = (game.fightTime || 0) + 5;
+    return say(game, m.id === 'mudsport' ? 'mudSport' : 'waterSport');
+  }
+  if (m.id === 'celebrate') {
+    game.addEffect(new FloatText('♪', c.x, c.y - 26, '#f8e048'));
+    return say(game, 'celebrateLog');
+  }
+  if (m.id === 'aromaticmist') {
+    const mates = allies(game, c);
+    if (!mates.length) return float(game, c, t('failed'), '#c8c8c8');
+    for (const f of mates) boost(game, f, { spd: 1 }, c);
+    return;
   }
   if (m.id === 'imprison') {
     c.imprisonT = 10;

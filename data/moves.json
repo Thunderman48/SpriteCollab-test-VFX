@@ -12263,5 +12263,931 @@
     "flags": [
       "contact"
     ]
+  },
+  "return": {
+    "id": "return",
+    "name": "Return",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "Max 102 power at maximum Happiness.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "hiddenpower": {
+    "id": "hiddenpower",
+    "name": "Hidden Power",
+    "type": "Normal",
+    "category": "Special",
+    "power": 60,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "Varies in type based on the user's IVs."
+  },
+  "secretpower": {
+    "id": "secretpower",
+    "name": "Secret Power",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 70,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "Effect varies with terrain. (30% paralysis chance)",
+    "secondary": [
+      {
+        "chance": 30,
+        "status": "par"
+      }
+    ]
+  },
+  "captivate": {
+    "id": "captivate",
+    "name": "Captivate",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "cooldown": 7.5,
+    "shortDesc": "Lowers the foe(s) Sp. Atk by 2 if opposite gender.",
+    "boosts": {
+      "spa": -2
+    }
+  },
+  "flash": {
+    "id": "flash",
+    "name": "Flash",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 7.5,
+    "shortDesc": "Lowers the target's accuracy by 1.",
+    "boosts": {
+      "accuracy": -1
+    }
+  },
+  "signalbeam": {
+    "id": "signalbeam",
+    "name": "Signal Beam",
+    "type": "Bug",
+    "category": "Special",
+    "power": 75,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "10% chance to confuse the target.",
+    "secondary": [
+      {
+        "chance": 10,
+        "volatile": "confusion"
+      }
+    ]
+  },
+  "laserfocus": {
+    "id": "laserfocus",
+    "name": "Laser Focus",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 30,
+    "priority": 0,
+    "target": "self",
+    "cooldown": 5,
+    "shortDesc": "Until the end of the next turn, user's moves crit.",
+    "volatile": "laserfocus"
+  },
+  "rage": {
+    "id": "rage",
+    "name": "Rage",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 20,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "Raises the user's Attack by 1 if hit during use.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "telekinesis": {
+    "id": "telekinesis",
+    "name": "Telekinesis",
+    "type": "Psychic",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 10,
+    "shortDesc": "For 3 turns, target floats but moves can't miss it.",
+    "volatile": "telekinesis"
+  },
+  "magiccoat": {
+    "id": "magiccoat",
+    "name": "Magic Coat",
+    "type": "Psychic",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 15,
+    "priority": 4,
+    "target": "self",
+    "cooldown": 10,
+    "shortDesc": "Bounces back certain non-damaging moves.",
+    "volatile": "magiccoat"
+  },
+  "skullbash": {
+    "id": "skullbash",
+    "name": "Skull Bash",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 130,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Raises user's Defense by 1 on turn 1. Hits turn 2.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "pursuit": {
+    "id": "pursuit",
+    "name": "Pursuit",
+    "type": "Dark",
+    "category": "Physical",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "If a foe is switching out, hits it at 2× power.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "revenge": {
+    "id": "revenge",
+    "name": "Revenge",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": -4,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Power doubles if user is damaged by the target.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "refresh": {
+    "id": "refresh",
+    "name": "Refresh",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 20,
+    "priority": 0,
+    "target": "self",
+    "cooldown": 7.5,
+    "shortDesc": "User cures its burn, poison, or paralysis."
+  },
+  "embargo": {
+    "id": "embargo",
+    "name": "Embargo",
+    "type": "Dark",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 10,
+    "shortDesc": "For 5 turns, the target's item has no effect.",
+    "volatile": "embargo"
+  },
+  "nightmare": {
+    "id": "nightmare",
+    "name": "Nightmare",
+    "type": "Ghost",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 10,
+    "shortDesc": "A sleeping target is hurt by 1/4 max HP per turn.",
+    "volatile": "nightmare"
+  },
+  "mudsport": {
+    "id": "mudsport",
+    "name": "Mud Sport",
+    "type": "Ground",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 15,
+    "priority": 0,
+    "target": "all",
+    "cooldown": 10,
+    "shortDesc": "For 5 turns, Electric-type attacks have 1/3 power."
+  },
+  "watersport": {
+    "id": "watersport",
+    "name": "Water Sport",
+    "type": "Water",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 15,
+    "priority": 0,
+    "target": "all",
+    "cooldown": 10,
+    "shortDesc": "For 5 turns, Fire-type attacks have 1/3 power."
+  },
+  "submission": {
+    "id": "submission",
+    "name": "Submission",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 80,
+    "accuracy": 80,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "Has 1/4 recoil.",
+    "recoil": 0.25,
+    "flags": [
+      "contact"
+    ]
+  },
+  "psywave": {
+    "id": "psywave",
+    "name": "Psywave",
+    "type": "Psychic",
+    "category": "Special",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "Random damage equal to 0.5×-1.5× user's level."
+  },
+  "razorwind": {
+    "id": "razorwind",
+    "name": "Razor Wind",
+    "type": "Normal",
+    "category": "Special",
+    "power": 80,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "cooldown": 4.5,
+    "shortDesc": "Charges, then hits foe(s) turn 2. High crit ratio.",
+    "critRatio": 2
+  },
+  "chipaway": {
+    "id": "chipaway",
+    "name": "Chip Away",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 70,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "Ignores the target's stat stage changes.",
+    "ignoreStages": true,
+    "flags": [
+      "contact"
+    ]
+  },
+  "barrier": {
+    "id": "barrier",
+    "name": "Barrier",
+    "type": "Psychic",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 20,
+    "priority": 0,
+    "target": "self",
+    "cooldown": 7.5,
+    "shortDesc": "Raises the user's Defense by 2.",
+    "boosts": {
+      "def": 2
+    }
+  },
+  "venomdrench": {
+    "id": "venomdrench",
+    "name": "Venom Drench",
+    "type": "Poison",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "cooldown": 7.5,
+    "shortDesc": "Lowers Atk/Sp. Atk/Speed of poisoned foes by 1."
+  },
+  "flameburst": {
+    "id": "flameburst",
+    "name": "Flame Burst",
+    "type": "Fire",
+    "category": "Special",
+    "power": 70,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "Damages Pokemon next to the target as well."
+  },
+  "wakeupslap": {
+    "id": "wakeupslap",
+    "name": "Wake-Up Slap",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 70,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Power doubles if target is asleep, and wakes it.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "smellingsalts": {
+    "id": "smellingsalts",
+    "name": "Smelling Salts",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 70,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Power doubles if target is paralyzed, and cures it.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "synchronoise": {
+    "id": "synchronoise",
+    "name": "Synchronoise",
+    "type": "Psychic",
+    "category": "Special",
+    "power": 120,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "allAdjacent",
+    "cooldown": 4.5,
+    "shortDesc": "Hits adjacent Pokemon sharing the user's type."
+  },
+  "punishment": {
+    "id": "punishment",
+    "name": "Punishment",
+    "type": "Dark",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "60 power +20 for each of the target's stat boosts.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "magnitude": {
+    "id": "magnitude",
+    "name": "Magnitude",
+    "type": "Ground",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 30,
+    "priority": 0,
+    "target": "allAdjacent",
+    "cooldown": 1.5,
+    "shortDesc": "Hits adjacent Pokemon. Power varies; 2× on Dig."
+  },
+  "wringout": {
+    "id": "wringout",
+    "name": "Wring Out",
+    "type": "Normal",
+    "category": "Special",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "More power the more HP the target has left.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "trumpcard": {
+    "id": "trumpcard",
+    "name": "Trump Card",
+    "type": "Normal",
+    "category": "Special",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "More power the fewer PP this move has left.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "dizzypunch": {
+    "id": "dizzypunch",
+    "name": "Dizzy Punch",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 70,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "20% chance to confuse the target.",
+    "secondary": [
+      {
+        "chance": 20,
+        "volatile": "confusion"
+      }
+    ],
+    "flags": [
+      "contact",
+      "punch"
+    ]
+  },
+  "vitalthrow": {
+    "id": "vitalthrow",
+    "name": "Vital Throw",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 70,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 10,
+    "priority": -1,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "This move does not check accuracy. Goes last.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "needlearm": {
+    "id": "needlearm",
+    "name": "Needle Arm",
+    "type": "Grass",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "30% chance to make the target flinch.",
+    "secondary": [
+      {
+        "chance": 30,
+        "volatile": "flinch"
+      }
+    ],
+    "flags": [
+      "contact"
+    ]
+  },
+  "hyperfang": {
+    "id": "hyperfang",
+    "name": "Hyper Fang",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 80,
+    "accuracy": 90,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "10% chance to make the target flinch.",
+    "secondary": [
+      {
+        "chance": 10,
+        "volatile": "flinch"
+      }
+    ],
+    "flags": [
+      "contact",
+      "bite"
+    ]
+  },
+  "steamroller": {
+    "id": "steamroller",
+    "name": "Steamroller",
+    "type": "Bug",
+    "category": "Physical",
+    "power": 65,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "30% chance to make the target flinch.",
+    "secondary": [
+      {
+        "chance": 30,
+        "volatile": "flinch"
+      }
+    ],
+    "flags": [
+      "contact"
+    ]
+  },
+  "stormthrow": {
+    "id": "stormthrow",
+    "name": "Storm Throw",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Always results in a critical hit.",
+    "willCrit": true,
+    "flags": [
+      "contact"
+    ]
+  },
+  "eternabeam": {
+    "id": "eternabeam",
+    "name": "Eternabeam",
+    "type": "Dragon",
+    "category": "Special",
+    "power": 160,
+    "accuracy": 90,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "User cannot move next turn.",
+    "recharge": true
+  },
+  "coreenforcer": {
+    "id": "coreenforcer",
+    "name": "Core Enforcer",
+    "type": "Dragon",
+    "category": "Special",
+    "power": 100,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "cooldown": 4.5,
+    "shortDesc": "Nullifies the foe(s) Ability if the foe(s) move first."
+  },
+  "landswrath": {
+    "id": "landswrath",
+    "name": "Land's Wrath",
+    "type": "Ground",
+    "category": "Physical",
+    "power": 90,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "cooldown": 4.5,
+    "shortDesc": "No additional effect. Hits adjacent foes."
+  },
+  "naturesmadness": {
+    "id": "naturesmadness",
+    "name": "Nature's Madness",
+    "type": "Fairy",
+    "category": "Special",
+    "power": 0,
+    "accuracy": 90,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Does damage equal to 1/2 target's current HP."
+  },
+  "searingshot": {
+    "id": "searingshot",
+    "name": "Searing Shot",
+    "type": "Fire",
+    "category": "Special",
+    "power": 100,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "allAdjacent",
+    "cooldown": 9,
+    "shortDesc": "30% chance to burn adjacent Pokemon.",
+    "secondary": [
+      {
+        "chance": 30,
+        "status": "brn"
+      }
+    ],
+    "flags": [
+      "bullet"
+    ]
+  },
+  "craftyshield": {
+    "id": "craftyshield",
+    "name": "Crafty Shield",
+    "type": "Fairy",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 10,
+    "priority": 3,
+    "target": "allySide",
+    "cooldown": 15,
+    "shortDesc": "Protects allies from Status moves this turn."
+  },
+  "sonicboom": {
+    "id": "sonicboom",
+    "name": "Sonic Boom",
+    "type": "Normal",
+    "category": "Special",
+    "power": 0,
+    "accuracy": 90,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "Always does 20 HP of damage."
+  },
+  "tailwhip": {
+    "id": "tailwhip",
+    "name": "Tail Whip",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 30,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "cooldown": 5,
+    "shortDesc": "Lowers the foe(s) Defense by 1.",
+    "boosts": {
+      "def": -1
+    }
+  },
+  "harden": {
+    "id": "harden",
+    "name": "Harden",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 30,
+    "priority": 0,
+    "target": "self",
+    "cooldown": 5,
+    "shortDesc": "Raises the user's Defense by 1.",
+    "boosts": {
+      "def": 1
+    }
+  },
+  "celebrate": {
+    "id": "celebrate",
+    "name": "Celebrate",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 40,
+    "priority": 0,
+    "target": "self",
+    "cooldown": 3.75,
+    "shortDesc": "No competitive use."
+  },
+  "tearfullook": {
+    "id": "tearfullook",
+    "name": "Tearful Look",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 7.5,
+    "shortDesc": "Lowers the target's Attack and Sp. Atk by 1.",
+    "boosts": {
+      "atk": -1,
+      "spa": -1
+    }
+  },
+  "aromaticmist": {
+    "id": "aromaticmist",
+    "name": "Aromatic Mist",
+    "type": "Fairy",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 20,
+    "priority": 0,
+    "target": "adjacentAlly",
+    "cooldown": 7.5,
+    "shortDesc": "Raises an ally's Sp. Def by 1.",
+    "boosts": {
+      "spd": 1
+    }
+  },
+  "powdersnow": {
+    "id": "powdersnow",
+    "name": "Powder Snow",
+    "type": "Ice",
+    "category": "Special",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 25,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "cooldown": 1.8,
+    "shortDesc": "10% chance to freeze the foe(s).",
+    "secondary": [
+      {
+        "chance": 10,
+        "status": "frz"
+      }
+    ]
+  },
+  "acid": {
+    "id": "acid",
+    "name": "Acid",
+    "type": "Poison",
+    "category": "Special",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 30,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "cooldown": 1.5,
+    "shortDesc": "10% chance to lower the foe(s) Sp. Def by 1.",
+    "secondary": [
+      {
+        "chance": 10,
+        "boosts": {
+          "spd": -1
+        }
+      }
+    ]
+  },
+  "sludge": {
+    "id": "sludge",
+    "name": "Sludge",
+    "type": "Poison",
+    "category": "Special",
+    "power": 65,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "30% chance to poison the target.",
+    "secondary": [
+      {
+        "chance": 30,
+        "status": "psn"
+      }
+    ]
+  },
+  "hornattack": {
+    "id": "hornattack",
+    "name": "Horn Attack",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 65,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 25,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 1.8,
+    "shortDesc": "No additional effect.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "reflecttype": {
+    "id": "reflecttype",
+    "name": "Reflect Type",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 10,
+    "shortDesc": "User becomes the same type as the target."
   }
 }

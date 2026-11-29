@@ -1339,5 +1339,10 @@
     "ko": "배터리",
     "desc": "In 2vs2: its partner's special moves deal ×1.3.",
     "descKo": "2vs2: 동료의 특수 기술 위력이 1.3배가 된다."
+  },
+  "steamengine": {
+    "ko": "증기기관",
+    "desc": "Hit by a Fire or Water move: Speed +6.",
+    "descKo": "불꽃이나 물 기술에 맞으면 스피드 +6."
   }
 }

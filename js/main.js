@@ -489,7 +489,7 @@ class Game {
     this.room = null;
     this.sides = [{}, {}];
     this.lastPledge = this.lastRound = this.lastFusion = this.lastFaint = null; // combos don't carry over between battles
-    this.fairyLockUntil = this.uproarUntil = 0;
+    this.fairyLockUntil = this.uproarUntil = this.mudSportUntil = this.waterSportUntil = 0;
     this.gravity = null;
     this.healWish = {};
   }
