@@ -4,6 +4,49 @@ import { angleToDir } from './sprite.js';
 /** Registry of loaded particle sheets / beams, filled by main.js. */
 export const FX = { particles: {}, beams: {} };
 
+// Light Ball sheets are white orbs with a thin coloured rim: tint them with their own colour.
+// Earthquake_Ranger is a fiery-looking ring: recolour it as dust for ground moves.
+const AUTO_TINT = { Earthquake_Ranger: '#b88848', Light_Ball_Green: '#48d030', Light_Ball_Blue: '#4898f8', Light_Ball_Pink: '#f870c0', Light_Ball_Purple: '#a050e8', Light_Ball_Yellow: '#f8d830', Light_Pink: '#f8a8d0', Light_Yellow: '#f8e040', Ice_Shard_Hit: '#a8dcff', Mud_Bomb_Hit: '#a07040' };
+const tintCache = new Map();
+/** A recoloured copy of a particle sheet: white / grey pixels take the colour, shading is kept. */
+function tintedSheet(sheet, color, amt) {
+  const key = `${sheet.img.src || sheet.img.dataset?.k}|${color}|${amt}`;
+  let t = tintCache.get(key);
+  if (t) return t;
+  const cv = document.createElement('canvas');
+  cv.width = sheet.img.width;
+  cv.height = sheet.img.height;
+  const c = cv.getContext('2d');
+  c.drawImage(sheet.img, 0, 0);
+  // Colorize: each pixel keeps its brightness but takes the colour; the brightest cores stay white-hot.
+  const n = parseInt(color.slice(1), 16);
+  const cr = (n >> 16) & 255;
+  const cg = (n >> 8) & 255;
+  const cb = n & 255;
+  const img = c.getImageData(0, 0, cv.width, cv.height);
+  const d = img.data;
+  // Dim sheets (a green dome) are stretched so their brightest pixels reach full colour.
+  let top = 0;
+  for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128) top = Math.max(top, 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]);
+  const gain = top ? Math.min(255 / top, 2) : 1;
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    const l = Math.min(((0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]) / 255) * gain, 1);
+    const k = Math.min(1.25 * l, 1);
+    const hot = l > 0.85 ? ((l - 0.85) / 0.15) * 0.6 : 0;
+    const r = cr * k + (255 - cr * k) * hot;
+    const g = cg * k + (255 - cg * k) * hot;
+    const bl = cb * k + (255 - cb * k) * hot;
+    d[i] = d[i] * (1 - amt) + r * amt;
+    d[i + 1] = d[i + 1] * (1 - amt) + g * amt;
+    d[i + 2] = d[i + 2] * (1 - amt) + bl * amt;
+  }
+  c.putImageData(img, 0, 0);
+  t = { ...sheet, img: cv };
+  tintCache.set(key, t);
+  return t;
+}
+
 /**
  * One playing particle animation.
  * def: { fx, fps, scale, loop, alpha, blend, rotate, rotOffset, dirRows, spin }
@@ -12,6 +55,8 @@ export class Effect {
   constructor(def, x, y, opts = {}) {
     this.def = def;
     this.sheet = FX.particles[def.fx];
+    const tint = def.tint || AUTO_TINT[String(def.fx).split('.')[0]];
+    if (this.sheet && tint) this.sheet = tintedSheet(this.sheet, tint, def.tintAmt ?? 1);
     this.x = x;
     this.y = y;
     this.vx = opts.vx || 0;
@@ -26,7 +71,8 @@ export class Effect {
     this.fps = def.fps || 20;
     this.loop = opts.loop ?? def.loop ?? false;
     this.life = opts.life ?? Infinity;
-    this.alpha = opts.alpha ?? def.alpha ?? 1;
+    // The Protect dome is opaque: see-through unless the def says otherwise.
+    this.alpha = opts.alpha ?? def.alpha ?? (def.fx === 'Protect.None' ? 0.55 : 1);
     this.fadeOut = opts.fadeOut || 0;
     this.blend = def.blend || opts.blend || null;
     this.flipX = !!opts.flipX;
@@ -100,6 +146,12 @@ export class Beam {
   constructor(def, x, y, angle, opts = {}) {
     this.def = def;
     this.beam = FX.beams[def.set];
+    // tint: recolour the whole beam (head, body, tail); tintAmt < 1 keeps a lighter core.
+    if (this.beam && def.tint) {
+      const b = this.beam;
+      const amt = def.tintAmt ?? 0.8;
+      this.beam = { ...b, head: tintedSheet(b.head, def.tint, amt), body: tintedSheet(b.body, def.tint, amt), tail: tintedSheet(b.tail, def.tint, amt) };
+    }
     this.x = x;
     this.y = y;
     this.angle = angle;
