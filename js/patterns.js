@@ -157,9 +157,11 @@ export const PROJ = {
     const hits = new Map();
     let reset = 0;
     proj.mover = (o, dt) => {
-      if (o.target.alive) {
+      // A twister without `homing` (Whirlwind) flies straight; undefined here made the angle, and the foes it pulled, NaN.
+      const hom = pd.homing || 0;
+      if (o.target.alive && hom) {
         const want = Math.atan2(o.target.y - o.y, o.target.x - o.x);
-        o.angle += Math.max(-pd.homing * dt, Math.min(pd.homing * dt, norm(want - o.angle)));
+        o.angle += Math.max(-hom * dt, Math.min(hom * dt, norm(want - o.angle)));
       }
       o.x += Math.cos(o.angle) * o.speed * dt;
       o.y += Math.sin(o.angle) * o.speed * dt;
@@ -240,7 +242,7 @@ export const PROJ = {
           o.angle = Math.atan2(o.target.y - o.y, o.target.x - o.x);
           game.sfx?.('shoot');
         }
-        if (o.target.alive) {
+        if (o.target.alive && pd.homing) {
           const want = Math.atan2(o.target.y - o.y, o.target.x - o.x);
           o.angle += Math.max(-pd.homing * dt, Math.min(pd.homing * dt, norm(want - o.angle)));
         }
