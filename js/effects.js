@@ -28,6 +28,8 @@ export const setHitMove = (m) => {
   hitMove = m;
 };
 const breaks = (att) => ab(att, 'moldbreaker') || ab(att, 'turboblaze') || ab(att, 'teravolt') || !!hitMove?.ignoreAbility;
+const STOMPS = ['stomp', 'bodyslam', 'heavyslam', 'heatcrash', 'dragonrush', 'flyingpress', 'steamroller'];
+const AREA = ['burst', 'targetArea', 'delayed'];
 const PLEDGES = ['grasspledge', 'waterpledge', 'firepledge'];
 const PLEDGE_FIELD = { 'firepledge+grasspledge': ['seaoffire', 'foe', 'seaOfFire'], 'firepledge+waterpledge': ['rainbow', 'own', 'rainbow'], 'grasspledge+waterpledge': ['swamp', 'foe', 'swamp'] };
 const PROTECTS = ['protect', 'detect', 'spikyshield', 'kingsshield', 'banefulbunker', 'obstruct', 'silktrap'];
@@ -119,6 +121,7 @@ export function boost(game, f, boosts, source = null, bounced = false) {
     // Flower Veil: Grass-type Pokémon on its team keep their stats.
     const veiled = f.types.includes('Grass') && f.game?.fighters?.some((o) => o.alive && o.team === f.team && ab(o, 'flowerveil'));
     const guarded = ab(f, 'clearbody') || ab(f, 'whitesmoke') || ab(f, 'fullmetalbody') || (k === 'atk' && ab(f, 'hypercutter')) || (k === 'def' && ab(f, 'bigpecks')) || veiled;
+    if (raw < 0 && enemy && sideOn(game, f.team, 'mist')) continue; // Mist
     if (raw < 0 && enemy && guarded) {
       ability(game, f);
       continue;
@@ -178,6 +181,7 @@ export function statusBlock(game, f, id, source) {
   if (id === 'confusion') return f.confusedT > 0 ? 'has' : ab(f, 'owntempo') ? 'type' : null;
   if (f.status) return 'has';
   if (f.statusImmune > 0) return 'immune';
+  if (id === 'slp' && (game.fightTime || 0) < (game.uproarUntil || 0)) return 'immune'; // Uproar
   const types = f.types;
   if (id === 'brn' && types.includes('Fire')) return 'type';
   if (id === 'par' && (types.includes('Electric') || ab(f, 'limber'))) return 'type';
@@ -277,7 +281,8 @@ export function tickGame(game, dt) {
     for (const k of Object.keys(side)) {
       if ((side[k] -= dt) > 0) continue;
       delete side[k];
-      game.ui?.log(t('sideEnd_' + k, { team: team + 1 }));
+      const endMsg = t('sideEnd_' + k, { team: team + 1 });
+      if (endMsg) game.ui?.log(endMsg);
     }
     // Tailwind: streaks of wind behind the team.
     if (side.tailwind > 0 && Math.random() < dt * 6) {
@@ -334,6 +339,17 @@ export function tickFighter(game, f, dt) {
   f.healBlockT = Math.max(0, (f.healBlockT || 0) - dt);
   f.helpT = Math.max(0, (f.helpT || 0) - dt);
   f.throatT = Math.max(0, (f.throatT || 0) - dt);
+  f.loveT = Math.max(0, (f.loveT || 0) - dt);
+  f.lockOnT = Math.max(0, (f.lockOnT || 0) - dt);
+  f.minT = Math.max(0, (f.minT || 0) - dt);
+  if (f.decoys > 0 && (f.decoyT -= dt) <= 0) f.decoys = 0;
+  if (f.mimic && (f.mimic.t -= dt) <= 0) {
+    // Mimic wears off: the copied skill turns back into Mimic.
+    f.moves = f.moves.map((x) => (x === f.mimic.id ? 'mimic' : x));
+    f.cd.mimic = 2;
+    f.mimic = null;
+    f._cantHurt = undefined;
+  }
   if (f.disabled && (f.disabled.t -= dt) <= 0) f.disabled = null;
   f.powderT = Math.max(0, (f.powderT || 0) - dt);
   // Commander: Tatsugiri dives into its Dondozo partner's mouth.
@@ -713,6 +729,12 @@ export function beforeCast(game, f, target, id) {
     f.castGap = 0.8;
     return false;
   }
+  if (f.loveT > 0 && Math.random() < 0.5) {
+    say(game, 'immobilizedLove', { who: game.who(f) });
+    fxAt(game, MOVEFX.moves.attract?.hit, f, { dy: -14 });
+    f.castGap = 0.8;
+    return false;
+  }
   if (id === 'lastresort' && !lastResortReady(f)) {
     say(game, 'lastResortFail', { who: game.who(f) });
     float(game, f, t('failed'), '#c8c8c8');
@@ -752,7 +774,7 @@ export function beforeCast(game, f, target, id) {
 }
 
 /** Is the attacker allowed to land a hit through the defender's dodge? (No Guard) */
-export const noGuard = (att, def) => ab(att, 'noguard') || ab(def, 'noguard');
+export const noGuard = (att, def) => ab(att, 'noguard') || ab(def, 'noguard') || att?.lockOnT > 0; // Lock-On: sure to hit
 
 const SELF_BUFF = (m) => m.category === 'Status' && m.target === 'self' && m.boosts;
 // Healing skills (Moonlight / Synthesis heal by weather, so the data has no fixed fraction).
@@ -790,6 +812,12 @@ export function wantsMove(game, f, id, foe) {
     if (id === 'mirrormove' || id === 'copycat') return !!foe?.lastMove && (game.fightTime || 0) - (foe.lastMoveAt || 0) < 2 && !!MOVEFX.moves[foe.lastMove] && !['mirrormove', 'copycat', 'transform', 'sketch'].includes(foe.lastMove) && f.distTo(foe) < (MOVEFX.moves[foe.lastMove].range || 200);
     if (id === 'conversion') return !f.colorType;
     if (id === 'endure') return f.hp < f.maxHp * 0.3 && threatened(game, f);
+    if (id === 'doubleteam') return !(f.decoys > 0);
+    if (id === 'minimize') return !(f.minT > 0) && !game.enemiesOf(f).some((e) => e.moves.some((x) => STOMPS.includes(x)));
+    if (id === 'quickguard') return game.enemiesOf(f).some((e) => e.cast && !e.cast.released && e.cast.move.category !== 'Status' && hasPriority(e, e.cast.move));
+    if (id === 'wideguard') return game.enemiesOf(f).some((e) => e.cast && !e.cast.released && e.cast.move.category !== 'Status' && AREA.includes(MOVEFX.moves[e.cast.id]?.behavior));
+    if (id === 'mist') return !sideOn(game, f.team, 'mist') && game.enemiesOf(f).some((e) => ab(e, 'intimidate') || e.moves.some((x) => Object.values(DB.moves[x]?.boosts || {}).some((v) => v < 0)));
+    if (id === 'lockon') return !(f.lockOnT > 0) && (f.moves.some((x) => OHKO.includes(x) || ['zapcannon', 'dynamicpunch', 'inferno'].includes(x)) || !!foe?.decoys || foe?.minT > 0);
     if (id === 'allyswitch') return allies(game, f).some((o) => !o.commanding && threatenedBy(game, o, 'any')) || (threatened(game, f) && allies(game, f).length > 0);
     if (id === 'wonderroom') return !game.room && !!foe && (foe.statVal('atk') > foe.statVal('spa') ? f.statVal('spd') > f.statVal('def') * 1.2 : f.statVal('def') > f.statVal('spd') * 1.2);
     if (id === 'perishsong') return !!foe && !game.fighters.some((o) => o.alive && o.perishT > 0) && (foe.trapT > 0 || f.hp / f.maxHp < 0.35) && foe.hp / foe.maxHp > f.hp / f.maxHp;
@@ -851,6 +879,16 @@ export function wantsMove(game, f, id, foe) {
     if (id === 'psychoshift') return !!f.status && !foe.status && !statusBlock(game, foe, f.status.id, f);
     if (id === 'spicyextract') return stageOf(foe, 'def') > -4 && foe.moves.every((x) => DB.moves[x]?.category !== 'Physical');
     if (id === 'teeterdance') return foe.confusedT <= 0 && f.distTo(foe) < 120;
+    if (id === 'attract') return !(foe.loveT > 0) && !ab(foe, 'oblivious');
+    if (id === 'mimic') return !!foe.lastMove && !f.moves.includes(foe.lastMove) && !!MOVEFX.moves[foe.lastMove] && !['mimic', 'sketch', 'transform', 'struggle'].includes(foe.lastMove);
+    if (id === 'powerswap') return stageOf(foe, 'atk') + stageOf(foe, 'spa') > stageOf(f, 'atk') + stageOf(f, 'spa') + 1;
+    if (id === 'guardswap') return stageOf(foe, 'def') + stageOf(foe, 'spd') > stageOf(f, 'def') + stageOf(f, 'spd') + 1;
+    if (id === 'speedswap') return foe.stats.spe > f.stats.spe * 1.2;
+    if (id === 'powersplit') return foe.stats.atk + foe.stats.spa > (f.stats.atk + f.stats.spa) * 1.2;
+    if (id === 'guardsplit') return foe.stats.def + foe.stats.spd > (f.stats.def + f.stats.spd) * 1.2;
+    if (id === 'quash') return !!foe.cast && !foe.cast.released;
+    if (id === 'sandattack') return !(foe.inkT > 0);
+    if (id === 'whirlwind') return f.distTo(foe) < 200;
     if (id === 'worryseed') return !['insomnia', 'truant', ...UNSUPPRESSED].includes(foe.ability) && (foe.moves.includes('rest') || foe.status?.id === 'slp' || Math.random() < 0.2);
     if (id === 'roleplay') return foe.ability !== f.ability && !UNSUPPRESSED.includes(foe.ability) && !['wonderguard', 'illusion', 'trace'].includes(foe.ability) && Math.random() < 0.3;
     if (id === 'meanlook') return (game.mode?.party || 1) > 1 && !(foe.trapT > 0);
@@ -859,6 +897,7 @@ export function wantsMove(game, f, id, foe) {
     if (id === 'memento') return f.hp < f.maxHp * 0.25;
     if (id === 'defog') return game.objects.some((o) => o.hazard && !o.dead) || ['reflect', 'lightscreen', 'auroraveil', 'safeguard'].some((k) => sideOn(game, foe.team, k));
     if (id === 'roar') return f.distTo(foe) < 100;
+    if (id === 'whirlwind') return f.distTo(foe) < 200;
     if (id === 'smokescreen') return !(foe.inkT > 0);
     if (id === 'powder') return !(foe.powderT > 0) && foe.moves.some((x) => DB.moves[x]?.type === 'Fire' && DB.moves[x].category !== 'Status');
     if (id === 'spite') return !!foe.lastMove && (foe.cd[foe.lastMove] || 0) < 1;
@@ -885,7 +924,7 @@ export function wantsMove(game, f, id, foe) {
   if (id === 'focuspunch') return !threatened(game, f); // don't tighten focus with an attack coming
   if (id === 'mindblown') return f.hp > f.maxHp * 0.55 || foe.hp < foe.maxHp * 0.3;
   if (id === 'saltcure' && foe.salt) return Math.random() < 0.3;
-  if (id === 'explosion') return !game.fighters.some((o) => o.alive && ab(o, 'damp')) && (f.hp < f.maxHp * 0.25 || ((game.benchOf?.(f.slot) || []).length > 0 && f.hp < f.maxHp * 0.5)) && f.distTo(foe) < 90;
+  if (id === 'explosion' || id === 'selfdestruct') return !game.fighters.some((o) => o.alive && ab(o, 'damp')) && (f.hp < f.maxHp * 0.25 || ((game.benchOf?.(f.slot) || []).length > 0 && f.hp < f.maxHp * 0.5)) && f.distTo(foe) < 90;
   if (id === 'poltergeist') return !!foe.item && !foe.itemSpent;
   if (id === 'fling') return !!f.item && !f.itemSpent;
   if (id === 'snore') return f.status?.id === 'slp';
@@ -1028,6 +1067,22 @@ function preHitInner(game, att, def, cast) {
       game.ui?.log(t('psychicProtected', { who: game.who(def) }));
       return true;
     }
+    if (m.category !== 'Status' && sideOn(game, def.team, 'quickguard') && hasPriority(att, m)) {
+      say(game, 'guarded', { who: game.who(def) });
+      return true;
+    }
+    if (m.category !== 'Status' && sideOn(game, def.team, 'wideguard') && AREA.includes(MOVEFX.moves[m.id]?.behavior)) {
+      say(game, 'guarded', { who: game.who(def) });
+      return true;
+    }
+    if (m.category !== 'Status' && def.decoys > 0 && !noGuard(att, def) && Math.random() < 0.5) {
+      // Double Team: the hit lands on an illusory copy.
+      def.decoys--;
+      float(game, def, t('missed'), '#c8c8c8');
+      say(game, 'decoyHit', { who: game.who(def) });
+      return true;
+    }
+    if (m.category !== 'Status' && def.minT > 0 && !STOMPS.includes(m.id) && !noGuard(att, def) && Math.random() < 0.3) return miss(game, att, def);
     if (OHKO.includes(m.id)) {
       // One-hit KO: Sturdy holds, Ice types ignore Sheer Cold, and most of the time it just misses.
       if (defAb(att, def, 'sturdy') || (m.id === 'sheercold' && def.types.includes('Ice'))) return nope();
@@ -1178,6 +1233,8 @@ export function damageMods(game, att, def, cast) {
   const typeless = m.id === 'struggle'; // Struggle has no type: it hits everything for neutral damage
   const eff = typeless ? 1 : effectiveness(type, scrappy ? def.types.filter((x) => x !== 'Ghost' && !(m.id === 'thousandarrows' && x === 'Flying')) : def.types);
   if (m.id === 'lastrespects') power = 50 + 50 * (game.parties?.[att.slot]?.members.filter((o) => o !== att && o.ko).length || 0);
+  if (STOMPS.includes(m.id) && def.minT > 0) power *= 2; // stomping a Minimized target
+  if (m.category === 'Special' && allies(game, att).some((o) => ab(o, 'battery'))) mul *= 1.3; // Battery
   if (m.id === 'brine' && def.hp <= def.maxHp / 2) power *= 2;
   if (m.id === 'assurance' && (game.fightTime || 0) - (def.lastHurtAt ?? -99) < 1.5) power *= 2;
   if (m.id === 'lowkick' || m.id === 'grassknot') {
@@ -1655,6 +1712,40 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
         att._cantHurt = undefined;
         say(game, 'sketched', { who: game.who(att), move: DB.moves[id2].name });
       }
+    } else if (m.id === 'attract') {
+      ok = !(def.loveT > 0) && !ab(def, 'oblivious');
+      if (ok) {
+        def.loveT = 4;
+        say(game, 'infatuated', { who: game.who(def) });
+      }
+    } else if (m.id === 'mimic') {
+      const id2 = def.lastMove;
+      ok = !!id2 && !att.moves.includes(id2) && !!MOVEFX.moves[id2] && !['mimic', 'sketch', 'transform', 'struggle'].includes(id2) && att.moves.includes('mimic');
+      if (ok) {
+        att.moves = att.moves.map((x) => (x === 'mimic' ? id2 : x));
+        att.mimic = { id: id2, t: 20 };
+        att.cd[id2] = 0.5;
+        att._cantHurt = undefined;
+        say(game, 'mimicked', { who: game.who(att), move: DB.moves[id2].name });
+      }
+    } else if (m.id === 'powerswap' || m.id === 'guardswap') {
+      ok = true;
+      for (const k of m.id === 'powerswap' ? ['atk', 'spa'] : ['def', 'spd']) [att.boosts[k], def.boosts[k]] = [def.boosts[k], att.boosts[k]];
+      for (const f of [att, def]) for (const k of Object.keys(f.boosts)) if (!f.boosts[k]) delete f.boosts[k];
+      say(game, 'powerSwapped', { who: game.who(att), foe: game.who(def) });
+    } else if (m.id === 'speedswap') {
+      ok = true;
+      [att.stats.spe, def.stats.spe] = [def.stats.spe, att.stats.spe];
+      say(game, 'speedSwapped', { who: game.who(att), foe: game.who(def) });
+    } else if (m.id === 'powersplit' || m.id === 'guardsplit') {
+      ok = true;
+      for (const k of m.id === 'powersplit' ? ['atk', 'spa'] : ['def', 'spd']) att.stats[k] = def.stats[k] = Math.round((att.stats[k] + def.stats[k]) / 2);
+      say(game, 'shared', { who: game.who(att), foe: game.who(def) });
+    } else if (m.id === 'quash') {
+      ok = true;
+      if (def.cast && !def.cast.released) game.cancelCast(def);
+      def.castGap = Math.max(def.castGap || 0, 1.5);
+      say(game, 'quashed', { who: game.who(def) });
     } else if (m.id === 'worryseed') {
       ok = !['insomnia', 'truant', ...UNSUPPRESSED].includes(def.ability);
       if (ok) {
@@ -1685,7 +1776,7 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
         def.colorType = 'Water';
         say(game, 'soaked', { who: game.who(def) });
       }
-    } else if (m.id === 'roar') {
+    } else if (m.id === 'roar' || m.id === 'whirlwind') {
       ok = true;
       if ((game.mode?.party || 1) > 1 && (game.benchOf?.(def.slot) || []).length && !ab(def, 'suctioncups')) game.dragOut?.(def);
       else if (!ab(def, 'suctioncups')) def.takeHit(0, att.angleTo(def), 4);
@@ -1694,7 +1785,7 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
       game.clearAllHazards?.();
       for (const k of ['reflect', 'lightscreen', 'auroraveil', 'safeguard']) if (game.sides?.[def.team]) delete game.sides[def.team][k];
       say(game, 'defogged');
-    } else if (m.id === 'smokescreen') {
+    } else if (m.id === 'smokescreen' || m.id === 'sandattack') {
       ok = true;
       def.inkT = 3;
       say(game, 'blinded', { who: game.who(def) });
@@ -1789,7 +1880,12 @@ export function onMoveUsed(game, c, id) {
     const r = Math.random();
     c.presentPower = r < 0.4 ? 40 : r < 0.7 ? 80 : r < 0.8 ? 120 : 0; // 0 = it heals the target
   }
-  if (id === 'explosion') {
+  if (id === 'uproar') {
+    game.uproarUntil = (game.fightTime || 0) + 4;
+    for (const f of game.fighters) if (f.alive && f.status?.id === 'slp') cureStatus(game, f);
+    say(game, 'uproarLog');
+  }
+  if (id === 'explosion' || id === 'selfdestruct') {
     // Explosion: the user faints when it goes off.
     const d = MOVEFX.moves[id];
     game.after((d.delay || 0.5) + 0.05, () => {
@@ -1991,6 +2087,29 @@ export function selfMove(game, c, cast) {
   if (m.id === 'endure') {
     c.endureT = 0.8;
     return say(game, 'protectLog', { who: game.who(c) });
+  }
+  if (m.id === 'doubleteam') {
+    c.decoys = 2;
+    c.decoyT = 10;
+    return;
+  }
+  if (m.id === 'minimize') {
+    c.minT = 10;
+    return say(game, 'minimized', { who: game.who(c) });
+  }
+  if (m.id === 'quickguard' || m.id === 'wideguard') {
+    game.sides ||= [{}, {}];
+    game.sides[c.team][m.id] = 1.2;
+    return say(game, 'side_' + m.id, { team: c.team + 1 });
+  }
+  if (m.id === 'mist') {
+    game.sides ||= [{}, {}];
+    game.sides[c.team].mist = 10;
+    return say(game, 'side_mist', { team: c.team + 1 });
+  }
+  if (m.id === 'lockon') {
+    c.lockOnT = 4;
+    return say(game, 'lockedOn', { who: game.who(c) });
   }
   if (m.id === 'allyswitch') {
     const mate = allies(game, c).find((o) => !o.commanding);

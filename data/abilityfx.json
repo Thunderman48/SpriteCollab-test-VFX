@@ -1334,5 +1334,10 @@
     "ko": "테라셸",
     "desc": "At full HP, every attack it takes is not very effective.",
     "descKo": "HP가 가득하면 모든 공격이 효과가 별로다."
+  },
+  "battery": {
+    "ko": "배터리",
+    "desc": "In 2vs2: its partner's special moves deal ×1.3.",
+    "descKo": "2vs2: 동료의 특수 기술 위력이 1.3배가 된다."
   }
 }

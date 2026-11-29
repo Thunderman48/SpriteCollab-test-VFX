@@ -558,7 +558,12 @@ export class Fighter {
       // Substitute: a pale decoy stands in front; the real one hides behind it.
       spr.draw(ctx, this.x - 6, sy - 3, this.dir, { alpha: alpha * 0.35 });
       spr.draw(ctx, this.x + 4, sy + 2, this.dir, { flash: this.flash, alpha, tint: '#f8f8f8', tintAmt: 0.75 });
-    } else spr.draw(ctx, this.x, sy, this.dir, { flash: this.flash, alpha, tint, tintAmt });
+    } else {
+      const scale = this.minT > 0 ? 0.6 : 1; // Minimize
+      // Double Team: illusory copies flicker on either side.
+      if (this.decoys > 0 && !this.ko) for (let i = 0; i < this.decoys; i++) spr.draw(ctx, this.x + (i ? -1 : 1) * (16 + 3 * Math.sin(this.game.time * 9 + i)), sy, this.dir, { alpha: alpha * 0.45, scale });
+      spr.draw(ctx, this.x, sy + (scale < 1 ? 6 : 0), this.dir, { flash: this.flash, alpha, tint, tintAmt, scale });
+    }
     if (!this.ko) this.drawTag(ctx, sy);
   }
 
