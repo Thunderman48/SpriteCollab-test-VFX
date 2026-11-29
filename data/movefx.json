@@ -4952,9 +4952,9 @@
       "anim": "Shoot",
       "range": 260,
       "projectile": {
-        "fx": "Icy_Wind_Particle.None",
+        "fx": "Icy_Wind.None",
         "fps": 20,
-        "scale": 1.4,
+        "scale": 1.0,
         "loop": true,
         "speed": 240,
         "radius": 14,
@@ -10561,12 +10561,12 @@
       "step": {
         "fx": "Ember.None",
         "fps": 24,
-        "scale": 1.2
+        "scale": 1.4
       },
       "land": {
-        "fx": "Lava_Plume_Fire.None",
+        "fx": "Fire_Spin_Front.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.4
       },
       "impact": {
         "fx": "Fire_Fang_Hit.None",
@@ -14666,7 +14666,7 @@
       "projectile": {
         "fx": "Spores_RSE_Red.None",
         "fps": 20,
-        "scale": 1.6,
+        "scale": 2.2,
         "loop": true,
         "speed": 200,
         "radius": 16,
@@ -14677,11 +14677,17 @@
       "hit": {
         "fx": "Spores_RSE_Red.None",
         "fps": 20,
-        "scale": 2.0
+        "scale": 2.6
       },
       "extra": {
         "desc": "Explosive powder for 4 s: if the target uses a Fire move, it blows up in its face (−25% HP) and fails. Grass types are immune.",
         "descKo": "4초 동안 폭발하는 가루: 상대가 불꽃 기술을 쓰면 터져서 실패하고 HP 25%를 잃는다. 풀 타입에게는 통하지 않는다."
+      },
+      "hit2": {
+        "fx": "Puff_Red.None",
+        "fps": 20,
+        "scale": 1.2,
+        "alpha": 0.8
       }
     },
     "ragepowder": {
@@ -14910,9 +14916,10 @@
         "scale": 1.2
       },
       "hit": {
-        "fx": "Icy_Wind_Particle.None",
+        "fx": "Ice_Shard_Hit.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#c0e8ff"
       },
       "tint": "rgba(200,235,255,0.2)",
       "shake": 3,
@@ -15639,7 +15646,7 @@
       "projectile": {
         "fx": "Leaf_Storm_Leaf.Dir2",
         "fps": 16,
-        "scale": 1.3,
+        "scale": 1.8,
         "loop": true,
         "speed": 360,
         "radius": 11,
@@ -15649,7 +15656,7 @@
       "hit": {
         "fx": "Leaf_Storm_Hit.None",
         "fps": 20,
-        "scale": 1.0
+        "scale": 1.5
       }
     },
     "branchpoke": {
@@ -16823,7 +16830,7 @@
       "projectile": {
         "fx": "Air_Slash_Slash.None",
         "fps": 20,
-        "scale": 1.0,
+        "scale": 1.5,
         "loop": true,
         "speed": 420,
         "radius": 12,
@@ -16837,7 +16844,7 @@
       "hit": {
         "fx": "Air_Slash_Particle.Flip",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.6
       },
       "extra": {
         "desc": "Three razor-like winds in a fan. High critical-hit ratio.",
@@ -17747,7 +17754,7 @@
       "projectile": {
         "fx": "Gust_Green.None",
         "fps": 24,
-        "scale": 1.0,
+        "scale": 1.4,
         "loop": true,
         "speed": 260,
         "radius": 20,
@@ -17757,9 +17764,10 @@
         "frames": 10
       },
       "hit": {
-        "fx": "Gust_Wind.None",
+        "fx": "Gust_Green.None",
         "fps": 24,
-        "scale": 1.6
+        "scale": 1.6,
+        "frames": 10
       },
       "extra": {
         "desc": "A whirlwind that blows the foe away (in Trio, it's dragged out and a teammate comes in).",
@@ -19123,9 +19131,10 @@
         "descKo": "썰렁한 농담: 20초 동안 눈이 내리고, 교체한다 (트리오)."
       },
       "under": {
-        "fx": "Icy_Wind_Particle.None",
-        "fps": 20,
-        "scale": 1.6
+        "fx": "Hail.None",
+        "fps": 16,
+        "scale": 1.2,
+        "alpha": 0.8
       }
     },
     "clangoroussoul": {
@@ -19301,15 +19310,17 @@
       "hit": {
         "fx": "Gigaton_Hammer_PMDO.None",
         "fps": 16,
-        "scale": 2.2
+        "scale": 2.2,
+        "tint": "#b090f8"
       },
       "style": "axe",
       "hop": 44,
       "splash": 34,
       "land": {
-        "fx": "Dragon_Pulse_Particle_Purple.Dir2",
-        "fps": 16,
-        "scale": 1.8
+        "fx": "Rock_Smash.None",
+        "fps": 20,
+        "scale": 2.0,
+        "tint": "#9070e8"
       },
       "shake": 8,
       "extra": {
@@ -19317,8 +19328,8 @@
         "descKo": "몸을 해머처럼 내리친다."
       },
       "hit2": {
-        "fx": "Dragon_Pulse_Ball.None",
-        "fps": 24,
+        "fx": "Dragon_Pulse_Charge.None",
+        "fps": 30,
         "scale": 1.4
       }
     },
@@ -19665,7 +19676,7 @@
       "hit2": {
         "fx": "Mega_Background_Red.None",
         "fps": 20,
-        "scale": 0.5
+        "scale": 0.8
       }
     },
     "refresh": {
@@ -20663,18 +20674,25 @@
       "spread": 0.5,
       "spike": {
         "fx": "Ice_Shard_Hit_Sparkle.None",
-        "fps": 30,
-        "scale": 1.2
+        "fps": 24,
+        "scale": 1.6
       },
       "hit": {
         "fx": "Ice_Shard_Hit_Sparkle.None",
         "fps": 20,
-        "scale": 1.3
+        "scale": 1.8
       },
       "tint": "rgba(220,240,255,0.15)",
       "extra": {
         "desc": "A cone of powdery snow. 10% freeze.",
         "descKo": "부채꼴로 가루눈을 뿌린다. 10% 얼음."
+      },
+      "hit2": {
+        "fx": "Puff_White.None",
+        "fps": 20,
+        "scale": 1.2,
+        "tint": "#d8f0ff",
+        "alpha": 0.8
       }
     },
     "acid": {
