@@ -4001,18 +4001,24 @@
       "under": {
         "fx": "Petal_Dance_Flower_Pink.None",
         "fps": 16,
-        "scale": 1.4
+        "scale": 2.0
       },
       "hit": {
-        "fx": "Flower_Trick_Bomb.None",
-        "fps": 20,
-        "scale": 1.8
+        "fx": "Explosion.None",
+        "fps": 30,
+        "scale": 1.2,
+        "tint": "#f878b0"
       },
       "shake": 4,
       "extra": {
         "unblockable": true,
         "desc": "A trick bouquet that explodes: always a critical hit, can't be dodged.",
         "descKo": "폭발하는 꽃다발: 반드시 급소, 회피할 수 없다."
+      },
+      "hit2": {
+        "fx": "Petal_Dance_Front.None",
+        "fps": 20,
+        "scale": 1.4
       }
     },
     "discharge": {
@@ -15604,8 +15610,9 @@
       },
       "hit": {
         "fx": "Mud_Bomb_Hit.None",
-        "fps": 20,
-        "scale": 1.1
+        "fps": 24,
+        "scale": 0.8,
+        "frames": 10
       },
       "extra": {
         "desc": "Hurls mud in the face: the target can't aim well for 3 s.",

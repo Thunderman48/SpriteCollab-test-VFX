@@ -82,6 +82,12 @@ export class Effect {
     this.t = 0;
     this.dead = !this.sheet;
     if (!this.sheet) console.warn('Missing particle', def.fx);
+    // A one-frame sheet (a footprint, a fist print, the moon) played once would last a single tick: hold it, then fade.
+    else if (this.sheet.frames <= 1 && !this.loop && this.life === Infinity) {
+      this.loop = true;
+      this.life = def.hold ?? 0.45;
+      this.fadeOut = this.fadeOut || 0.2;
+    }
   }
 
   /** Frames to play: `frames` in the def keeps only the first ones (Light Ball sheets grow into a flash). */
