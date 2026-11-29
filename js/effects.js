@@ -45,6 +45,8 @@ export function moveType(f, m) {
   if (m.id === 'aurawheel' && f.hangry) return 'Dark';
   if (m.id === 'terablast') return f.types[0];
   if (m.id === 'hiddenpower') return hiddenPowerType(f);
+  if (m.id === 'judgment') return f.types[0]; // Arceus: its plate's type
+  if (m.id === 'technoblast') return { genesectdouse: 'Water', genesectshock: 'Electric', genesectburn: 'Fire', genesectchill: 'Ice' }[f.data?.key] || 'Normal'; // Genesect's Drive
   if (m.id === 'terrainpulse') return { electric: 'Electric', grassy: 'Grass', misty: 'Fairy', psychic: 'Psychic' }[f.game?.terrain?.id] || 'Normal'; // Tera Blast: the user's (Tera) type
   if (m.id === 'revelationdance') return f.types[0];
   if (m.type === 'Normal' && ab(f, 'pixilate')) return 'Fairy';

@@ -918,6 +918,53 @@ Artists for the files used here (from each folder's `credits.txt`, names from `c
 | Zygarde-10% (#0718/0001) | baronessfaron, NikolaP | baronessfaron |
 | Zacian-Crowned (#0888/0001) | Jhony-Rex, baronessfaron | Emmuffin |
 | Zamazenta-Crowned (#0889/0001) | FerMrack, DeltaL | G〜 |
+| Cleffa (#0173) | CHUNSOFT | CHUNSOFT, JFain, Deleca7755, baronessfaron |
+| Combee (#0415) | CHUNSOFT | CHUNSOFT, Morei |
+| Scatterbug (#0664) | Riodise, baronessfaron | Emboarger, G〜 |
+| Mareanie (#0747) | baronessfaron | Aviivix, baronessfaron |
+| Dunsparce (#0206) | CHUNSOFT, G〜, Hanbei | CHUNSOFT, Blanca, G〜, Caitemis |
+| Igglybuff (#0174) | CHUNSOFT | CHUNSOFT, Gust |
+| Tynamo (#0602) | mosscoated | mucrush, Emmuffin |
+| Kricketot (#0401) | CHUNSOFT | CHUNSOFT |
+| Snom (#0872) | JFain, ◥θ┴θ◤ | JFain, Jelly, ◥θ┴θ◤ |
+| Charcadet (#0935) | Emmuffin | Emmuffin |
+| Nymble (#0919) | JFain | baronessfaron, Axcel |
+| Smoliv (#0928) | Emmuffin | Emmuffin, ◥θ┴θ◤, Ajifer |
+| Fidough (#0926) | Emmuffin | Emmuffin, Axcel |
+| Toxel (#0848) | baronessfaron | Waffluffe, Emboarger, EzerArt, Emmuffin |
+| Tadbulb (#0938) | Inv3rse, Soulja | ◥θ┴θ◤ |
+| Milcery (#0868) | Riodise | EzerArt, mixy:3, Emmuffin |
+| Applin (#0840) | JFain, Emmuffin | eon, Emmuffin |
+| Rellor (#0953) | Johanne2 | Noivern |
+| Glimmet (#0969) | G〜 | G〜, Deeshura |
+| Cetoddle (#0974) | pi3.14, DeltaL | Emboarger, Emmuffin |
+| Flittle (#0955) | Emmuffin | Emmuffin |
+| Capsakid (#0951) | pi3.14, Soulja | G〜 |
+| Wiglett (#0960) | Limomon | Emmuffin |
+| Finizen (#0963) | baronessfaron | Emmuffin, ◥θ┴θ◤ |
+| Bramblin (#0946) | Johanne2 | Emmuffin |
+| Poltchageist (#1012) | Shadowcrafts, Emmuffin | Emmuffin |
+| Arceus-Bug (#0493/0001) | Morei, Emmuffin, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Arceus-Dark (#0493/0002) | Morei, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Arceus-Dragon (#0493/0003) | Morei, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Arceus-Electric (#0493/0004) | Morei, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Arceus-Fighting (#0493/0005) | Morei, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Arceus-Fire (#0493/0006) | Morei, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Arceus-Flying (#0493/0007) | Morei, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Arceus-Ghost (#0493/0008) | Morei, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Arceus-Grass (#0493/0009) | Morei, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Arceus-Ground (#0493/0010) | Morei, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Arceus-Ice (#0493/0011) | Morei, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Arceus-Poison (#0493/0012) | Morei, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Arceus-Psychic (#0493/0013) | Morei, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Arceus-Rock (#0493/0014) | Morei, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Arceus-Steel (#0493/0015) | Morei, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Arceus-Water (#0493/0016) | Morei, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Arceus-Fairy (#0493/0017) | Morei, Emboarger, baronessfaron | CamusZekeSirius, Emboarger, Emmuffin, baronessfaron |
+| Genesect-Douse (#0649/0001) | Emboarger | chime |
+| Genesect-Shock (#0649/0002) | Emboarger | chime |
+| Genesect-Burn (#0649/0003) | Emboarger | chime |
+| Genesect-Chill (#0649/0004) | Emboarger | chime |
 
 ## Move effects (VFX) — [PMDCollab/RawAsset](https://github.com/PMDCollab/RawAsset)
 
