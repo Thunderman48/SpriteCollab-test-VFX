@@ -6563,7 +6563,8 @@
       "piece": {
         "fx": "Stealth_Rock_Front.None",
         "fps": 18,
-        "scale": 1.2
+        "scale": 1.2,
+        "frames": 9
       },
       "burst": {
         "fx": "Rock_Pieces.None",
@@ -13518,10 +13519,10 @@
         "life": 1.3,
         "homing": 1.6,
         "trail": {
-          "fx": "Poison_Trap_Spike.None",
-          "fps": 20,
-          "scale": 0.6,
-          "every": 0.08
+          "fx": "Bubbles_Purple.None",
+          "fps": 24,
+          "scale": 0.7,
+          "every": 0.05
         }
       },
       "hit": {
