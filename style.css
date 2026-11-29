@@ -317,6 +317,10 @@ body[data-screen='lobby'] #lobby, body[data-screen='setup'] #setup { display: fl
 
 /* ---------- Pokémon editor ---------- */
 #editor .editor { display: grid; grid-template-columns: auto calc(330 * var(--u)); gap: calc(4 * var(--u)) calc(8 * var(--u)); max-width: 100%; max-height: 100%; overflow: auto; }
+.mon-filter { display: flex; gap: calc(3 * var(--u)); margin-top: calc(2 * var(--u)); align-items: stretch; }
+.mon-search { flex: 1; min-width: 0; font: inherit; color: #fff; background: #000; border: var(--u) solid var(--yellow); padding: var(--u) calc(3 * var(--u)); outline: none; }
+.mon-search::placeholder { color: #888; }
+.type-filter { white-space: nowrap; padding: var(--u) calc(3 * var(--u)); }
 .mon-grid { display: grid; grid-template-columns: repeat(12, calc(18 * var(--u))); gap: calc(2 * var(--u)); margin-top: calc(2 * var(--u)); }
 /* 200 Pokémon: 13 rows show, the rest scroll inside the list. */
 .mon-grid { max-height: calc(258 * var(--u)); overflow-y: auto; overflow-x: hidden; padding: calc(2 * var(--u)) calc(4 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)); scrollbar-width: thin; scrollbar-color: var(--yellow) #000; }

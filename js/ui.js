@@ -20,7 +20,7 @@ const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const TYPE_ORDER = ['???', 'Bug', 'Dark', 'Dragon', 'Electric', 'Fairy', 'Fighting', 'Fire', 'Flying', 'Ghost', 'Grass', 'Ground', 'Ice', 'Normal', 'Poison', 'Psychic', 'Rock', 'Steel', 'Water'];
 const TABS = ['Stats', 'Skills', 'Equipment', 'Personality'];
 const OVERLAYS = ['settings', 'credits', 'info', 'editor', 'pause', 'result'];
-export const VERSION = 'v3.1';
+export const VERSION = 'v3.2';
 
 const KEYS = {
   up: ['ArrowUp', 'KeyW'],
@@ -310,6 +310,7 @@ export class UI {
     root.innerHTML = `<div class="win solid editor">
       <div class="ed-left">
         <div class="cyan ed-label"></div>
+        <div class="mon-filter"><input class="mon-search" type="search" autocomplete="off" spellcheck="false"><button class="nav type-filter" type="button"></button></div>
         <div class="mon-grid">${this.roster
           .map((k) => `<button class="nav mon-cell" type="button" data-species="${k}"><img src="${this.arts[k].portraits.Normal}" alt="" loading="lazy"></button>`)
           .join('')}</div>
@@ -332,6 +333,37 @@ export class UI {
         this.renderEditor();
       }),
     );
+    // Search by name (English or Korean) and filter by type: 1000+ Pokémon in one grid.
+    this.monFilter ||= { q: '', type: '' };
+    const search = $('.mon-search', root);
+    const typeBtn = $('.type-filter', root);
+    search.placeholder = t('searchMon');
+    search.value = this.monFilter.q;
+    const applyFilter = () => {
+      const q = this.monFilter.q.trim().toLowerCase();
+      const ty = this.monFilter.type;
+      typeBtn.innerHTML = ty ? `${orb(ty)}${typeName(ty)}` : t('allTypes');
+      for (const b of $$('.mon-cell', root)) {
+        const k = b.dataset.species;
+        const d = DB.pokedex[k];
+        const ok = (!ty || d.types.includes(ty)) && (!q || k.includes(q) || d.name.toLowerCase().includes(q) || mon(k).toLowerCase().includes(q));
+        b.style.display = ok ? '' : 'none';
+      }
+    };
+    const onSearch = () => {
+      this.monFilter.q = search.value;
+      applyFilter();
+    };
+    search.addEventListener('input', onSearch);
+    search.addEventListener('search', onSearch); // the box's own clear (Esc / ×)
+    search.addEventListener('blur', onSearch);
+    typeBtn.addEventListener('click', () => {
+      const list = ['', ...TYPE_ORDER.filter((x) => x !== '???')];
+      this.monFilter.type = list[(list.indexOf(this.monFilter.type) + 1) % list.length];
+      this.game.sfx('tick');
+      applyFilter();
+    });
+    applyFilter();
     $$('.tab', root).forEach((b) =>
       b.addEventListener('click', () => {
         this.edit.tab = b.dataset.tab;

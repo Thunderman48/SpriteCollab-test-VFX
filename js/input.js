@@ -22,6 +22,11 @@ export class Input {
     this.padPrev = {};
 
     addEventListener('keydown', (e) => {
+      // Typing in a text box (the Pokémon search) isn't game input; Escape / Enter leave the box.
+      if (e.target?.tagName === 'INPUT') {
+        if (e.code === 'Escape' || e.code === 'Enter') e.target.blur();
+        return;
+      }
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'Tab'].includes(e.code)) e.preventDefault();
       if (!this.down.has(e.code)) this.listeners.forEach((fn) => fn(e.code));
       this.down.add(e.code);
