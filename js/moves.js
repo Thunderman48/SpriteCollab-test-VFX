@@ -4,7 +4,7 @@ import { DB } from './combat.js';
 import { Effect, Beam, Telegraph } from './vfx.js';
 import { selfMove, burnGround, weatherNow, hasPriority, terrainNow, ab } from './effects.js';
 import { DASH, MELEE } from './motion.js';
-import { PROJ, BEAMS, BURSTS, zone, pull, hazardMove, drawChain } from './patterns.js';
+import { PROJ, BEAMS, BURSTS, zone, pull, hazardMove, drawChain, delayedMove } from './patterns.js';
 import { inflict } from './effects.js';
 
 export const MOVEFX = { common: {}, moves: {} };
@@ -560,6 +560,11 @@ const BEHAVIORS = {
       selfMove(game, c, cast);
       game.after(0.15, cast.finish, null);
     }, cast);
+  },
+
+  /** Future Sight / Doom Desire (js/patterns.js). */
+  delayed(game, c, t, cast) {
+    delayedMove(game, c, t, cast);
   },
 
   /** Spikes / Toxic Spikes / Stealth Rock (js/patterns.js). */

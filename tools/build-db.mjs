@@ -60,7 +60,7 @@ function effectsOf(m) {
   if (m.weather) e.weather = toId(m.weather);
   if (m.selfSwitch) e.selfSwitch = true;
   if (m.multihit) e.multihit = m.multihit;
-  const flags = ['contact', 'punch', 'bite', 'sound', 'slicing', 'bullet', 'powder', 'cantusetwice', 'pulse'].filter((f) => m.flags?.[f]);
+  const flags = ['contact', 'punch', 'bite', 'sound', 'slicing', 'bullet', 'powder', 'cantusetwice', 'pulse', 'dance', 'wind'].filter((f) => m.flags?.[f]);
   if (flags.length) e.flags = flags;
   return e;
 }

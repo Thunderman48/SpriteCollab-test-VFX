@@ -386,6 +386,7 @@ class Game {
   }
 
   onKO(f) {
+    (this.lastFaint ||= {})[f.team] = this.fightTime || 0; // Retaliate
     if (this.state !== 'fight') return;
     this.ui.log(t('fainted', { who: this.who(f) }));
     this.sfx('ko');

@@ -531,7 +531,8 @@
     "shortDesc": "Lasts 2-3 turns. Confuses the user afterwards.",
     "locked": true,
     "flags": [
-      "contact"
+      "contact",
+      "dance"
     ]
   },
   "solarbeam": {
@@ -1415,7 +1416,10 @@
     "shortDesc": "Raises the user's Attack by 2.",
     "boosts": {
       "atk": 2
-    }
+    },
+    "flags": [
+      "dance"
+    ]
   },
   "dragondance": {
     "id": "dragondance",
@@ -1433,7 +1437,10 @@
     "boosts": {
       "atk": 1,
       "spe": 1
-    }
+    },
+    "flags": [
+      "dance"
+    ]
   },
   "nastyplot": {
     "id": "nastyplot",
@@ -1763,7 +1770,10 @@
     "target": "all",
     "cooldown": 15,
     "shortDesc": "For 5 turns, a sandstorm rages. Rock: 1.5× SpD.",
-    "weather": "sandstorm"
+    "weather": "sandstorm",
+    "flags": [
+      "wind"
+    ]
   },
   "firefang": {
     "id": "firefang",
@@ -2149,7 +2159,10 @@
       "spa": 1,
       "spd": 1,
       "spe": 1
-    }
+    },
+    "flags": [
+      "dance"
+    ]
   },
   "aeroblast": {
     "id": "aeroblast",
@@ -2164,7 +2177,10 @@
     "target": "any",
     "cooldown": 9,
     "shortDesc": "High critical hit ratio.",
-    "critRatio": 2
+    "critRatio": 2,
+    "flags": [
+      "wind"
+    ]
   },
   "sacredfire": {
     "id": "sacredfire",
@@ -2523,6 +2539,9 @@
         "chance": 10,
         "status": "brn"
       }
+    ],
+    "flags": [
+      "wind"
     ]
   },
   "freezedry": {
@@ -2695,6 +2714,9 @@
         "chance": 30,
         "volatile": "confusion"
       }
+    ],
+    "flags": [
+      "wind"
     ]
   },
   "blizzard": {
@@ -2715,6 +2737,9 @@
         "chance": 10,
         "status": "frz"
       }
+    ],
+    "flags": [
+      "wind"
     ]
   },
   "iciclecrash": {
@@ -2974,7 +2999,8 @@
       }
     ],
     "flags": [
-      "contact"
+      "contact",
+      "dance"
     ]
   },
   "aquajet": {
@@ -3508,6 +3534,9 @@
           "spe": -1
         }
       }
+    ],
+    "flags": [
+      "wind"
     ]
   },
   "hex": {
@@ -4291,6 +4320,9 @@
         "chance": 20,
         "status": "par"
       }
+    ],
+    "flags": [
+      "wind"
     ]
   },
   "spikes": {
@@ -4913,7 +4945,10 @@
     "priority": 0,
     "target": "allySide",
     "cooldown": 10,
-    "shortDesc": "For 4 turns, allies' Speed is doubled."
+    "shortDesc": "For 4 turns, allies' Speed is doubled.",
+    "flags": [
+      "wind"
+    ]
   },
   "reflect": {
     "id": "reflect",
@@ -5109,6 +5144,9 @@
           "spe": -1
         }
       }
+    ],
+    "flags": [
+      "wind"
     ]
   },
   "sandsearstorm": {
@@ -5129,6 +5167,9 @@
         "chance": 20,
         "status": "brn"
       }
+    ],
+    "flags": [
+      "wind"
     ]
   },
   "springtidestorm": {
@@ -5151,6 +5192,9 @@
           "atk": -1
         }
       }
+    ],
+    "flags": [
+      "wind"
     ]
   },
   "psystrike": {
@@ -5491,6 +5535,9 @@
           "spa": 1
         }
       }
+    ],
+    "flags": [
+      "dance"
     ]
   },
   "relicsong": {
@@ -6788,7 +6835,10 @@
       "atk": 1,
       "def": 1,
       "spe": 1
-    }
+    },
+    "flags": [
+      "dance"
+    ]
   },
   "cottonguard": {
     "id": "cottonguard",
@@ -7454,7 +7504,10 @@
     "shortDesc": "Lowers the target's Attack by 2.",
     "boosts": {
       "atk": -2
-    }
+    },
+    "flags": [
+      "dance"
+    ]
   },
   "stockpile": {
     "id": "stockpile",
@@ -7792,7 +7845,10 @@
     "priority": 0,
     "target": "allAdjacent",
     "cooldown": 3,
-    "shortDesc": "No additional effect. Hits adjacent Pokemon."
+    "shortDesc": "No additional effect. Hits adjacent Pokemon.",
+    "flags": [
+      "wind"
+    ]
   },
   "echoedvoice": {
     "id": "echoedvoice",
@@ -8162,7 +8218,10 @@
     "target": "allAdjacent",
     "cooldown": 7.5,
     "shortDesc": "Confuses adjacent Pokemon.",
-    "volatile": "confusion"
+    "volatile": "confusion",
+    "flags": [
+      "dance"
+    ]
   },
   "chatter": {
     "id": "chatter",
@@ -8439,5 +8498,493 @@
     "cooldown": 3,
     "shortDesc": "High critical hit ratio.",
     "critRatio": 2
+  },
+  "futuresight": {
+    "id": "futuresight",
+    "name": "Future Sight",
+    "type": "Psychic",
+    "category": "Special",
+    "power": 120,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Hits two turns after being used.",
+    "noProtect": true
+  },
+  "doomdesire": {
+    "id": "doomdesire",
+    "name": "Doom Desire",
+    "type": "Steel",
+    "category": "Special",
+    "power": 140,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "Hits two turns after being used.",
+    "noProtect": true
+  },
+  "sleeptalk": {
+    "id": "sleeptalk",
+    "name": "Sleep Talk",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 10,
+    "priority": 0,
+    "target": "self",
+    "cooldown": 15,
+    "shortDesc": "User must be asleep. Uses another known move."
+  },
+  "snore": {
+    "id": "snore",
+    "name": "Snore",
+    "type": "Normal",
+    "category": "Special",
+    "power": 50,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "User must be asleep. 30% chance to flinch target.",
+    "secondary": [
+      {
+        "chance": 30,
+        "volatile": "flinch"
+      }
+    ],
+    "flags": [
+      "sound"
+    ]
+  },
+  "charge": {
+    "id": "charge",
+    "name": "Charge",
+    "type": "Electric",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 20,
+    "priority": 0,
+    "target": "self",
+    "cooldown": 7.5,
+    "shortDesc": "+1 SpD, user's next Electric move 2× power.",
+    "boosts": {
+      "spd": 1
+    },
+    "volatile": "charge"
+  },
+  "autotomize": {
+    "id": "autotomize",
+    "name": "Autotomize",
+    "type": "Steel",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 15,
+    "priority": 0,
+    "target": "self",
+    "cooldown": 10,
+    "shortDesc": "Raises the user's Speed by 2; user loses 100 kg.",
+    "boosts": {
+      "spe": 2
+    }
+  },
+  "shoreup": {
+    "id": "shoreup",
+    "name": "Shore Up",
+    "type": "Ground",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 5,
+    "priority": 0,
+    "target": "self",
+    "cooldown": 30,
+    "shortDesc": "User restores 1/2 its max HP; 2/3 in Sandstorm."
+  },
+  "electricterrain": {
+    "id": "electricterrain",
+    "name": "Electric Terrain",
+    "type": "Electric",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 10,
+    "priority": 0,
+    "target": "all",
+    "cooldown": 15,
+    "shortDesc": "5 turns. Grounded: +Electric power, can't sleep."
+  },
+  "grassyterrain": {
+    "id": "grassyterrain",
+    "name": "Grassy Terrain",
+    "type": "Grass",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 10,
+    "priority": 0,
+    "target": "all",
+    "cooldown": 15,
+    "shortDesc": "5 turns. Grounded: +Grass power, +1/16 max HP."
+  },
+  "lunardance": {
+    "id": "lunardance",
+    "name": "Lunar Dance",
+    "type": "Psychic",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 10,
+    "priority": 0,
+    "target": "self",
+    "cooldown": 15,
+    "shortDesc": "User faints. Next hurt Pkmn is cured, max HP/PP.",
+    "flags": [
+      "dance"
+    ]
+  },
+  "cottonspore": {
+    "id": "cottonspore",
+    "name": "Cotton Spore",
+    "type": "Grass",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 40,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "cooldown": 3.75,
+    "shortDesc": "Lowers the target's Speed by 2.",
+    "boosts": {
+      "spe": -2
+    },
+    "flags": [
+      "powder"
+    ]
+  },
+  "psychoshift": {
+    "id": "psychoshift",
+    "name": "Psycho Shift",
+    "type": "Psychic",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 15,
+    "shortDesc": "Transfers the user's status ailment to the target."
+  },
+  "psychicnoise": {
+    "id": "psychicnoise",
+    "name": "Psychic Noise",
+    "type": "Psychic",
+    "category": "Special",
+    "power": 75,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "For 2 turns, the target is prevented from healing.",
+    "secondary": [
+      {
+        "chance": 100,
+        "volatile": "healblock"
+      }
+    ],
+    "flags": [
+      "sound"
+    ]
+  },
+  "snarl": {
+    "id": "snarl",
+    "name": "Snarl",
+    "type": "Dark",
+    "category": "Special",
+    "power": 55,
+    "accuracy": 95,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "cooldown": 3,
+    "shortDesc": "100% chance to lower the foe(s) Sp. Atk by 1.",
+    "secondary": [
+      {
+        "chance": 100,
+        "boosts": {
+          "spa": -1
+        }
+      }
+    ],
+    "flags": [
+      "sound"
+    ]
+  },
+  "paraboliccharge": {
+    "id": "paraboliccharge",
+    "name": "Parabolic Charge",
+    "type": "Electric",
+    "category": "Special",
+    "power": 65,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "allAdjacent",
+    "cooldown": 2.25,
+    "shortDesc": "User recovers 50% of the damage dealt.",
+    "drain": 0.5
+  },
+  "revelationdance": {
+    "id": "revelationdance",
+    "name": "Revelation Dance",
+    "type": "Normal",
+    "category": "Special",
+    "power": 90,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "Type varies based on the user's primary type.",
+    "flags": [
+      "dance"
+    ]
+  },
+  "belch": {
+    "id": "belch",
+    "name": "Belch",
+    "type": "Poison",
+    "category": "Special",
+    "power": 120,
+    "accuracy": 90,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Cannot be selected until the user eats a Berry."
+  },
+  "acidspray": {
+    "id": "acidspray",
+    "name": "Acid Spray",
+    "type": "Poison",
+    "category": "Special",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "100% chance to lower the target's Sp. Def by 2.",
+    "secondary": [
+      {
+        "chance": 100,
+        "boosts": {
+          "spd": -2
+        }
+      }
+    ],
+    "flags": [
+      "bullet"
+    ]
+  },
+  "venoshock": {
+    "id": "venoshock",
+    "name": "Venoshock",
+    "type": "Poison",
+    "category": "Special",
+    "power": 65,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Power doubles if the target is poisoned."
+  },
+  "smackdown": {
+    "id": "smackdown",
+    "name": "Smack Down",
+    "type": "Rock",
+    "category": "Physical",
+    "power": 50,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "Removes the target's Ground immunity.",
+    "volatile": "smackdown"
+  },
+  "fusionflare": {
+    "id": "fusionflare",
+    "name": "Fusion Flare",
+    "type": "Fire",
+    "category": "Special",
+    "power": 100,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "Power doubles if used after Fusion Bolt this turn."
+  },
+  "fusionbolt": {
+    "id": "fusionbolt",
+    "name": "Fusion Bolt",
+    "type": "Electric",
+    "category": "Physical",
+    "power": 100,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "Power doubles if used after Fusion Flare this turn."
+  },
+  "geargrind": {
+    "id": "geargrind",
+    "name": "Gear Grind",
+    "type": "Steel",
+    "category": "Physical",
+    "power": 50,
+    "accuracy": 85,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "Hits 2 times in one turn.",
+    "multihit": 2,
+    "flags": [
+      "contact"
+    ]
+  },
+  "multiattack": {
+    "id": "multiattack",
+    "name": "Multi-Attack",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 120,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Type varies based on the held Memory.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "stompingtantrum": {
+    "id": "stompingtantrum",
+    "name": "Stomping Tantrum",
+    "type": "Ground",
+    "category": "Physical",
+    "power": 75,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Power doubles if the user's last move failed.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "retaliate": {
+    "id": "retaliate",
+    "name": "Retaliate",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 70,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "Power doubles if an ally fainted last turn.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "finalgambit": {
+    "id": "finalgambit",
+    "name": "Final Gambit",
+    "type": "Fighting",
+    "category": "Special",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "Does damage equal to the user's HP. User faints."
+  },
+  "bugbite": {
+    "id": "bugbite",
+    "name": "Bug Bite",
+    "type": "Bug",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "User steals and eats the target's Berry.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "pluck": {
+    "id": "pluck",
+    "name": "Pluck",
+    "type": "Flying",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "any",
+    "cooldown": 2.25,
+    "shortDesc": "User steals and eats the target's Berry.",
+    "flags": [
+      "contact"
+    ]
   }
 }

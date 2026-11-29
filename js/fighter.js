@@ -183,6 +183,10 @@ export class Fighter {
     const w = weatherNow(this.game);
     if (k === 'spe' && sideOn(this.game, this.team, 'tailwind')) v *= 2;
     if (k === 'spe' && ab(this, 'slushrush') && w === 'snowscape') v *= 2;
+    if (k === 'def' && ab(this, 'grasspelt') && terrainNow(this.game) === 'grassy') v *= 1.5;
+    if (k === 'spa' && ab(this, 'minus') && this.game.fighters?.some((o) => o !== this && !o.ko && o.team === this.team)) v *= 1.5;
+    // Shields Down: below half HP Minior's core is exposed (faster and stronger, but fragile).
+    if (ab(this, 'shieldsdown') && this.hp < this.maxHp / 2) v *= { atk: 1.6, spa: 1.6, spe: 1.6, def: 0.6, spd: 0.6 }[k] || 1;
     // Flower Gift: in sun it and its partner get Attack and Sp. Def ×1.5.
     if ((k === 'atk' || k === 'spd') && w === 'sunnyday' && this.game.fighters?.some((o) => !o.ko && o.team === this.team && ab(o, 'flowergift'))) v *= 1.5;
     if ((k === 'atk' || k === 'spe') && this.slowT > 0) v *= 0.5; // Slow Start
@@ -236,6 +240,7 @@ export class Fighter {
   /** Mark a one-shot held item (berry / seed) as used, with log + sparkle. */
   useItem(message) {
     this.itemSpent = true;
+    this.ateBerry = true; // Belch
     this.itemGone = true; // Unburden
     this.game.ui.log(message);
     this.game.addEffect(new Effect(MOVEFX.common.spawn, this.x, this.y, { layer: 'over' }));
@@ -243,6 +248,7 @@ export class Fighter {
   }
 
   heal(amount) {
+    if (this.healBlockT > 0) return 0; // Psychic Noise: can't heal
     // Sudden death: healing shrinks as damage grows (×2 damage = half healing, ×3 = a third...).
     if (this.game.damageMul > 1) amount /= this.game.damageMul;
     const before = this.hp;
@@ -443,7 +449,14 @@ export class Fighter {
    * (in range, not immune, not a wasted buff/heal...). Outrage keeps raging.
    */
   tryAutoCast(opp) {
-    if (this.cast || this.castGap > 0 || !this.still || this.stunned || this.loafT > 0) return;
+    if (this.cast || this.castGap > 0 || this.loafT > 0) return;
+    // Asleep: only Sleep Talk / Snore can be used.
+    if (this.status?.id === 'slp') {
+      const id = this.moves.find((x) => (x === 'sleeptalk' || x === 'snore') && this.cd[x] <= 0 && wantsMove(this.game, this, x, opp));
+      if (id) startCast(this.game, this, opp, id);
+      return;
+    }
+    if (!this.still || this.stunned) return;
     // Outrage keeps raging; Encore repeats the last skill.
     const list = this.lock ? [this.lock.id] : this.encore ? [this.encore.id] : this.moves;
     // Struggle: a Pokémon with no way to deal damage (Wobbuffet) struggles after 5 s without attacking.

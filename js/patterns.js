@@ -558,6 +558,48 @@ export function pull(game, c, p, radius, time, strength) {
   });
 }
 
+// ---------------------------------------------------------------- delayed strikes
+/**
+ * Future Sight / Doom Desire: the user is free right away; a mark hangs over the target and follows it,
+ * stops moving for the last moment (dodge out of it!), then the attack lands.
+ */
+export function delayedMove(game, c, t, cast) {
+  const d = cast.def;
+  cast.release();
+  cast.track = false;
+  c.sprite.play(d.anim, { loop: false, restart: true });
+  game.sfx?.('charge');
+  const wait = d.wait || 2.5;
+  const lock = d.lock || 0.45;
+  const p = { x: t.x, y: t.y };
+  let tt = 0;
+  const orb = game.addEffect(new Effect(d.mark, p.x, p.y - 34, { loop: true, layer: 'over', life: wait }));
+  let ring = null;
+  game.addUpdater((dt) => {
+    tt += dt;
+    if (t.alive && tt < wait - lock) {
+      p.x += (t.x - p.x) * Math.min(1, dt * 6);
+      p.y += (t.y - p.y) * Math.min(1, dt * 6);
+    } else if (!ring) ring = game.addEffect(new Telegraph(p.x, p.y + 4, d.radius, lock));
+    orb.x = p.x;
+    orb.y = p.y - 34 + Math.sin(tt * 6) * 3;
+    if (tt < wait) return false;
+    if (c.ko) return true;
+    spawnFx(game, d.hit, p.x, p.y - 6);
+    spawnFx(game, d.hit2, p.x, p.y, { layer: 'under' });
+    if (d.pillar) game.addEffect(new Beam({ ...d.pillar }, p.x, p.y + 6, -Math.PI / 2));
+    game.shake(d.shake || 6, 0.3);
+    game.sfx?.('boom');
+    for (const e of game.enemiesOf(c)) {
+      if (Math.hypot(e.x - p.x, (e.y - p.y) / 0.7) > d.radius + e.radius) continue;
+      if (game.dodges(c, e)) game.dodgedText(e);
+      else game.applyHit(c, e, cast, { angle: Math.atan2(e.y - p.y, e.x - p.x), noFx: true });
+    }
+    return true;
+  });
+  game.after(0.4, cast.finish, null);
+}
+
 // ---------------------------------------------------------------- hazards
 /** One spike / rock lying on the field. Foes that step on it set it off. */
 class Hazard {

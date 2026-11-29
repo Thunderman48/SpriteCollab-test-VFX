@@ -103,7 +103,9 @@
       "endure",
       "echoedvoice",
       "furycutter",
-      "cosmicpower"
+      "cosmicpower",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 22,
     "flying": true,
@@ -219,7 +221,11 @@
       "endure",
       "healpulse",
       "furycutter",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "retaliate",
+      "finalgambit"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -311,7 +317,10 @@
       "scaryface",
       "endure",
       "mudshot",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -422,7 +431,12 @@
       "nightshade",
       "dreameater",
       "dynamicpunch",
-      "shadowpunch"
+      "shadowpunch",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -564,7 +578,12 @@
       "payday",
       "bubblebeam",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "stompingtantrum"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -680,7 +699,9 @@
       "echoedvoice",
       "furyswipes",
       "furycutter",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -792,7 +813,10 @@
       "bubblebeam",
       "mudshot",
       "dynamicpunch",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "smackdown"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -881,7 +905,13 @@
       "magicalleaf",
       "petalblizzard",
       "echoedvoice",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "acidspray",
+      "venoshock",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -978,7 +1008,11 @@
       "echoedvoice",
       "dynamicpunch",
       "reversal",
-      "teeterdance"
+      "teeterdance",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain"
     ],
     "hurtRadius": 12,
     "flying": false,
@@ -1077,7 +1111,10 @@
       "scaryface",
       "endure",
       "echoedvoice",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 22,
     "flying": false,
@@ -1183,7 +1220,10 @@
       "scaryface",
       "endure",
       "echoedvoice",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 22,
     "flying": false,
@@ -1286,7 +1326,9 @@
       "endure",
       "dreameater",
       "echoedvoice",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 22,
     "flying": false,
@@ -1394,7 +1436,9 @@
       "echoedvoice",
       "furycutter",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -1506,7 +1550,11 @@
       "nightshade",
       "dreameater",
       "magicalleaf",
-      "echoedvoice"
+      "echoedvoice",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -1607,7 +1655,12 @@
       "endure",
       "furycutter",
       "dynamicpunch",
-      "cosmicpower"
+      "cosmicpower",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -1728,7 +1781,13 @@
       "mudshot",
       "furycutter",
       "dynamicpunch",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -1803,7 +1862,10 @@
       "endure",
       "bide",
       "payday",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 12,
     "flying": false,
@@ -1924,7 +1986,13 @@
       "bide",
       "payday",
       "bubblebeam",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "belch",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -2047,7 +2115,10 @@
       "bide",
       "bubblebeam",
       "furycutter",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -2143,7 +2214,11 @@
       "bide",
       "dreameater",
       "payday",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -2241,7 +2316,9 @@
       "endure",
       "bide",
       "bubblebeam",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -2344,7 +2421,11 @@
       "bide",
       "nightshade",
       "dreameater",
-      "dynamicpunch"
+      "dynamicpunch",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychoshift"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -2440,7 +2521,12 @@
       "endure",
       "bide",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -2543,7 +2629,11 @@
       "dreameater",
       "bubblebeam",
       "echoedvoice",
-      "muddywater"
+      "muddywater",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -2640,7 +2730,11 @@
       "morningsun",
       "bide",
       "furycutter",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "bugbite"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -2737,7 +2831,10 @@
       "furycutter",
       "dynamicpunch",
       "reversal",
-      "flamewheel"
+      "flamewheel",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -2836,7 +2933,10 @@
       "magicalleaf",
       "furycutter",
       "dynamicpunch",
-      "shedtail"
+      "shedtail",
+      "sleeptalk",
+      "snore",
+      "grassyterrain"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -2944,7 +3044,11 @@
       "echoedvoice",
       "dynamicpunch",
       "iceball",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -3057,7 +3161,11 @@
       "endure",
       "furyswipes",
       "reversal",
-      "flamewheel"
+      "flamewheel",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "retaliate"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -3151,7 +3259,9 @@
       "swagger",
       "scaryface",
       "endure",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -3255,7 +3365,12 @@
       "endure",
       "dreameater",
       "echoedvoice",
-      "furycutter"
+      "furycutter",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -3373,7 +3488,13 @@
       "dreameater",
       "magicalleaf",
       "echoedvoice",
-      "skyattack"
+      "skyattack",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychoshift",
+      "retaliate",
+      "pluck"
     ],
     "hurtRadius": 15,
     "flying": true,
@@ -3644,7 +3765,22 @@
       "reversal",
       "skyattack",
       "cosmicpower",
-      "muddywater"
+      "muddywater",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "grassyterrain",
+      "psychicnoise",
+      "snarl",
+      "acidspray",
+      "venoshock",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate",
+      "bugbite",
+      "pluck"
     ],
     "hurtRadius": 12,
     "flying": true,
@@ -3750,7 +3886,12 @@
       "endure",
       "dreameater",
       "dynamicpunch",
-      "cosmicpower"
+      "cosmicpower",
+      "futuresight",
+      "doomdesire",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 12,
     "flying": true,
@@ -3848,7 +3989,11 @@
       "scaryface",
       "endure",
       "nightshade",
-      "dreameater"
+      "dreameater",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -3945,7 +4090,11 @@
       "swagger",
       "endure",
       "mudshot",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "retaliate"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -4041,7 +4190,11 @@
       "morningsun",
       "bide",
       "reversal",
-      "flamewheel"
+      "flamewheel",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -4138,7 +4291,10 @@
       "endure",
       "bide",
       "nightshade",
-      "dreameater"
+      "dreameater",
+      "sleeptalk",
+      "snore",
+      "snarl"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -4230,7 +4386,10 @@
       "payday",
       "bubblebeam",
       "echoedvoice",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -4320,7 +4479,12 @@
       "endure",
       "bide",
       "payday",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "retaliate"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -4412,7 +4576,10 @@
       "endure",
       "bide",
       "payday",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -4509,7 +4676,12 @@
       "dreameater",
       "payday",
       "magicalleaf",
-      "echoedvoice"
+      "echoedvoice",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "retaliate"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -4598,7 +4770,10 @@
       "bide",
       "payday",
       "magicalleaf",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -4732,7 +4907,11 @@
       "echoedvoice",
       "furycutter",
       "reversal",
-      "aquacutter"
+      "aquacutter",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -4825,7 +5004,11 @@
       "copycat",
       "endure",
       "nightshade",
-      "furyswipes"
+      "furyswipes",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -4920,7 +5103,9 @@
       "copycat",
       "endure",
       "nightshade",
-      "dreameater"
+      "dreameater",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 12,
     "flying": false,
@@ -5027,7 +5212,12 @@
       "screech",
       "scaryface",
       "endure",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "belch",
+      "stompingtantrum"
     ],
     "hurtRadius": 20,
     "flying": true,
@@ -5118,7 +5308,10 @@
       "screech",
       "endure",
       "morningsun",
-      "flamewheel"
+      "flamewheel",
+      "sleeptalk",
+      "snore",
+      "bugbite"
     ],
     "hurtRadius": 18,
     "flying": true,
@@ -5208,7 +5401,13 @@
       "endure",
       "bide",
       "furycutter",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "smackdown",
+      "retaliate",
+      "bugbite"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -5298,7 +5497,9 @@
       "swagger",
       "endure",
       "mudshot",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -5412,7 +5613,11 @@
       "endure",
       "dreameater",
       "echoedvoice",
-      "skyattack"
+      "skyattack",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 22,
     "flying": true,
@@ -5515,7 +5720,11 @@
       "endure",
       "dreameater",
       "echoedvoice",
-      "skyattack"
+      "skyattack",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "pluck"
     ],
     "hurtRadius": 22,
     "flying": true,
@@ -5594,7 +5803,9 @@
       "swagger",
       "scaryface",
       "endure",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 22,
     "flying": false,
@@ -5701,7 +5912,11 @@
       "endure",
       "mudshot",
       "furycutter",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 22,
     "flying": false,
@@ -5801,7 +6016,11 @@
       "endure",
       "dreameater",
       "magicalleaf",
-      "echoedvoice"
+      "echoedvoice",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "grassyterrain"
     ],
     "hurtRadius": 12,
     "flying": true,
@@ -5889,7 +6108,9 @@
       "swagger",
       "endure",
       "nightshade",
-      "dreameater"
+      "dreameater",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 15,
     "flying": true,
@@ -5971,7 +6192,10 @@
       "scaryface",
       "endure",
       "mudshot",
-      "furyswipes"
+      "furyswipes",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -6084,7 +6308,11 @@
       "furyswipes",
       "furycutter",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -6177,7 +6405,9 @@
       "dive",
       "batonpass",
       "endure",
-      "nightshade"
+      "nightshade",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 18,
     "flying": true,
@@ -6269,7 +6499,11 @@
       "endure",
       "bide",
       "mudshot",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "acidspray",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -6358,7 +6592,10 @@
       "morningsun",
       "bide",
       "furycutter",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "bugbite"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -6456,7 +6693,9 @@
       "bide",
       "dreameater",
       "bubblebeam",
-      "cosmicpower"
+      "cosmicpower",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -6552,7 +6791,10 @@
       "scaryface",
       "endure",
       "bide",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "smackdown"
     ],
     "hurtRadius": 18,
     "flying": true,
@@ -6687,7 +6929,11 @@
       "magicalleaf",
       "echoedvoice",
       "dynamicpunch",
-      "cosmicpower"
+      "cosmicpower",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -6812,7 +7058,12 @@
       "echoedvoice",
       "furycutter",
       "dynamicpunch",
-      "muddywater"
+      "muddywater",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "belch"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -6897,7 +7148,12 @@
       "batonpass",
       "endure",
       "bide",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "pluck"
     ],
     "hurtRadius": 20,
     "flying": true,
@@ -6985,7 +7241,10 @@
       "endure",
       "morningsun",
       "bide",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "pluck"
     ],
     "hurtRadius": 20,
     "flying": true,
@@ -7074,7 +7333,10 @@
       "endure",
       "bide",
       "bubblebeam",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "pluck"
     ],
     "hurtRadius": 20,
     "flying": true,
@@ -7180,7 +7442,11 @@
       "furycutter",
       "dynamicpunch",
       "flatter",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -7277,7 +7543,11 @@
       "superfang",
       "dreameater",
       "mudshot",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -7365,7 +7635,9 @@
       "bide",
       "octazooka",
       "bubblebeam",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -7453,7 +7725,11 @@
       "endure",
       "furycutter",
       "reversal",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "autotomize",
+      "pluck"
     ],
     "hurtRadius": 17,
     "flying": true,
@@ -7541,7 +7817,10 @@
       "dive",
       "swagger",
       "endure",
-      "bubblebeam"
+      "bubblebeam",
+      "sleeptalk",
+      "snore",
+      "snarl"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -7633,7 +7912,11 @@
       "bide",
       "superfang",
       "poisonfang",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "pluck"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -7732,7 +8015,12 @@
       "magicalleaf",
       "furycutter",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "venoshock",
+      "retaliate"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -7853,7 +8141,12 @@
       "endure",
       "furycutter",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "autotomize",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -7952,7 +8245,11 @@
       "endure",
       "bide",
       "mudshot",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "bugbite"
     ],
     "hurtRadius": 18,
     "flying": true,
@@ -8057,7 +8354,13 @@
       "endure",
       "healpulse",
       "dreameater",
-      "furycutter"
+      "furycutter",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychoshift",
+      "psychicnoise",
+      "retaliate"
     ],
     "hurtRadius": 18,
     "flying": true,
@@ -8161,7 +8464,10 @@
       "bide",
       "bubblebeam",
       "echoedvoice",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "pluck"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -8244,7 +8550,12 @@
       "swagger",
       "scaryface",
       "endure",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "snarl"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -8332,7 +8643,12 @@
       "endure",
       "magicalleaf",
       "petalblizzard",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "cottonspore",
+      "venoshock"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -8425,7 +8741,11 @@
       "endure",
       "mudshot",
       "furycutter",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -8518,7 +8838,11 @@
       "burningjealousy",
       "swagger",
       "scaryface",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum",
+      "bugbite"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -8604,7 +8928,10 @@
       "scaryface",
       "endure",
       "magicalleaf",
-      "petalblizzard"
+      "petalblizzard",
+      "sleeptalk",
+      "snore",
+      "grassyterrain"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -8695,7 +9022,11 @@
       "swagger",
       "scaryface",
       "endure",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "stompingtantrum"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -8796,7 +9127,13 @@
       "swagger",
       "scaryface",
       "endure",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -8884,7 +9221,12 @@
       "endure",
       "bide",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -8982,7 +9324,10 @@
       "swagger",
       "scaryface",
       "endure",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "fusionflare"
     ],
     "hurtRadius": 22,
     "flying": true,
@@ -9081,7 +9426,12 @@
       "swagger",
       "scaryface",
       "endure",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "fusionbolt"
     ],
     "hurtRadius": 22,
     "flying": true,
@@ -9161,7 +9511,9 @@
       "dualwingbeat",
       "swagger",
       "featherdance",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -9262,7 +9614,10 @@
       "batonpass",
       "endure",
       "reversal",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -9362,7 +9717,12 @@
       "nightshade",
       "magicalleaf",
       "echoedvoice",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "smackdown",
+      "pluck"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -9466,7 +9826,11 @@
       "endure",
       "payday",
       "furyswipes",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -9563,7 +9927,10 @@
       "charm",
       "endure",
       "bubblebeam",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -9649,7 +10016,11 @@
       "charm",
       "scaryface",
       "endure",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "stompingtantrum"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -9739,7 +10110,11 @@
       "endure",
       "superfang",
       "mudshot",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "smackdown"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -9831,7 +10206,12 @@
       "scaryface",
       "endure",
       "mudshot",
-      "magicalleaf"
+      "magicalleaf",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "snarl",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -9923,7 +10303,10 @@
       "batonpass",
       "endure",
       "mudshot",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "smackdown"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -10016,7 +10399,9 @@
       "copycat",
       "endure",
       "magicalleaf",
-      "petalblizzard"
+      "petalblizzard",
+      "sleeptalk",
+      "grassyterrain"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -10100,7 +10485,8 @@
       "fling",
       "spite",
       "endure",
-      "nightshade"
+      "nightshade",
+      "sleeptalk"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -10201,7 +10587,11 @@
       "echoedvoice",
       "dynamicpunch",
       "reversal",
-      "teeterdance"
+      "teeterdance",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -10321,7 +10711,12 @@
       "echoedvoice",
       "furycutter",
       "dynamicpunch",
-      "flatter"
+      "flatter",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -10413,7 +10808,12 @@
       "bide",
       "mudshot",
       "furycutter",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "autotomize",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -10506,7 +10906,11 @@
       "endure",
       "bide",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -10601,7 +11005,10 @@
       "endure",
       "bide",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -10682,7 +11089,11 @@
       "endure",
       "bide",
       "furycutter",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "bugbite"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -10775,7 +11186,11 @@
       "scaryface",
       "endure",
       "bide",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -10868,7 +11283,13 @@
       "endure",
       "echoedvoice",
       "dynamicpunch",
-      "flatter"
+      "flatter",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "cottonspore",
+      "stompingtantrum"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -10972,7 +11393,10 @@
       "bubblebeam",
       "mudshot",
       "dynamicpunch",
-      "muddywater"
+      "muddywater",
+      "futuresight",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -11068,7 +11492,12 @@
       "screech",
       "scaryface",
       "endure",
-      "bide"
+      "bide",
+      "sleeptalk",
+      "snore",
+      "autotomize",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -11172,7 +11601,12 @@
       "endure",
       "furyswipes",
       "furycutter",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -11267,7 +11701,11 @@
       "scaryface",
       "endure",
       "mudshot",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -11354,7 +11792,12 @@
       "facade",
       "swagger",
       "scaryface",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "snarl"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -11441,7 +11884,11 @@
       "scaryface",
       "endure",
       "reversal",
-      "flamewheel"
+      "flamewheel",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "stompingtantrum"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -11547,7 +11994,10 @@
       "nightshade",
       "dreameater",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -11638,7 +12088,11 @@
       "endure",
       "superfang",
       "furycutter",
-      "poisonfang"
+      "poisonfang",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -11735,7 +12189,10 @@
       "endure",
       "dreameater",
       "echoedvoice",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "pluck"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -11844,7 +12301,12 @@
       "endure",
       "healpulse",
       "dreameater",
-      "furycutter"
+      "furycutter",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychoshift",
+      "retaliate"
     ],
     "hurtRadius": 18,
     "flying": true,
@@ -11945,7 +12407,12 @@
       "endure",
       "mudshot",
       "magicalleaf",
-      "spitup"
+      "spitup",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -12019,7 +12486,12 @@
       "mirrormove",
       "endure",
       "echoedvoice",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "retaliate",
+      "finalgambit",
+      "pluck"
     ],
     "hurtRadius": 15,
     "flying": true,
@@ -12127,7 +12599,13 @@
       "furycutter",
       "dynamicpunch",
       "reversal",
-      "flatter"
+      "flatter",
+      "sleeptalk",
+      "snore",
+      "belch",
+      "acidspray",
+      "venoshock",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -12226,7 +12704,12 @@
       "screech",
       "endure",
       "bide",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "stompingtantrum"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -12327,7 +12810,12 @@
       "endure",
       "bide",
       "dynamicpunch",
-      "flamewheel"
+      "flamewheel",
+      "sleeptalk",
+      "snore",
+      "belch",
+      "acidspray",
+      "stompingtantrum"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -12440,7 +12928,11 @@
       "dreameater",
       "mudshot",
       "furycutter",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "bugbite"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -12540,7 +13032,9 @@
       "endure",
       "bide",
       "nightshade",
-      "dreameater"
+      "dreameater",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -12642,7 +13136,11 @@
       "scaryface",
       "endure",
       "echoedvoice",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -12736,7 +13234,10 @@
       "copycat",
       "endure",
       "furycutter",
-      "aquacutter"
+      "aquacutter",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -12819,7 +13320,11 @@
       "swagger",
       "screech",
       "endure",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "bugbite"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -12909,7 +13414,10 @@
       "batonpass",
       "endure",
       "furyswipes",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -12999,7 +13507,11 @@
       "scaryface",
       "endure",
       "furycutter",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -13113,7 +13625,13 @@
       "superfang",
       "mudshot",
       "magicalleaf",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -13217,7 +13735,11 @@
       "nightshade",
       "dreameater",
       "mudshot",
-      "echoedvoice"
+      "echoedvoice",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -13291,7 +13813,11 @@
       "screech",
       "endure",
       "furycutter",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "autotomize",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -13373,7 +13899,9 @@
       "swagger",
       "endure",
       "healpulse",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 21,
     "flying": false,
@@ -13456,7 +13984,10 @@
       "swagger",
       "endure",
       "dreameater",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "snarl"
     ],
     "hurtRadius": 21,
     "flying": true,
@@ -13564,7 +14095,11 @@
       "endure",
       "bide",
       "echoedvoice",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "autotomize",
+      "stompingtantrum"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -13650,7 +14185,11 @@
       "mirrormove",
       "endure",
       "echoedvoice",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -13749,7 +14288,11 @@
       "scaryface",
       "endure",
       "morningsun",
-      "cosmicpower"
+      "cosmicpower",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "snarl"
     ],
     "hurtRadius": 21,
     "flying": false,
@@ -13847,7 +14390,10 @@
       "nightshade",
       "dreameater",
       "skyattack",
-      "cosmicpower"
+      "cosmicpower",
+      "futuresight",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 21,
     "flying": true,
@@ -13934,7 +14480,11 @@
       "scaryface",
       "endure",
       "reversal",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "retaliate",
+      "pluck"
     ],
     "hurtRadius": 18,
     "flying": true,
@@ -14024,7 +14574,16 @@
       "charm",
       "screech",
       "scaryface",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "psychicnoise",
+      "snarl",
+      "belch",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -14118,7 +14677,11 @@
       "swagger",
       "scaryface",
       "endure",
-      "flatter"
+      "flatter",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -14198,7 +14761,11 @@
       "facade",
       "scaryface",
       "endure",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -14281,7 +14848,11 @@
       "scorchingsands",
       "scaryface",
       "endure",
-      "nightshade"
+      "nightshade",
+      "sleeptalk",
+      "snarl",
+      "belch",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -14371,7 +14942,8 @@
       "batonpass",
       "endure",
       "reversal",
-      "aquacutter"
+      "aquacutter",
+      "sleeptalk"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -14443,7 +15015,9 @@
       "skittersmack",
       "fling",
       "endure",
-      "flatter"
+      "flatter",
+      "sleeptalk",
+      "smackdown"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -14556,7 +15130,13 @@
       "furyswipes",
       "dynamicpunch",
       "shadowpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate",
+      "finalgambit"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -14648,7 +15228,11 @@
       "scaryface",
       "endure",
       "furycutter",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -14721,7 +15305,8 @@
       "thief",
       "fling",
       "endure",
-      "nightshade"
+      "nightshade",
+      "sleeptalk"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -14814,7 +15399,10 @@
       "scaryface",
       "endure",
       "mudshot",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snarl",
+      "stompingtantrum"
     ],
     "hurtRadius": 21,
     "flying": false,
@@ -14908,7 +15496,12 @@
       "bubblebeam",
       "echoedvoice",
       "furycutter",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -15005,7 +15598,9 @@
       "endure",
       "bide",
       "bubblebeam",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -15084,7 +15679,11 @@
       "batonpass",
       "endure",
       "bide",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "bugbite"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -15169,7 +15768,11 @@
       "endure",
       "morningsun",
       "bide",
-      "dreameater"
+      "dreameater",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "bugbite"
     ],
     "hurtRadius": 14,
     "flying": true,
@@ -15255,7 +15858,12 @@
       "swallow",
       "endure",
       "bide",
-      "spitup"
+      "spitup",
+      "sleeptalk",
+      "snore",
+      "belch",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -15343,7 +15951,12 @@
       "mudshot",
       "echoedvoice",
       "furyswipes",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum",
+      "finalgambit"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -15432,7 +16045,10 @@
       "conversion",
       "endure",
       "bide",
-      "dreameater"
+      "dreameater",
+      "sleeptalk",
+      "snore",
+      "charge"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -15519,7 +16135,10 @@
       "swagger",
       "batonpass",
       "endure",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -15621,7 +16240,12 @@
       "bide",
       "echoedvoice",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "belch",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -15744,7 +16368,12 @@
       "bubblebeam",
       "eggbomb",
       "echoedvoice",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "electricterrain",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -15844,7 +16473,11 @@
       "bubblebeam",
       "mudshot",
       "furycutter",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -15972,7 +16605,11 @@
       "mudshot",
       "furycutter",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -16060,7 +16697,11 @@
       "swagger",
       "screech",
       "endure",
-      "bide"
+      "bide",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -16159,7 +16800,11 @@
       "nightshade",
       "dreameater",
       "magicalleaf",
-      "echoedvoice"
+      "echoedvoice",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 14,
     "flying": true,
@@ -16253,7 +16898,10 @@
       "swagger",
       "scaryface",
       "endure",
-      "magicalleaf"
+      "magicalleaf",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -16408,7 +17056,16 @@
       "magicalleaf",
       "echoedvoice",
       "furycutter",
-      "cosmicpower"
+      "cosmicpower",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "electricterrain",
+      "grassyterrain",
+      "snarl",
+      "acidspray",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -16484,7 +17141,10 @@
       "batonpass",
       "endure",
       "magicalleaf",
-      "petalblizzard"
+      "petalblizzard",
+      "sleeptalk",
+      "snore",
+      "grassyterrain"
     ],
     "hurtRadius": 12,
     "flying": false,
@@ -16582,7 +17242,11 @@
       "swagger",
       "endure",
       "reversal",
-      "flamewheel"
+      "flamewheel",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "smackdown"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -16687,7 +17351,13 @@
       "scaryface",
       "endure",
       "superfang",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "acidspray",
+      "smackdown",
+      "retaliate"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -16773,7 +17443,10 @@
       "facade",
       "steelroller",
       "swagger",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "acidspray"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -16866,7 +17539,9 @@
       "swagger",
       "scaryface",
       "endure",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 21,
     "flying": false,
@@ -16953,7 +17628,10 @@
       "endure",
       "bubblebeam",
       "reversal",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -17050,7 +17728,13 @@
       "swagger",
       "batonpass",
       "endure",
-      "reversal"
+      "reversal",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "fusionflare",
+      "fusionbolt",
+      "finalgambit"
     ],
     "hurtRadius": 12,
     "flying": false,
@@ -17140,7 +17824,10 @@
       "swagger",
       "screech",
       "endure",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "bugbite"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -17222,7 +17909,11 @@
       "healpulse",
       "bubblebeam",
       "mudshot",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "smackdown"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -17320,7 +18011,10 @@
       "superfang",
       "dreameater",
       "echoedvoice",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 18,
     "flying": true,
@@ -17427,7 +18121,11 @@
       "endure",
       "nightshade",
       "dreameater",
-      "magicalleaf"
+      "magicalleaf",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "psychicnoise"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -17520,7 +18218,10 @@
       "swagger",
       "charm",
       "batonpass",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "smackdown"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -17612,7 +18313,11 @@
       "swagger",
       "scaryface",
       "endure",
-      "dreameater"
+      "dreameater",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -17705,7 +18410,11 @@
       "swagger",
       "scaryface",
       "endure",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -17805,7 +18514,12 @@
       "endure",
       "mudshot",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -17900,7 +18614,12 @@
       "endure",
       "mudshot",
       "furycutter",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "venoshock",
+      "bugbite"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -17987,7 +18706,10 @@
       "endure",
       "magicalleaf",
       "petalblizzard",
-      "teeterdance"
+      "teeterdance",
+      "sleeptalk",
+      "snore",
+      "grassyterrain"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -18085,7 +18807,11 @@
       "scaryface",
       "endure",
       "morningsun",
-      "cosmicpower"
+      "cosmicpower",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "autotomize"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -18178,7 +18904,10 @@
       "endure",
       "echoedvoice",
       "shadowpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -18266,7 +18995,12 @@
       "payday",
       "echoedvoice",
       "furyswipes",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "snarl"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -18349,7 +19083,10 @@
       "spite",
       "swagger",
       "endure",
-      "nightshade"
+      "nightshade",
+      "sleeptalk",
+      "snore",
+      "smackdown"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -18435,7 +19172,11 @@
       "facade",
       "scaryface",
       "endure",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -18514,7 +19255,10 @@
       "screech",
       "scaryface",
       "endure",
-      "cosmicpower"
+      "cosmicpower",
+      "sleeptalk",
+      "snore",
+      "venoshock"
     ],
     "hurtRadius": 22,
     "flying": false,
@@ -18603,7 +19347,11 @@
       "scaryface",
       "endure",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -18675,7 +19423,11 @@
       "scaryface",
       "endure",
       "nightshade",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -18744,7 +19496,11 @@
       "facade",
       "bounce",
       "screech",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -18839,7 +19595,11 @@
       "morningsun",
       "bide",
       "furycutter",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "bugbite"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -18921,7 +19681,10 @@
       "facade",
       "fling",
       "endure",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -19008,7 +19771,9 @@
       "scorchingsands",
       "spite",
       "endure",
-      "nightshade"
+      "nightshade",
+      "sleeptalk",
+      "acidspray"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -19096,7 +19861,8 @@
       "fling",
       "charm",
       "endure",
-      "reversal"
+      "reversal",
+      "sleeptalk"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -19179,7 +19945,9 @@
       "avalanche",
       "facade",
       "scaryface",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "stompingtantrum"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -19260,7 +20028,10 @@
       "scaryface",
       "endure",
       "mudshot",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -19342,7 +20113,11 @@
       "scaryface",
       "endure",
       "magicalleaf",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "grassyterrain",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -19434,7 +20209,13 @@
       "fling",
       "swagger",
       "scaryface",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "snarl",
+      "smackdown"
     ],
     "hurtRadius": 17,
     "flying": true,
@@ -19580,7 +20361,12 @@
       "swagger",
       "endure",
       "nightshade",
-      "dreameater"
+      "dreameater",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "stompingtantrum"
     ],
     "hurtRadius": 17,
     "flying": true,
@@ -19679,7 +20465,11 @@
       "charm",
       "endure",
       "nightshade",
-      "dreameater"
+      "dreameater",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -19769,7 +20559,11 @@
       "batonpass",
       "endure",
       "healpulse",
-      "magicalleaf"
+      "magicalleaf",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -19852,7 +20646,12 @@
       "scaryface",
       "endure",
       "dreameater",
-      "furycutter"
+      "furycutter",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "lunardance",
+      "psychoshift"
     ],
     "hurtRadius": 18,
     "flying": true,
@@ -19940,7 +20739,10 @@
       "swagger",
       "scaryface",
       "endure",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown"
     ],
     "hurtRadius": 18,
     "flying": true,
@@ -20028,7 +20830,11 @@
       "swagger",
       "scaryface",
       "endure",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": true,
@@ -20106,7 +20912,9 @@
       "mistyexplosion",
       "scaryface",
       "endure",
-      "flatter"
+      "flatter",
+      "sleeptalk",
+      "grassyterrain"
     ],
     "hurtRadius": 18,
     "flying": true,
@@ -20188,7 +20996,10 @@
       "charm",
       "endure",
       "echoedvoice",
-      "flatter"
+      "flatter",
+      "futuresight",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -20273,7 +21084,9 @@
       "endure",
       "healpulse",
       "echoedvoice",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -20359,7 +21172,11 @@
       "swagger",
       "scaryface",
       "endure",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "snarl"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -20446,7 +21263,11 @@
       "spite",
       "swagger",
       "endure",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -20532,7 +21353,9 @@
       "spite",
       "swagger",
       "endure",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 18,
     "flying": true,
@@ -20621,7 +21444,12 @@
       "scorchingsands",
       "burningjealousy",
       "swagger",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -20710,7 +21538,11 @@
       "swagger",
       "endure",
       "superfang",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain"
     ],
     "hurtRadius": 12,
     "flying": false,
@@ -20778,7 +21610,10 @@
       "facade",
       "steelroller",
       "endure",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "electricterrain"
     ],
     "hurtRadius": 21,
     "flying": false,
@@ -20878,7 +21713,9 @@
       "swagger",
       "batonpass",
       "endure",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -20961,7 +21798,12 @@
       "substitute",
       "risingvoltage",
       "facade",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "stompingtantrum",
+      "pluck"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -21039,7 +21881,10 @@
       "facade",
       "dive",
       "endure",
-      "superfang"
+      "superfang",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -21106,7 +21951,9 @@
       "explosion",
       "facade",
       "endure",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -21179,7 +22026,11 @@
       "lashout",
       "scaryface",
       "endure",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "stompingtantrum"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -21262,7 +22113,12 @@
       "steelroller",
       "screech",
       "scaryface",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -21345,7 +22201,10 @@
       "grassyglide",
       "endure",
       "magicalleaf",
-      "syrupbomb"
+      "syrupbomb",
+      "sleeptalk",
+      "grassyterrain",
+      "bugbite"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -21425,7 +22284,8 @@
       "endure",
       "superfang",
       "mudshot",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -21525,7 +22385,10 @@
       "dreameater",
       "echoedvoice",
       "reversal",
-      "teeterdance"
+      "teeterdance",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 13,
     "flying": true,
@@ -21619,7 +22482,10 @@
       "spitup",
       "echoedvoice",
       "skyattack",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "pluck"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -21709,7 +22575,11 @@
       "batonpass",
       "endure",
       "dreameater",
-      "magicalleaf"
+      "magicalleaf",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "bugbite"
     ],
     "hurtRadius": 12,
     "flying": true,
@@ -21790,7 +22660,10 @@
       "stockpile",
       "endure",
       "bubblebeam",
-      "spitup"
+      "spitup",
+      "sleeptalk",
+      "snore",
+      "bugbite"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -21875,7 +22748,12 @@
       "screech",
       "batonpass",
       "endure",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "bugbite"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -21964,7 +22842,12 @@
       "endure",
       "mudshot",
       "spitup",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "acidspray",
+      "venoshock",
+      "smackdown"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -22040,7 +22923,11 @@
       "scaryface",
       "endure",
       "bide",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -22124,7 +23011,10 @@
       "charm",
       "endure",
       "bide",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -22218,7 +23108,12 @@
       "scaryface",
       "endure",
       "poisonfang",
-      "firelash"
+      "firelash",
+      "sleeptalk",
+      "snore",
+      "belch",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -22281,7 +23176,9 @@
       "swagger",
       "screech",
       "endure",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 13,
     "flying": true,
@@ -22363,7 +23260,12 @@
       "swagger",
       "endure",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum",
+      "bugbite"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -22448,7 +23350,10 @@
       "batonpass",
       "endure",
       "superfang",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -22526,7 +23431,10 @@
       "screech",
       "batonpass",
       "endure",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "snore",
+      "snarl"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -22648,7 +23556,11 @@
       "furyswipes",
       "furycutter",
       "dynamicpunch",
-      "flatter"
+      "flatter",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -22748,7 +23660,9 @@
       "scaryface",
       "endure",
       "nightshade",
-      "dreameater"
+      "dreameater",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 14,
     "flying": true,
@@ -22825,7 +23739,10 @@
       "scaryface",
       "endure",
       "nightshade",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "snarl",
+      "stompingtantrum"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -22901,7 +23818,11 @@
       "rockpolish",
       "facade",
       "endure",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "acidspray",
+      "venoshock",
+      "smackdown"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -22980,7 +23901,10 @@
       "swagger",
       "screech",
       "scaryface",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -23056,7 +23980,9 @@
       "facade",
       "scaryface",
       "endure",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "snarl"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -23132,7 +24058,11 @@
       "scaryface",
       "endure",
       "magicalleaf",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "electricterrain",
+      "grassyterrain",
+      "retaliate"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -23192,7 +24122,10 @@
       "poltergeist",
       "spite",
       "endure",
-      "nightshade"
+      "nightshade",
+      "sleeptalk",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -23306,7 +24239,13 @@
       "nightshade",
       "dreameater",
       "dynamicpunch",
-      "cosmicpower"
+      "cosmicpower",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychoshift",
+      "psychicnoise",
+      "stompingtantrum"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -23392,7 +24331,12 @@
       "poweruppunch",
       "fling",
       "swagger",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 21,
     "flying": false,
@@ -23488,7 +24432,10 @@
       "bubblebeam",
       "mudshot",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -23564,7 +24511,11 @@
       "fling",
       "scaryface",
       "endure",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "charge",
+      "electricterrain",
+      "stompingtantrum"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -23657,7 +24608,13 @@
       "endure",
       "dreameater",
       "skyattack",
-      "cosmicpower"
+      "cosmicpower",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychoshift",
+      "smackdown",
+      "pluck"
     ],
     "hurtRadius": 15,
     "flying": true,
@@ -23774,7 +24731,11 @@
       "bide",
       "dreameater",
       "furyswipes",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "finalgambit",
+      "bugbite"
     ],
     "hurtRadius": 13,
     "flying": true,
@@ -23853,7 +24814,11 @@
       "screech",
       "scaryface",
       "endure",
-      "bide"
+      "bide",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -23927,7 +24892,11 @@
       "thief",
       "swagger",
       "endure",
-      "cosmicpower"
+      "cosmicpower",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 12,
     "flying": true,
@@ -24027,7 +24996,10 @@
       "endure",
       "furyswipes",
       "furycutter",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -24111,7 +25083,13 @@
       "endure",
       "superfang",
       "reversal",
-      "flatter"
+      "flatter",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "snarl",
+      "stompingtantrum"
     ],
     "hurtRadius": 12,
     "flying": false,
@@ -24190,7 +25168,11 @@
       "endure",
       "spitup",
       "reversal",
-      "aquacutter"
+      "aquacutter",
+      "sleeptalk",
+      "snore",
+      "belch",
+      "pluck"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -24267,7 +25249,9 @@
       "dive",
       "featherdance",
       "endure",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -24371,7 +25355,11 @@
       "endure",
       "reversal",
       "iceball",
-      "skyattack"
+      "skyattack",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "pluck"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -24471,7 +25459,10 @@
       "nightshade",
       "dreameater",
       "dynamicpunch",
-      "shadowpunch"
+      "shadowpunch",
+      "futuresight",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 18,
     "flying": true,
@@ -24600,7 +25591,12 @@
       "echoedvoice",
       "furycutter",
       "dynamicpunch",
-      "muddywater"
+      "muddywater",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "belch"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -24708,7 +25704,11 @@
       "mudshot",
       "spitup",
       "dynamicpunch",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "acidspray",
+      "stompingtantrum"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -24823,7 +25823,10 @@
       "dreameater",
       "magicalleaf",
       "dynamicpunch",
-      "teeterdance"
+      "teeterdance",
+      "futuresight",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -24918,7 +25921,11 @@
       "healpulse",
       "dreameater",
       "flatter",
-      "cosmicpower"
+      "cosmicpower",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -25004,7 +26011,10 @@
       "swagger",
       "batonpass",
       "endure",
-      "dreameater"
+      "dreameater",
+      "futuresight",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -25092,7 +26102,11 @@
       "batonpass",
       "endure",
       "payday",
-      "magicalleaf"
+      "magicalleaf",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "cottonspore"
     ],
     "hurtRadius": 13,
     "flying": true,
@@ -25171,7 +26185,11 @@
       "facade",
       "endure",
       "payday",
-      "magicalleaf"
+      "magicalleaf",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -25254,7 +26272,11 @@
       "swagger",
       "charm",
       "endure",
-      "dreameater"
+      "dreameater",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "cottonspore"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -25336,7 +26358,10 @@
       "endure",
       "mudshot",
       "spitup",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -25429,7 +26454,10 @@
       "scaryface",
       "endure",
       "bide",
-      "poisonfang"
+      "poisonfang",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -25526,7 +26554,9 @@
       "endure",
       "dreameater",
       "mudshot",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -25614,7 +26644,12 @@
       "risingvoltage",
       "facade",
       "swagger",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "paraboliccharge"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -25688,7 +26723,9 @@
       "thief",
       "skittersmack",
       "swagger",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 12,
     "flying": true,
@@ -25784,7 +26821,9 @@
       "swagger",
       "scaryface",
       "endure",
-      "dreameater"
+      "dreameater",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -25866,7 +26905,11 @@
       "endure",
       "magicalleaf",
       "petalblizzard",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "psychicnoise"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -25974,7 +27017,12 @@
       "scaryface",
       "endure",
       "echoedvoice",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -26068,7 +27116,13 @@
       "batonpass",
       "endure",
       "reversal",
-      "flatter"
+      "flatter",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "retaliate",
+      "pluck"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -26168,7 +27222,10 @@
       "mudshot",
       "furyswipes",
       "furycutter",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "smackdown"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -26255,7 +27312,11 @@
       "scaryface",
       "endure",
       "mudshot",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -26342,7 +27403,10 @@
       "swagger",
       "scaryface",
       "endure",
-      "iceball"
+      "iceball",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 21,
     "flying": false,
@@ -26442,7 +27506,11 @@
       "fly",
       "fling",
       "endure",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "stompingtantrum"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -26535,7 +27603,11 @@
       "endure",
       "superfang",
       "dreameater",
-      "poisonfang"
+      "poisonfang",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "venoshock"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -26621,7 +27693,10 @@
       "endure",
       "superfang",
       "spitup",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -26711,7 +27786,11 @@
       "scaryface",
       "batonpass",
       "endure",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -26791,7 +27870,11 @@
       "steelroller",
       "screech",
       "scaryface",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "stompingtantrum"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -26868,7 +27951,11 @@
       "octazooka",
       "mudshot",
       "reversal",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -26966,7 +28053,10 @@
       "endure",
       "superfang",
       "mudshot",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -27064,7 +28154,12 @@
       "endure",
       "mudshot",
       "furyswipes",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -27142,7 +28237,9 @@
       "batonpass",
       "endure",
       "nightshade",
-      "magicalleaf"
+      "magicalleaf",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 12,
     "flying": true,
@@ -27225,7 +28322,9 @@
       "thief",
       "scaryface",
       "endure",
-      "nightshade"
+      "nightshade",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -27301,7 +28400,12 @@
       "endure",
       "bubblebeam",
       "reversal",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "venoshock"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -27380,7 +28484,10 @@
       "skittersmack",
       "stunspore",
       "featherdance",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "bugbite"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -27454,7 +28561,9 @@
       "screech",
       "scaryface",
       "endure",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "bugbite"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -27547,7 +28656,10 @@
       "charm",
       "batonpass",
       "endure",
-      "superfang"
+      "superfang",
+      "sleeptalk",
+      "charge",
+      "electricterrain"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -27618,7 +28730,9 @@
       "facade",
       "dive",
       "scaryface",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "stompingtantrum"
     ],
     "hurtRadius": 22,
     "flying": false,
@@ -27722,7 +28836,13 @@
       "endure",
       "nightshade",
       "dreameater",
-      "echoedvoice"
+      "echoedvoice",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -27796,7 +28916,9 @@
       "swagger",
       "scaryface",
       "endure",
-      "flamewheel"
+      "flamewheel",
+      "sleeptalk",
+      "snarl"
     ],
     "hurtRadius": 13,
     "flying": true,
@@ -27887,7 +29009,10 @@
       "fling",
       "swagger",
       "endure",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -27984,7 +29109,10 @@
       "swagger",
       "batonpass",
       "endure",
-      "dreameater"
+      "dreameater",
+      "futuresight",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 13,
     "flying": true,
@@ -28064,7 +29192,13 @@
       "endure",
       "bide",
       "mudshot",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "smackdown",
+      "finalgambit",
+      "bugbite"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -28168,7 +29302,9 @@
       "superfang",
       "spitup",
       "dynamicpunch",
-      "poisonfang"
+      "poisonfang",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -28251,7 +29387,12 @@
       "swagger",
       "scaryface",
       "endure",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -28337,7 +29478,10 @@
       "scaryface",
       "endure",
       "magicalleaf",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -28425,7 +29569,10 @@
       "swagger",
       "scaryface",
       "endure",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -28501,7 +29648,8 @@
       "charm",
       "endure",
       "nightshade",
-      "magicalleaf"
+      "magicalleaf",
+      "sleeptalk"
     ],
     "hurtRadius": 14,
     "flying": true,
@@ -28601,7 +29749,10 @@
       "endure",
       "magicalleaf",
       "furycutter",
-      "reversal"
+      "reversal",
+      "futuresight",
+      "sleeptalk",
+      "electricterrain"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -28687,7 +29838,9 @@
       "charm",
       "batonpass",
       "endure",
-      "bubblebeam"
+      "bubblebeam",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 12,
     "flying": false,
@@ -28764,7 +29917,11 @@
       "spite",
       "swagger",
       "endure",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 15,
     "flying": true,
@@ -28841,7 +29998,11 @@
       "stockpile",
       "swallow",
       "endure",
-      "spitup"
+      "spitup",
+      "sleeptalk",
+      "charge",
+      "electricterrain",
+      "pluck"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -28934,7 +30095,14 @@
       "scaryface",
       "endure",
       "furycutter",
-      "poisonfang"
+      "poisonfang",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "venoshock",
+      "stompingtantrum",
+      "retaliate",
+      "bugbite"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -29006,7 +30174,11 @@
       "fling",
       "hypnosis",
       "swagger",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -29096,7 +30268,11 @@
       "endure",
       "mudshot",
       "spitup",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "acidspray",
+      "venoshock",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -29195,7 +30371,10 @@
       "mistyexplosion",
       "scaryface",
       "batonpass",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "psychicnoise",
+      "stompingtantrum"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -29295,7 +30474,14 @@
       "nightshade",
       "dreameater",
       "skyattack",
-      "flatter"
+      "flatter",
+      "sleeptalk",
+      "snore",
+      "psychoshift",
+      "psychicnoise",
+      "snarl",
+      "retaliate",
+      "pluck"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -29385,7 +30571,11 @@
       "fling",
       "swagger",
       "endure",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -29474,7 +30664,10 @@
       "fling",
       "swagger",
       "endure",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -29569,7 +30762,10 @@
       "spite",
       "screech",
       "endure",
-      "nightshade"
+      "nightshade",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -29644,7 +30840,10 @@
       "fling",
       "swagger",
       "endure",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "bugbite"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -29720,7 +30919,11 @@
       "swagger",
       "endure",
       "nightshade",
-      "dreameater"
+      "dreameater",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain"
     ],
     "hurtRadius": 12,
     "flying": true,
@@ -29791,7 +30994,9 @@
       "facade",
       "thief",
       "fling",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "electricterrain"
     ],
     "hurtRadius": 14,
     "flying": true,
@@ -29882,7 +31087,10 @@
       "lashout",
       "fly",
       "scaryface",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snarl",
+      "stompingtantrum"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -29971,7 +31179,10 @@
       "swagger",
       "charm",
       "endure",
-      "flatter"
+      "flatter",
+      "sleeptalk",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -30072,7 +31283,10 @@
       "reversal",
       "flatter",
       "cosmicpower",
-      "teeterdance"
+      "teeterdance",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -30160,7 +31374,13 @@
       "fling",
       "stockpile",
       "swallow",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "belch",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 22,
     "flying": false,
@@ -30238,7 +31458,11 @@
       "scorchingsands",
       "screech",
       "endure",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "charge",
+      "electricterrain",
+      "stompingtantrum"
     ],
     "hurtRadius": 17,
     "flying": true,
@@ -30315,7 +31539,12 @@
       "fly",
       "steelroller",
       "swagger",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "autotomize",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 21,
     "flying": true,
@@ -30390,7 +31619,11 @@
       "facade",
       "screech",
       "endure",
-      "morningsun"
+      "morningsun",
+      "sleeptalk",
+      "electricterrain",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 17,
     "flying": true,
@@ -30491,7 +31724,9 @@
       "endure",
       "nightshade",
       "dreameater",
-      "spitup"
+      "spitup",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 17,
     "flying": true,
@@ -30577,7 +31812,12 @@
       "healpulse",
       "payday",
       "mudshot",
-      "magicalleaf"
+      "magicalleaf",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "snarl"
     ],
     "hurtRadius": 14,
     "flying": true,
@@ -30665,7 +31905,11 @@
       "scaryface",
       "endure",
       "nightshade",
-      "dreameater"
+      "dreameater",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -30768,7 +32012,11 @@
       "mudshot",
       "furyswipes",
       "furycutter",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -30841,7 +32089,12 @@
       "facade",
       "steelroller",
       "endure",
-      "bide"
+      "bide",
+      "sleeptalk",
+      "snore",
+      "autotomize",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -30924,7 +32177,12 @@
       "batonpass",
       "endure",
       "nightshade",
-      "flatter"
+      "flatter",
+      "futuresight",
+      "sleeptalk",
+      "psychicnoise",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -31024,7 +32282,11 @@
       "copycat",
       "endure",
       "dreameater",
-      "flatter"
+      "flatter",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 13,
     "flying": true,
@@ -31124,7 +32386,11 @@
       "swagger",
       "batonpass",
       "endure",
-      "dreameater"
+      "dreameater",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 13,
     "flying": true,
@@ -31220,7 +32486,13 @@
       "fling",
       "screech",
       "scaryface",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "charge",
+      "electricterrain",
+      "snarl",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -31308,7 +32580,11 @@
       "charm",
       "endure",
       "echoedvoice",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "venoshock"
     ],
     "hurtRadius": 18,
     "flying": true,
@@ -31403,7 +32679,12 @@
       "endure",
       "echoedvoice",
       "dynamicpunch",
-      "teeterdance"
+      "teeterdance",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -31512,7 +32793,10 @@
       "bubblebeam",
       "furycutter",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -31610,7 +32894,12 @@
       "swagger",
       "endure",
       "bide",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "autotomize",
+      "venoshock",
+      "bugbite"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -31693,7 +32982,12 @@
       "screech",
       "endure",
       "mudshot",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum",
+      "bugbite"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -31776,7 +33070,11 @@
       "scaryface",
       "endure",
       "dreameater",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "bugbite"
     ],
     "hurtRadius": 17,
     "flying": true,
@@ -31869,7 +33167,10 @@
       "mudshot",
       "magicalleaf",
       "echoedvoice",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -31961,7 +33262,10 @@
       "bide",
       "payday",
       "mudshot",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -32010,7 +33314,8 @@
       "stickyweb",
       "followme",
       "sketch",
-      "furyswipes"
+      "furyswipes",
+      "sleeptalk"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -32124,7 +33429,12 @@
       "furyswipes",
       "furycutter",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -32224,7 +33534,10 @@
       "bide",
       "bubblebeam",
       "mudshot",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "smackdown"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -32332,7 +33645,10 @@
       "dreameater",
       "bubblebeam",
       "echoedvoice",
-      "dynamicpunch"
+      "dynamicpunch",
+      "futuresight",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -32419,7 +33735,10 @@
       "conversion",
       "endure",
       "bide",
-      "dreameater"
+      "dreameater",
+      "sleeptalk",
+      "snore",
+      "charge"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -32525,7 +33844,11 @@
       "furyswipes",
       "furycutter",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "retaliate",
+      "finalgambit"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -32625,7 +33948,14 @@
       "bide",
       "mudshot",
       "spitup",
-      "poisonfang"
+      "poisonfang",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "belch",
+      "acidspray",
+      "venoshock",
+      "stompingtantrum"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -32746,7 +34076,12 @@
       "bubblebeam",
       "eggbomb",
       "echoedvoice",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "electricterrain",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -32844,7 +34179,12 @@
       "nightshade",
       "dreameater",
       "skyattack",
-      "cosmicpower"
+      "cosmicpower",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychoshift",
+      "pluck"
     ],
     "hurtRadius": 14,
     "flying": true,
@@ -32930,7 +34270,9 @@
       "bide",
       "payday",
       "echoedvoice",
-      "flamewheel"
+      "flamewheel",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -33023,7 +34365,11 @@
       "endure",
       "bide",
       "dynamicpunch",
-      "flamewheel"
+      "flamewheel",
+      "sleeptalk",
+      "snore",
+      "belch",
+      "acidspray"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -33122,7 +34468,9 @@
       "echoedvoice",
       "dynamicpunch",
       "iceball",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -33215,7 +34563,11 @@
       "swagger",
       "endure",
       "dreameater",
-      "cosmicpower"
+      "cosmicpower",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "smackdown"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -33309,7 +34661,11 @@
       "bide",
       "bubblebeam",
       "mudshot",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -33395,7 +34751,11 @@
       "swagger",
       "endure",
       "morningsun",
-      "bide"
+      "bide",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -33483,7 +34843,12 @@
       "bide",
       "magicalleaf",
       "petalblizzard",
-      "teeterdance"
+      "teeterdance",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -33561,7 +34926,11 @@
       "endure",
       "bide",
       "furyswipes",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "finalgambit",
+      "bugbite"
     ],
     "hurtRadius": 13,
     "flying": true,
@@ -33660,7 +35029,15 @@
       "spitup",
       "furycutter",
       "poisonfang",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "belch",
+      "acidspray",
+      "venoshock",
+      "retaliate",
+      "finalgambit"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -33748,7 +35125,11 @@
       "magicalleaf",
       "petalblizzard",
       "echoedvoice",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "stompingtantrum"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -33839,7 +35220,11 @@
       "facade",
       "swagger",
       "endure",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -33926,7 +35311,11 @@
       "endure",
       "bide",
       "echoedvoice",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum",
+      "pluck"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -34002,7 +35391,10 @@
       "mirrormove",
       "endure",
       "bide",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "pluck"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -34093,7 +35485,10 @@
       "spitup",
       "echoedvoice",
       "furycutter",
-      "iceball"
+      "iceball",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -34182,7 +35577,13 @@
       "bide",
       "nightshade",
       "dreameater",
-      "poisonfang"
+      "poisonfang",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "acidspray",
+      "venoshock",
+      "bugbite"
     ],
     "hurtRadius": 14,
     "flying": true,
@@ -34293,7 +35694,11 @@
       "nightshade",
       "dreameater",
       "dynamicpunch",
-      "flatter"
+      "flatter",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -34415,7 +35820,12 @@
       "furycutter",
       "dynamicpunch",
       "poisonfang",
-      "flatter"
+      "flatter",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -34499,7 +35909,11 @@
       "screech",
       "scaryface",
       "endure",
-      "bide"
+      "bide",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 20,
     "flying": false,
@@ -34591,7 +36005,11 @@
       "screech",
       "endure",
       "bide",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -34682,7 +36100,11 @@
       "endure",
       "bubblebeam",
       "spitup",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -34765,7 +36187,11 @@
       "swagger",
       "screech",
       "endure",
-      "bide"
+      "bide",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain"
     ],
     "hurtRadius": 15,
     "flying": true,
@@ -34858,7 +36284,9 @@
       "dive",
       "swagger",
       "endure",
-      "bubblebeam"
+      "bubblebeam",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 18,
     "flying": true,
@@ -34956,7 +36384,13 @@
       "nightshade",
       "dreameater",
       "echoedvoice",
-      "skyattack"
+      "skyattack",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychoshift",
+      "psychicnoise",
+      "pluck"
     ],
     "hurtRadius": 15,
     "flying": true,
@@ -35056,7 +36490,13 @@
       "bide",
       "dreameater",
       "magicalleaf",
-      "eggbomb"
+      "eggbomb",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "psychicnoise",
+      "stompingtantrum"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -35163,7 +36603,13 @@
       "payday",
       "furyswipes",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate",
+      "finalgambit"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -35251,7 +36697,9 @@
       "scaryface",
       "endure",
       "bide",
-      "superfang"
+      "superfang",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -35365,7 +36813,11 @@
       "furyswipes",
       "furycutter",
       "dynamicpunch",
-      "muddywater"
+      "muddywater",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -35471,7 +36923,12 @@
       "mudshot",
       "spitup",
       "dynamicpunch",
-      "shadowpunch"
+      "shadowpunch",
+      "sleeptalk",
+      "snore",
+      "belch",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -35563,7 +37020,14 @@
       "bide",
       "magicalleaf",
       "spitup",
-      "teeterdance"
+      "teeterdance",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "belch",
+      "acidspray",
+      "venoshock",
+      "bugbite"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -35649,7 +37113,10 @@
       "bide",
       "bubblebeam",
       "mudshot",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -35761,7 +37228,9 @@
       "dynamicpunch",
       "reversal",
       "iceball",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -35857,7 +37326,11 @@
       "mudshot",
       "furyswipes",
       "furycutter",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -35995,7 +37468,11 @@
       "magicalleaf",
       "spitup",
       "echoedvoice",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -36109,7 +37586,12 @@
       "endure",
       "superfang",
       "dynamicpunch",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -36204,7 +37686,11 @@
       "swallow",
       "endure",
       "mudshot",
-      "spitup"
+      "spitup",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -36300,7 +37786,10 @@
       "screech",
       "endure",
       "bide",
-      "bubblebeam"
+      "bubblebeam",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -36390,7 +37879,11 @@
       "endure",
       "octazooka",
       "bubblebeam",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "snore",
+      "acidspray",
+      "smackdown"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -36476,7 +37969,11 @@
       "swallow",
       "endure",
       "mudshot",
-      "spitup"
+      "spitup",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "smackdown"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -36573,7 +38070,10 @@
       "nightshade",
       "dreameater",
       "dynamicpunch",
-      "shadowpunch"
+      "shadowpunch",
+      "futuresight",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -36649,7 +38149,10 @@
       "endure",
       "bide",
       "echoedvoice",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "pluck"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -36734,7 +38237,13 @@
       "bubblebeam",
       "furyswipes",
       "reversal",
-      "flamewheel"
+      "flamewheel",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum",
+      "retaliate",
+      "finalgambit",
+      "pluck"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -36837,7 +38346,11 @@
       "payday",
       "bubblebeam",
       "echoedvoice",
-      "furyswipes"
+      "furyswipes",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -36945,7 +38458,11 @@
       "endure",
       "nightshade",
       "dynamicpunch",
-      "shadowpunch"
+      "shadowpunch",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 21,
     "flying": false,
@@ -37027,7 +38544,11 @@
       "featherdance",
       "endure",
       "reversal",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "retaliate",
+      "pluck"
     ],
     "hurtRadius": 17,
     "flying": true,
@@ -37130,7 +38651,11 @@
       "endure",
       "healpulse",
       "dreameater",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -37222,7 +38747,10 @@
       "dreameater",
       "payday",
       "echoedvoice",
-      "furyswipes"
+      "furyswipes",
+      "sleeptalk",
+      "snore",
+      "snarl"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -37304,7 +38832,12 @@
       "screech",
       "batonpass",
       "endure",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "stompingtantrum",
+      "bugbite"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -37399,7 +38932,12 @@
       "endure",
       "dreameater",
       "dynamicpunch",
-      "teeterdance"
+      "teeterdance",
+      "sleeptalk",
+      "snore",
+      "psychoshift",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -37473,7 +39011,10 @@
       "nightshade",
       "echoedvoice",
       "skyattack",
-      "chatter"
+      "chatter",
+      "sleeptalk",
+      "snore",
+      "pluck"
     ],
     "hurtRadius": 13,
     "flying": true,
@@ -37565,7 +39106,10 @@
       "burningjealousy",
       "swagger",
       "endure",
-      "flamewheel"
+      "flamewheel",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -37665,7 +39209,11 @@
       "endure",
       "mudshot",
       "spitup",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -37762,7 +39310,11 @@
       "endure",
       "morningsun",
       "dreameater",
-      "cosmicpower"
+      "cosmicpower",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -37854,7 +39406,12 @@
       "batonpass",
       "endure",
       "dreameater",
-      "cosmicpower"
+      "cosmicpower",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -37938,7 +39495,8 @@
       "thief",
       "endure",
       "mudshot",
-      "shedtail"
+      "shedtail",
+      "sleeptalk"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -38010,7 +39568,10 @@
       "healpulse",
       "morningsun",
       "magicalleaf",
-      "petalblizzard"
+      "petalblizzard",
+      "sleeptalk",
+      "snore",
+      "grassyterrain"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -38094,7 +39655,8 @@
       "endure",
       "nightshade",
       "mudshot",
-      "muddywater"
+      "muddywater",
+      "sleeptalk"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -38172,7 +39734,9 @@
       "charm",
       "endure",
       "magicalleaf",
-      "petalblizzard"
+      "petalblizzard",
+      "sleeptalk",
+      "grassyterrain"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -38249,7 +39813,9 @@
       "fling",
       "scaryface",
       "endure",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "bugbite"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -38322,7 +39888,10 @@
       "batonpass",
       "copycat",
       "endure",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "snarl",
+      "stompingtantrum"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -38391,7 +39960,10 @@
       "endure",
       "mudshot",
       "muddywater",
-      "tripledive"
+      "tripledive",
+      "sleeptalk",
+      "stompingtantrum",
+      "finalgambit"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -38511,7 +40083,11 @@
       "endure",
       "bide",
       "dreameater",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -38588,7 +40164,10 @@
       "painsplit",
       "endure",
       "filletaway",
-      "aquacutter"
+      "aquacutter",
+      "sleeptalk",
+      "finalgambit",
+      "pluck"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -38675,7 +40254,10 @@
       "scaryface",
       "featherdance",
       "endure",
-      "skyattack"
+      "skyattack",
+      "sleeptalk",
+      "snarl",
+      "pluck"
     ],
     "hurtRadius": 17,
     "flying": true,
@@ -38754,7 +40336,9 @@
       "bounce",
       "charm",
       "endure",
-      "echoedvoice"
+      "echoedvoice",
+      "sleeptalk",
+      "stompingtantrum"
     ],
     "hurtRadius": 21,
     "flying": false,
@@ -38833,7 +40417,10 @@
       "endure",
       "superfang",
       "magicalleaf",
-      "spicyextract"
+      "spicyextract",
+      "sleeptalk",
+      "grassyterrain",
+      "stompingtantrum"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -38904,7 +40491,10 @@
       "doublehit",
       "grassyglide",
       "endure",
-      "syrupbomb"
+      "syrupbomb",
+      "sleeptalk",
+      "grassyterrain",
+      "bugbite"
     ],
     "hurtRadius": 14,
     "flying": false,
@@ -38974,7 +40564,9 @@
       "endure",
       "nightshade",
       "magicalleaf",
-      "matchagotcha"
+      "matchagotcha",
+      "sleeptalk",
+      "grassyterrain"
     ],
     "hurtRadius": 13,
     "flying": true,
@@ -39068,7 +40660,10 @@
       "mudshot",
       "spitup",
       "reversal",
-      "barbbarrage"
+      "barbbarrage",
+      "sleeptalk",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -39160,7 +40755,10 @@
       "screech",
       "endure",
       "reversal",
-      "direclaw"
+      "direclaw",
+      "sleeptalk",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -39271,7 +40869,12 @@
       "endure",
       "furyswipes",
       "furycutter",
-      "dynamicpunch"
+      "dynamicpunch",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 21,
     "flying": false,
@@ -39370,7 +40973,12 @@
       "scaryface",
       "endure",
       "dreameater",
-      "psyshieldbash"
+      "psyshieldbash",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "retaliate"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -39450,7 +41058,11 @@
       "scaryface",
       "endure",
       "magicalleaf",
-      "gravapple"
+      "gravapple",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "acidspray"
     ],
     "hurtRadius": 13,
     "flying": true,
@@ -39537,7 +41149,11 @@
       "grassyglide",
       "endure",
       "magicalleaf",
-      "appleacid"
+      "appleacid",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "stompingtantrum"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -39622,7 +41238,11 @@
       "superfang",
       "mudshot",
       "spitup",
-      "stuffcheeks"
+      "stuffcheeks",
+      "sleeptalk",
+      "snore",
+      "belch",
+      "stompingtantrum"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -39703,7 +41323,10 @@
       "facade",
       "hypnosis",
       "batonpass",
-      "endure"
+      "endure",
+      "futuresight",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 15,
     "flying": true,
@@ -39772,7 +41395,12 @@
       "risingvoltage",
       "facade",
       "charm",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "snarl"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -39845,7 +41473,9 @@
       "bounce",
       "dive",
       "scaryface",
-      "endure"
+      "endure",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -39923,7 +41553,11 @@
       "burnup",
       "endure",
       "flamewheel",
-      "firelash"
+      "firelash",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "bugbite"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -40020,7 +41654,10 @@
       "batonpass",
       "endure",
       "payday",
-      "furyswipes"
+      "furyswipes",
+      "sleeptalk",
+      "snore",
+      "retaliate"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -40093,7 +41730,9 @@
       "charm",
       "endure",
       "magicalleaf",
-      "decorate"
+      "decorate",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 13,
     "flying": false,
@@ -40170,7 +41809,10 @@
       "screech",
       "scaryface",
       "endure",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "snore",
+      "belch"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -40240,7 +41882,12 @@
       "weatherball",
       "endure",
       "mudshot",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "charge",
+      "electricterrain",
+      "paraboliccharge",
+      "acidspray"
     ],
     "hurtRadius": 19,
     "flying": false,
@@ -40320,7 +41967,10 @@
       "stunspore",
       "endure",
       "morningsun",
-      "reversal"
+      "reversal",
+      "sleeptalk",
+      "stompingtantrum",
+      "bugbite"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -40417,7 +42067,12 @@
       "mudshot",
       "spitup",
       "dynamicpunch",
-      "stuffcheeks"
+      "stuffcheeks",
+      "sleeptalk",
+      "snore",
+      "belch",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 17,
     "flying": false,
@@ -40511,7 +42166,10 @@
       "batonpass",
       "endure",
       "bubblebeam",
-      "mudshot"
+      "mudshot",
+      "sleeptalk",
+      "snore",
+      "bugbite"
     ],
     "hurtRadius": 14,
     "flying": true,
@@ -40601,7 +42259,12 @@
       "reversal",
       "defendorder",
       "healorder",
-      "attackorder"
+      "attackorder",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "venoshock",
+      "bugbite"
     ],
     "hurtRadius": 15,
     "flying": true,
@@ -40695,7 +42358,10 @@
       "endure",
       "mudshot",
       "spitup",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -40783,7 +42449,11 @@
       "swagger",
       "endure",
       "mudshot",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -40860,7 +42530,9 @@
       "swagger",
       "batonpass",
       "endure",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore"
     ],
     "hurtRadius": 15,
     "flying": false,
@@ -40951,7 +42623,11 @@
       "endure",
       "magicalleaf",
       "petalblizzard",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "stompingtantrum"
     ],
     "hurtRadius": 19,
     "flying": true,
@@ -41026,7 +42702,11 @@
       "endure",
       "magicalleaf",
       "spitup",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "acidspray",
+      "bugbite"
     ],
     "hurtRadius": 16,
     "flying": true,
@@ -41134,7 +42814,12 @@
       "dreameater",
       "bubblebeam",
       "dynamicpunch",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "belch",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 18,
     "flying": false,
@@ -41226,7 +42911,13 @@
       "endure",
       "superfang",
       "furyswipes",
-      "furycutter"
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "belch",
+      "acidspray",
+      "venoshock"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -41320,7 +43011,10 @@
       "echoedvoice",
       "furyswipes",
       "furycutter",
-      "muddywater"
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "snarl"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -41408,7 +43102,11 @@
       "superfang",
       "mudshot",
       "echoedvoice",
-      "flatter"
+      "flatter",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain"
     ],
     "hurtRadius": 12,
     "flying": false,
@@ -41515,7 +43213,15 @@
       "magicalleaf",
       "furycutter",
       "dynamicpunch",
-      "teeterdance"
+      "teeterdance",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "cottonspore",
+      "belch",
+      "venoshock",
+      "stompingtantrum",
+      "retaliate"
     ],
     "hurtRadius": 16,
     "flying": false,
@@ -41602,9 +43308,4413 @@
       "scaryface",
       "endure",
       "mudshot",
-      "muddywater"
+      "muddywater",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "belch",
+      "stompingtantrum"
     ],
     "hurtRadius": 17,
+    "flying": false,
+    "legendary": false
+  },
+  "eldegoss": {
+    "key": "eldegoss",
+    "name": "Eldegoss",
+    "dex": 830,
+    "spriteId": "0830",
+    "types": [
+      "Grass"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "atk": 50,
+      "def": 90,
+      "spa": 80,
+      "spd": 120,
+      "spe": 60
+    },
+    "bst": 460,
+    "abilities": [
+      "cottondown",
+      "regenerator",
+      "effectspore"
+    ],
+    "abilityNames": {
+      "cottondown": "Cotton Down",
+      "regenerator": "Regenerator",
+      "effectspore": "Effect Spore"
+    },
+    "weightkg": 2.5,
+    "gen": 8,
+    "moves": [
+      "cottonspore",
+      "gigadrain",
+      "leechseed",
+      "synthesis"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "razorleaf",
+      "solarbeam",
+      "gigaimpact",
+      "energyball",
+      "leafstorm",
+      "synthesis",
+      "rest",
+      "protect",
+      "sunnyday",
+      "gigadrain",
+      "hypervoice",
+      "bulletseed",
+      "rapidspin",
+      "seedbomb",
+      "sleeppowder",
+      "leechseed",
+      "lightscreen",
+      "pollenpuff",
+      "substitute",
+      "aromatherapy",
+      "weatherball",
+      "growth",
+      "cottonguard",
+      "facade",
+      "grassyglide",
+      "stunspore",
+      "charm",
+      "endure",
+      "magicalleaf",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "cottonspore"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "arctozolt": {
+    "key": "arctozolt",
+    "name": "Arctozolt",
+    "dex": 881,
+    "spriteId": "0881",
+    "types": [
+      "Electric",
+      "Ice"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "atk": 100,
+      "def": 90,
+      "spa": 90,
+      "spd": 80,
+      "spe": 55
+    },
+    "bst": 505,
+    "abilities": [
+      "voltabsorb",
+      "static",
+      "slushrush"
+    ],
+    "abilityNames": {
+      "voltabsorb": "Volt Absorb",
+      "static": "Static",
+      "slushrush": "Slush Rush"
+    },
+    "weightkg": 150,
+    "gen": 8,
+    "moves": [
+      "boltbeak",
+      "freezedry",
+      "discharge",
+      "iciclecrash"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "stoneedge",
+      "hydropump",
+      "thunderbolt",
+      "irontail",
+      "thunder",
+      "rockslide",
+      "bodyslam",
+      "gigaimpact",
+      "payback",
+      "icebeam",
+      "surf",
+      "ancientpower",
+      "thunderwave",
+      "rest",
+      "protect",
+      "raindance",
+      "icefang",
+      "thunderfang",
+      "thunderpunch",
+      "hypervoice",
+      "wildcharge",
+      "freezedry",
+      "blizzard",
+      "iciclecrash",
+      "discharge",
+      "icywind",
+      "bulldoze",
+      "iciclespear",
+      "electroball",
+      "taunt",
+      "rockblast",
+      "boltbeak",
+      "substitute",
+      "risingvoltage",
+      "avalanche",
+      "facade",
+      "endure",
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "stompingtantrum",
+      "pluck"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "oinkologne": {
+    "key": "oinkologne",
+    "name": "Oinkologne",
+    "dex": 916,
+    "spriteId": "0916",
+    "types": [
+      "Normal"
+    ],
+    "baseStats": {
+      "hp": 110,
+      "atk": 100,
+      "def": 75,
+      "spa": 59,
+      "spd": 80,
+      "spe": 65
+    },
+    "bst": 489,
+    "abilities": [
+      "lingeringaroma",
+      "gluttony",
+      "thickfat"
+    ],
+    "abilityNames": {
+      "lingeringaroma": "Lingering Aroma",
+      "gluttony": "Gluttony",
+      "thickfat": "Thick Fat"
+    },
+    "weightkg": 120,
+    "gen": 9,
+    "moves": [
+      "bodyslam",
+      "stompingtantrum",
+      "playrough",
+      "yawn"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "earthpower",
+      "zenheadbutt",
+      "bodyslam",
+      "gigaimpact",
+      "ironhead",
+      "energyball",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "hypervoice",
+      "playrough",
+      "bulletseed",
+      "trailblaze",
+      "bodypress",
+      "seedbomb",
+      "bulldoze",
+      "dig",
+      "highhorsepower",
+      "substitute",
+      "curse",
+      "yawn",
+      "workup",
+      "facade",
+      "thief",
+      "lashout",
+      "stockpile",
+      "swallow",
+      "endure",
+      "superfang",
+      "mudshot",
+      "spitup",
+      "echoedvoice",
+      "stuffcheeks",
+      "sleeptalk",
+      "belch",
+      "stompingtantrum"
+    ],
+    "hurtRadius": 17,
+    "flying": false,
+    "legendary": false
+  },
+  "dubwool": {
+    "key": "dubwool",
+    "name": "Dubwool",
+    "dex": 832,
+    "spriteId": "0832",
+    "types": [
+      "Normal"
+    ],
+    "baseStats": {
+      "hp": 72,
+      "atk": 80,
+      "def": 100,
+      "spa": 60,
+      "spd": 90,
+      "spe": 88
+    },
+    "bst": 490,
+    "abilities": [
+      "fluffy",
+      "steadfast",
+      "bulletproof"
+    ],
+    "abilityNames": {
+      "fluffy": "Fluffy",
+      "steadfast": "Steadfast",
+      "bulletproof": "Bulletproof"
+    },
+    "weightkg": 43,
+    "gen": 8,
+    "moves": [
+      "bodypress",
+      "cottonguard",
+      "wildcharge",
+      "swordsdance"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "zenheadbutt",
+      "bodyslam",
+      "gigaimpact",
+      "payback",
+      "swordsdance",
+      "agility",
+      "thunderwave",
+      "rest",
+      "protect",
+      "wildcharge",
+      "bodypress",
+      "electroball",
+      "counter",
+      "substitute",
+      "cottonguard",
+      "facade",
+      "bounce",
+      "grassyglide",
+      "swagger",
+      "batonpass",
+      "copycat",
+      "endure",
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "retaliate"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "huntail": {
+    "key": "huntail",
+    "name": "Huntail",
+    "dex": 367,
+    "spriteId": "0367",
+    "types": [
+      "Water"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "atk": 104,
+      "def": 105,
+      "spa": 94,
+      "spd": 75,
+      "spe": 52
+    },
+    "bst": 485,
+    "abilities": [
+      "swiftswim",
+      "waterveil"
+    ],
+    "abilityNames": {
+      "swiftswim": "Swift Swim",
+      "waterveil": "Water Veil"
+    },
+    "weightkg": 27,
+    "gen": 3,
+    "moves": [
+      "shellsmash",
+      "waterfall",
+      "suckerpunch",
+      "icefang"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "crunch",
+      "waterpulse",
+      "aquatail",
+      "hydropump",
+      "swift",
+      "bite",
+      "bodyslam",
+      "gigaimpact",
+      "feintattack",
+      "waterfall",
+      "icebeam",
+      "surf",
+      "suckerpunch",
+      "irondefense",
+      "shellsmash",
+      "toxic",
+      "confuseray",
+      "rest",
+      "protect",
+      "raindance",
+      "icefang",
+      "scald",
+      "blizzard",
+      "icywind",
+      "whirlpool",
+      "substitute",
+      "aquaring",
+      "coil",
+      "facade",
+      "bounce",
+      "dive",
+      "swagger",
+      "screech",
+      "scaryface",
+      "batonpass",
+      "endure",
+      "superfang",
+      "muddywater",
+      "sleeptalk",
+      "snore"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "bibarel": {
+    "key": "bibarel",
+    "name": "Bibarel",
+    "dex": 400,
+    "spriteId": "0400",
+    "types": [
+      "Normal",
+      "Water"
+    ],
+    "baseStats": {
+      "hp": 79,
+      "atk": 85,
+      "def": 60,
+      "spa": 55,
+      "spd": 60,
+      "spe": 71
+    },
+    "bst": 410,
+    "abilities": [
+      "simple",
+      "unaware",
+      "moody"
+    ],
+    "abilityNames": {
+      "simple": "Simple",
+      "unaware": "Unaware",
+      "moody": "Moody"
+    },
+    "weightkg": 31.5,
+    "gen": 4,
+    "moves": [
+      "superfang",
+      "liquidation",
+      "swordsdance",
+      "quickattack"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "crunch",
+      "shadowball",
+      "waterpulse",
+      "aquatail",
+      "quickattack",
+      "thunderbolt",
+      "irontail",
+      "thunder",
+      "swift",
+      "gigaimpact",
+      "waterfall",
+      "icebeam",
+      "surf",
+      "swordsdance",
+      "thunderwave",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "superpower",
+      "scald",
+      "blizzard",
+      "aquajet",
+      "liquidation",
+      "icywind",
+      "bulldoze",
+      "stealthrock",
+      "focuspunch",
+      "dig",
+      "rollout",
+      "taunt",
+      "whirlpool",
+      "substitute",
+      "curse",
+      "yawn",
+      "workup",
+      "amnesia",
+      "facade",
+      "thief",
+      "dive",
+      "fling",
+      "swagger",
+      "endure",
+      "superfang",
+      "echoedvoice",
+      "furyswipes",
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum",
+      "retaliate",
+      "pluck"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "kricketune": {
+    "key": "kricketune",
+    "name": "Kricketune",
+    "dex": 402,
+    "spriteId": "0402",
+    "types": [
+      "Bug"
+    ],
+    "baseStats": {
+      "hp": 77,
+      "atk": 85,
+      "def": 51,
+      "spa": 55,
+      "spd": 51,
+      "spe": 65
+    },
+    "bst": 384,
+    "abilities": [
+      "swarm",
+      "technician"
+    ],
+    "abilityNames": {
+      "swarm": "Swarm",
+      "technician": "Technician"
+    },
+    "weightkg": 25.5,
+    "gen": 4,
+    "moves": [
+      "xscissor",
+      "stickyweb",
+      "knockoff",
+      "swordsdance"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "gigaimpact",
+      "xscissor",
+      "nightslash",
+      "swordsdance",
+      "focusenergy",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "knockoff",
+      "gigadrain",
+      "hypervoice",
+      "bugbuzz",
+      "aerialace",
+      "trailblaze",
+      "leechlife",
+      "fellstinger",
+      "taunt",
+      "stickyweb",
+      "lunge",
+      "substitute",
+      "healbell",
+      "facade",
+      "poweruppunch",
+      "skittersmack",
+      "swagger",
+      "screech",
+      "batonpass",
+      "endure",
+      "bide",
+      "echoedvoice",
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "bugbite"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "mothim": {
+    "key": "mothim",
+    "name": "Mothim",
+    "dex": 414,
+    "spriteId": "0414",
+    "types": [
+      "Bug",
+      "Flying"
+    ],
+    "baseStats": {
+      "hp": 70,
+      "atk": 94,
+      "def": 50,
+      "spa": 94,
+      "spd": 50,
+      "spe": 66
+    },
+    "bst": 424,
+    "abilities": [
+      "swarm",
+      "tintedlens"
+    ],
+    "abilityNames": {
+      "swarm": "Swarm",
+      "tintedlens": "Tinted Lens"
+    },
+    "weightkg": 23.3,
+    "gen": 4,
+    "moves": [
+      "quiverdance",
+      "bugbuzz",
+      "airslash",
+      "energyball"
+    ],
+    "learnable": [
+      "airslash",
+      "hyperbeam",
+      "shadowball",
+      "psychic",
+      "solarbeam",
+      "swift",
+      "gigaimpact",
+      "psybeam",
+      "energyball",
+      "toxic",
+      "roost",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "uturn",
+      "gigadrain",
+      "bugbuzz",
+      "quiverdance",
+      "aerialace",
+      "acrobatics",
+      "tailwind",
+      "electroweb",
+      "lunge",
+      "substitute",
+      "safeguard",
+      "psychup",
+      "skillswap",
+      "facade",
+      "thief",
+      "swagger",
+      "endure",
+      "dreameater",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "bugbite"
+    ],
+    "hurtRadius": 14,
+    "flying": true,
+    "legendary": false
+  },
+  "dustox": {
+    "key": "dustox",
+    "name": "Dustox",
+    "dex": 269,
+    "spriteId": "0269",
+    "types": [
+      "Bug",
+      "Poison"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "atk": 50,
+      "def": 70,
+      "spa": 50,
+      "spd": 90,
+      "spe": 65
+    },
+    "bst": 385,
+    "abilities": [
+      "shielddust",
+      "compoundeyes"
+    ],
+    "abilityNames": {
+      "shielddust": "Shield Dust",
+      "compoundeyes": "Compound Eyes"
+    },
+    "weightkg": 31.6,
+    "gen": 3,
+    "moves": [
+      "quiverdance",
+      "bugbuzz",
+      "sludgebomb",
+      "roost"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "shadowball",
+      "sludgebomb",
+      "psychic",
+      "solarbeam",
+      "swift",
+      "gigaimpact",
+      "psybeam",
+      "energyball",
+      "irondefense",
+      "toxic",
+      "roost",
+      "moonlight",
+      "rest",
+      "protect",
+      "sunnyday",
+      "uturn",
+      "gigadrain",
+      "bugbuzz",
+      "quiverdance",
+      "aerialace",
+      "acrobatics",
+      "tailwind",
+      "lightscreen",
+      "electroweb",
+      "substitute",
+      "facade",
+      "thief",
+      "swagger",
+      "endure",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "bugbite"
+    ],
+    "hurtRadius": 14,
+    "flying": true,
+    "legendary": false
+  },
+  "grumpig": {
+    "key": "grumpig",
+    "name": "Grumpig",
+    "dex": 326,
+    "spriteId": "0326",
+    "types": [
+      "Psychic"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "atk": 45,
+      "def": 65,
+      "spa": 90,
+      "spd": 110,
+      "spe": 80
+    },
+    "bst": 470,
+    "abilities": [
+      "thickfat",
+      "owntempo",
+      "gluttony"
+    ],
+    "abilityNames": {
+      "thickfat": "Thick Fat",
+      "owntempo": "Own Tempo",
+      "gluttony": "Gluttony"
+    },
+    "weightkg": 71.5,
+    "gen": 3,
+    "moves": [
+      "psychicnoise",
+      "focusblast",
+      "thunderwave",
+      "nastyplot"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "flashcannon",
+      "earthpower",
+      "shadowball",
+      "psychic",
+      "irontail",
+      "focusblast",
+      "zenheadbutt",
+      "swift",
+      "bodyslam",
+      "gigaimpact",
+      "payback",
+      "psybeam",
+      "energyball",
+      "nastyplot",
+      "calmmind",
+      "thunderwave",
+      "toxic",
+      "confuseray",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "drainpunch",
+      "firepunch",
+      "icepunch",
+      "thunderpunch",
+      "hypervoice",
+      "snowscape",
+      "trailblaze",
+      "lowsweep",
+      "bodypress",
+      "powergem",
+      "seedbomb",
+      "icywind",
+      "extrasensory",
+      "psyshock",
+      "dazzlinggleam",
+      "bulldoze",
+      "seismictoss",
+      "focuspunch",
+      "dig",
+      "counter",
+      "mirrorcoat",
+      "reflect",
+      "lightscreen",
+      "trickroom",
+      "psychicterrain",
+      "taunt",
+      "encore",
+      "storedpower",
+      "expandingforce",
+      "lunge",
+      "metronome",
+      "substitute",
+      "healbell",
+      "trick",
+      "psychup",
+      "skillswap",
+      "amnesia",
+      "facade",
+      "poweruppunch",
+      "thief",
+      "bounce",
+      "fling",
+      "swagger",
+      "endure",
+      "nightshade",
+      "dreameater",
+      "mudshot",
+      "dynamicpunch",
+      "teeterdance",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "snarl",
+      "belch",
+      "stompingtantrum"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "lumineon": {
+    "key": "lumineon",
+    "name": "Lumineon",
+    "dex": 457,
+    "spriteId": "0457",
+    "types": [
+      "Water"
+    ],
+    "baseStats": {
+      "hp": 69,
+      "atk": 69,
+      "def": 76,
+      "spa": 69,
+      "spd": 86,
+      "spe": 91
+    },
+    "bst": 460,
+    "abilities": [
+      "swiftswim",
+      "stormdrain",
+      "waterveil"
+    ],
+    "abilityNames": {
+      "swiftswim": "Swift Swim",
+      "stormdrain": "Storm Drain",
+      "waterveil": "Water Veil"
+    },
+    "weightkg": 24,
+    "gen": 4,
+    "moves": [
+      "uturn",
+      "scald",
+      "icebeam",
+      "tailwind"
+    ],
+    "learnable": [
+      "airslash",
+      "hyperbeam",
+      "waterpulse",
+      "aquatail",
+      "hydropump",
+      "swift",
+      "gigaimpact",
+      "payback",
+      "waterfall",
+      "psybeam",
+      "icebeam",
+      "surf",
+      "agility",
+      "toxic",
+      "confuseray",
+      "rest",
+      "protect",
+      "raindance",
+      "uturn",
+      "scald",
+      "blizzard",
+      "acrobatics",
+      "icywind",
+      "dazzlinggleam",
+      "tailwind",
+      "encore",
+      "whirlpool",
+      "flipturn",
+      "substitute",
+      "safeguard",
+      "aquaring",
+      "psychup",
+      "facade",
+      "thief",
+      "bounce",
+      "dive",
+      "swagger",
+      "charm",
+      "endure",
+      "sleeptalk",
+      "snore"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "beautifly": {
+    "key": "beautifly",
+    "name": "Beautifly",
+    "dex": 267,
+    "spriteId": "0267",
+    "types": [
+      "Bug",
+      "Flying"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "atk": 70,
+      "def": 50,
+      "spa": 100,
+      "spd": 50,
+      "spe": 65
+    },
+    "bst": 395,
+    "abilities": [
+      "swarm",
+      "rivalry"
+    ],
+    "abilityNames": {
+      "swarm": "Swarm",
+      "rivalry": "Rivalry"
+    },
+    "weightkg": 28.4,
+    "gen": 3,
+    "moves": [
+      "quiverdance",
+      "bugbuzz",
+      "gigadrain",
+      "psychic"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "shadowball",
+      "psychic",
+      "solarbeam",
+      "swift",
+      "gigaimpact",
+      "energyball",
+      "irondefense",
+      "toxic",
+      "roost",
+      "rest",
+      "protect",
+      "sunnyday",
+      "uturn",
+      "gigadrain",
+      "bugbuzz",
+      "quiverdance",
+      "aerialace",
+      "acrobatics",
+      "tailwind",
+      "electroweb",
+      "substitute",
+      "safeguard",
+      "facade",
+      "thief",
+      "stunspore",
+      "swagger",
+      "endure",
+      "morningsun",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "bugbite"
+    ],
+    "hurtRadius": 14,
+    "flying": true,
+    "legendary": false
+  },
+  "wormadam": {
+    "key": "wormadam",
+    "name": "Wormadam",
+    "dex": 413,
+    "spriteId": "0413",
+    "types": [
+      "Bug",
+      "Grass"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "atk": 59,
+      "def": 85,
+      "spa": 79,
+      "spd": 105,
+      "spe": 36
+    },
+    "bst": 424,
+    "abilities": [
+      "anticipation",
+      "overcoat"
+    ],
+    "abilityNames": {
+      "anticipation": "Anticipation",
+      "overcoat": "Overcoat"
+    },
+    "weightkg": 6.5,
+    "gen": 4,
+    "moves": [
+      "bugbuzz",
+      "quiverdance",
+      "leafstorm",
+      "psychic"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "shadowball",
+      "psychic",
+      "razorleaf",
+      "solarbeam",
+      "gigaimpact",
+      "psybeam",
+      "energyball",
+      "leafstorm",
+      "suckerpunch",
+      "toxic",
+      "synthesis",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "gigadrain",
+      "bugbuzz",
+      "quiverdance",
+      "bulletseed",
+      "seedbomb",
+      "electroweb",
+      "substitute",
+      "safeguard",
+      "psychup",
+      "skillswap",
+      "growth",
+      "facade",
+      "thief",
+      "swagger",
+      "endure",
+      "dreameater",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "bugbite"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "chimecho": {
+    "key": "chimecho",
+    "name": "Chimecho",
+    "dex": 358,
+    "spriteId": "0358",
+    "types": [
+      "Psychic"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "atk": 50,
+      "def": 80,
+      "spa": 95,
+      "spd": 90,
+      "spe": 65
+    },
+    "bst": 455,
+    "abilities": [
+      "levitate"
+    ],
+    "abilityNames": {
+      "levitate": "Levitate"
+    },
+    "weightkg": 1,
+    "gen": 3,
+    "moves": [
+      "psychicnoise",
+      "healbell",
+      "recover",
+      "dazzlinggleam"
+    ],
+    "learnable": [
+      "shadowball",
+      "psychic",
+      "zenheadbutt",
+      "swift",
+      "psybeam",
+      "energyball",
+      "calmmind",
+      "thunderwave",
+      "toxic",
+      "recover",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "knockoff",
+      "hypervoice",
+      "drainingkiss",
+      "icywind",
+      "extrasensory",
+      "psyshock",
+      "dazzlinggleam",
+      "rollout",
+      "reflect",
+      "lightscreen",
+      "trickroom",
+      "taunt",
+      "encore",
+      "storedpower",
+      "expandingforce",
+      "substitute",
+      "curse",
+      "wish",
+      "healingwish",
+      "healbell",
+      "gravity",
+      "safeguard",
+      "yawn",
+      "trick",
+      "psychup",
+      "skillswap",
+      "facade",
+      "hypnosis",
+      "swagger",
+      "charm",
+      "batonpass",
+      "endure",
+      "healpulse",
+      "dreameater",
+      "echoedvoice",
+      "cosmicpower",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychicnoise",
+      "snarl"
+    ],
+    "hurtRadius": 14,
+    "flying": true,
+    "legendary": false
+  },
+  "purugly": {
+    "key": "purugly",
+    "name": "Purugly",
+    "dex": 432,
+    "spriteId": "0432",
+    "types": [
+      "Normal"
+    ],
+    "baseStats": {
+      "hp": 71,
+      "atk": 82,
+      "def": 64,
+      "spa": 64,
+      "spd": 59,
+      "spe": 112
+    },
+    "bst": 452,
+    "abilities": [
+      "thickfat",
+      "owntempo",
+      "defiant"
+    ],
+    "abilityNames": {
+      "thickfat": "Thick Fat",
+      "owntempo": "Own Tempo",
+      "defiant": "Defiant"
+    },
+    "weightkg": 43.8,
+    "gen": 4,
+    "moves": [
+      "fakeout",
+      "uturn",
+      "suckerpunch",
+      "bodyslam"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "shadowball",
+      "waterpulse",
+      "quickattack",
+      "thunderbolt",
+      "irontail",
+      "thunder",
+      "swift",
+      "bite",
+      "bodyslam",
+      "gigaimpact",
+      "feintattack",
+      "payback",
+      "suckerpunch",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "uturn",
+      "knockoff",
+      "hypervoice",
+      "playrough",
+      "shadowclaw",
+      "aerialace",
+      "fakeout",
+      "bulldoze",
+      "dig",
+      "rollout",
+      "taunt",
+      "foulplay",
+      "substitute",
+      "psychup",
+      "workup",
+      "facade",
+      "thief",
+      "hypnosis",
+      "swagger",
+      "charm",
+      "endure",
+      "superfang",
+      "dreameater",
+      "echoedvoice",
+      "furyswipes",
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum",
+      "retaliate"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "phione": {
+    "key": "phione",
+    "name": "Phione",
+    "dex": 489,
+    "spriteId": "0489",
+    "types": [
+      "Water"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "atk": 80,
+      "def": 80,
+      "spa": 80,
+      "spd": 80,
+      "spe": 80
+    },
+    "bst": 480,
+    "abilities": [
+      "hydration"
+    ],
+    "abilityNames": {
+      "hydration": "Hydration"
+    },
+    "weightkg": 3.1,
+    "gen": 4,
+    "moves": [
+      "scald",
+      "raindance",
+      "icebeam",
+      "rest"
+    ],
+    "learnable": [
+      "waterpulse",
+      "hydropump",
+      "zenheadbutt",
+      "swift",
+      "waterfall",
+      "icebeam",
+      "surf",
+      "ancientpower",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "uturn",
+      "knockoff",
+      "scald",
+      "blizzard",
+      "liquidation",
+      "icywind",
+      "dazzlinggleam",
+      "haze",
+      "whirlpool",
+      "flipturn",
+      "substitute",
+      "healbell",
+      "safeguard",
+      "aquaring",
+      "psychup",
+      "weatherball",
+      "facade",
+      "bounce",
+      "dive",
+      "fling",
+      "swagger",
+      "charm",
+      "batonpass",
+      "endure",
+      "bubblebeam",
+      "sleeptalk",
+      "snore"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": true
+  },
+  "luvdisc": {
+    "key": "luvdisc",
+    "name": "Luvdisc",
+    "dex": 370,
+    "spriteId": "0370",
+    "types": [
+      "Water"
+    ],
+    "baseStats": {
+      "hp": 43,
+      "atk": 30,
+      "def": 55,
+      "spa": 40,
+      "spd": 65,
+      "spe": 97
+    },
+    "bst": 330,
+    "abilities": [
+      "swiftswim",
+      "hydration"
+    ],
+    "abilityNames": {
+      "swiftswim": "Swift Swim",
+      "hydration": "Hydration"
+    },
+    "weightkg": 8.7,
+    "gen": 3,
+    "moves": [
+      "scald",
+      "icebeam",
+      "charm",
+      "wish"
+    ],
+    "learnable": [
+      "waterpulse",
+      "hydropump",
+      "swift",
+      "waterfall",
+      "icebeam",
+      "surf",
+      "agility",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "scald",
+      "blizzard",
+      "snowscape",
+      "aquajet",
+      "liquidation",
+      "drainingkiss",
+      "icywind",
+      "scaleshot",
+      "whirlpool",
+      "flipturn",
+      "substitute",
+      "wish",
+      "safeguard",
+      "aquaring",
+      "psychup",
+      "facade",
+      "bounce",
+      "dive",
+      "swagger",
+      "charm",
+      "endure",
+      "healpulse",
+      "sleeptalk",
+      "snore"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "diggersby": {
+    "key": "diggersby",
+    "name": "Diggersby",
+    "dex": 660,
+    "spriteId": "0660",
+    "types": [
+      "Normal",
+      "Ground"
+    ],
+    "baseStats": {
+      "hp": 85,
+      "atk": 56,
+      "def": 77,
+      "spa": 50,
+      "spd": 77,
+      "spe": 78
+    },
+    "bst": 423,
+    "abilities": [
+      "pickup",
+      "cheekpouch",
+      "hugepower"
+    ],
+    "abilityNames": {
+      "pickup": "Pickup",
+      "cheekpouch": "Cheek Pouch",
+      "hugepower": "Huge Power"
+    },
+    "weightkg": 42.4,
+    "gen": 6,
+    "moves": [
+      "earthquake",
+      "bodyslam",
+      "quickattack",
+      "swordsdance"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "earthpower",
+      "stoneedge",
+      "sludgebomb",
+      "quickattack",
+      "irontail",
+      "earthquake",
+      "rockslide",
+      "bodyslam",
+      "gigaimpact",
+      "payback",
+      "surf",
+      "ironhead",
+      "swordsdance",
+      "bulkup",
+      "agility",
+      "toxic",
+      "rest",
+      "protect",
+      "sandstorm",
+      "uturn",
+      "knockoff",
+      "superpower",
+      "firepunch",
+      "icepunch",
+      "thunderpunch",
+      "wildcharge",
+      "hammerarm",
+      "gunkshot",
+      "bulldoze",
+      "spikes",
+      "focuspunch",
+      "dig",
+      "rollout",
+      "foulplay",
+      "highhorsepower",
+      "substitute",
+      "gastroacid",
+      "workup",
+      "facade",
+      "poweruppunch",
+      "thief",
+      "bounce",
+      "fling",
+      "scorchingsands",
+      "swagger",
+      "endure",
+      "superfang",
+      "mudshot",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "escavalier": {
+    "key": "escavalier",
+    "name": "Escavalier",
+    "dex": 589,
+    "spriteId": "0589",
+    "types": [
+      "Bug",
+      "Steel"
+    ],
+    "baseStats": {
+      "hp": 70,
+      "atk": 135,
+      "def": 105,
+      "spa": 60,
+      "spd": 105,
+      "spe": 20
+    },
+    "bst": 495,
+    "abilities": [
+      "swarm",
+      "shellarmor",
+      "overcoat"
+    ],
+    "abilityNames": {
+      "swarm": "Swarm",
+      "shellarmor": "Shell Armor",
+      "overcoat": "Overcoat"
+    },
+    "weightkg": 33,
+    "gen": 5,
+    "moves": [
+      "megahorn",
+      "ironhead",
+      "knockoff",
+      "swordsdance"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "closecombat",
+      "focusblast",
+      "gigaimpact",
+      "feintattack",
+      "xscissor",
+      "ironhead",
+      "nightslash",
+      "energyball",
+      "megahorn",
+      "swordsdance",
+      "irondefense",
+      "agility",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "knockoff",
+      "gigadrain",
+      "bugbuzz",
+      "aerialace",
+      "razorshell",
+      "poisonjab",
+      "fellstinger",
+      "drillrun",
+      "counter",
+      "taunt",
+      "encore",
+      "smartstrike",
+      "substitute",
+      "facade",
+      "swagger",
+      "screech",
+      "scaryface",
+      "endure",
+      "furycutter",
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "acidspray",
+      "bugbite"
+    ],
+    "hurtRadius": 16,
+    "flying": false,
+    "legendary": false
+  },
+  "eelektross": {
+    "key": "eelektross",
+    "name": "Eelektross",
+    "dex": 604,
+    "spriteId": "0604",
+    "types": [
+      "Electric"
+    ],
+    "baseStats": {
+      "hp": 85,
+      "atk": 115,
+      "def": 80,
+      "spa": 105,
+      "spd": 80,
+      "spe": 50
+    },
+    "bst": 515,
+    "abilities": [
+      "levitate"
+    ],
+    "abilityNames": {
+      "levitate": "Levitate"
+    },
+    "weightkg": 80.5,
+    "gen": 5,
+    "moves": [
+      "thunderbolt",
+      "flamethrower",
+      "uturn",
+      "gigadrain"
+    ],
+    "learnable": [
+      "dragonpulse",
+      "hyperbeam",
+      "flashcannon",
+      "closecombat",
+      "crunch",
+      "flamethrower",
+      "dragonclaw",
+      "aquatail",
+      "thunderbolt",
+      "irontail",
+      "thunder",
+      "zenheadbutt",
+      "rockslide",
+      "swift",
+      "bodyslam",
+      "gigaimpact",
+      "outrage",
+      "bulkup",
+      "thunderwave",
+      "toxic",
+      "confuseray",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "thunderfang",
+      "uturn",
+      "knockoff",
+      "gigadrain",
+      "drainpunch",
+      "superpower",
+      "firepunch",
+      "thunderpunch",
+      "wildcharge",
+      "discharge",
+      "heavyslam",
+      "acrobatics",
+      "bodypress",
+      "liquidation",
+      "voltswitch",
+      "hex",
+      "bulldoze",
+      "electroball",
+      "zapcannon",
+      "focuspunch",
+      "lightscreen",
+      "electroweb",
+      "dragontail",
+      "lunge",
+      "supercellslam",
+      "substitute",
+      "magnetrise",
+      "gastroacid",
+      "coil",
+      "facade",
+      "poweruppunch",
+      "bounce",
+      "swagger",
+      "scaryface",
+      "endure",
+      "superfang",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "acidspray",
+      "stompingtantrum"
+    ],
+    "hurtRadius": 17,
+    "flying": false,
+    "legendary": false
+  },
+  "mandibuzz": {
+    "key": "mandibuzz",
+    "name": "Mandibuzz",
+    "dex": 630,
+    "spriteId": "0630",
+    "types": [
+      "Dark",
+      "Flying"
+    ],
+    "baseStats": {
+      "hp": 110,
+      "atk": 65,
+      "def": 105,
+      "spa": 55,
+      "spd": 95,
+      "spe": 80
+    },
+    "bst": 510,
+    "abilities": [
+      "bigpecks",
+      "overcoat",
+      "weakarmor"
+    ],
+    "abilityNames": {
+      "bigpecks": "Big Pecks",
+      "overcoat": "Overcoat",
+      "weakarmor": "Weak Armor"
+    },
+    "weightkg": 39.5,
+    "gen": 5,
+    "moves": [
+      "foulplay",
+      "roost",
+      "uturn",
+      "bravebird"
+    ],
+    "learnable": [
+      "airslash",
+      "hyperbeam",
+      "shadowball",
+      "darkpulse",
+      "swift",
+      "gigaimpact",
+      "feintattack",
+      "payback",
+      "nastyplot",
+      "irondefense",
+      "toxic",
+      "roost",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "sandstorm",
+      "uturn",
+      "knockoff",
+      "bravebird",
+      "aerialace",
+      "steelwing",
+      "heatwave",
+      "hurricane",
+      "acrobatics",
+      "tailwind",
+      "taunt",
+      "foulplay",
+      "substitute",
+      "psychup",
+      "facade",
+      "thief",
+      "lashout",
+      "fly",
+      "dualwingbeat",
+      "spite",
+      "swagger",
+      "scaryface",
+      "featherdance",
+      "mirrormove",
+      "endure",
+      "skyattack",
+      "flatter",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "retaliate",
+      "pluck"
+    ],
+    "hurtRadius": 14,
+    "flying": true,
+    "legendary": false
+  },
+  "accelgor": {
+    "key": "accelgor",
+    "name": "Accelgor",
+    "dex": 617,
+    "spriteId": "0617",
+    "types": [
+      "Bug"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "atk": 70,
+      "def": 40,
+      "spa": 100,
+      "spd": 60,
+      "spe": 145
+    },
+    "bst": 495,
+    "abilities": [
+      "hydration",
+      "stickyhold",
+      "unburden"
+    ],
+    "abilityNames": {
+      "hydration": "Hydration",
+      "stickyhold": "Sticky Hold",
+      "unburden": "Unburden"
+    },
+    "weightkg": 25.3,
+    "gen": 5,
+    "moves": [
+      "bugbuzz",
+      "energyball",
+      "focusblast",
+      "finalgambit"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "sludgebomb",
+      "quickattack",
+      "focusblast",
+      "swift",
+      "bodyslam",
+      "gigaimpact",
+      "energyball",
+      "agility",
+      "toxic",
+      "recover",
+      "rest",
+      "protect",
+      "raindance",
+      "sandstorm",
+      "uturn",
+      "knockoff",
+      "gigadrain",
+      "drainpunch",
+      "bugbuzz",
+      "leechlife",
+      "spikes",
+      "toxicspikes",
+      "encore",
+      "watershuriken",
+      "substitute",
+      "curse",
+      "yawn",
+      "gastroacid",
+      "facade",
+      "skittersmack",
+      "swagger",
+      "batonpass",
+      "endure",
+      "bide",
+      "mudshot",
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "acidspray",
+      "venoshock",
+      "finalgambit",
+      "bugbite"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "oricorio": {
+    "key": "oricorio",
+    "name": "Oricorio",
+    "dex": 741,
+    "spriteId": "0741",
+    "types": [
+      "Fire",
+      "Flying"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "atk": 70,
+      "def": 70,
+      "spa": 98,
+      "spd": 70,
+      "spe": 93
+    },
+    "bst": 476,
+    "abilities": [
+      "dancer"
+    ],
+    "abilityNames": {
+      "dancer": "Dancer"
+    },
+    "weightkg": 3.4,
+    "gen": 7,
+    "moves": [
+      "revelationdance",
+      "hurricane",
+      "quiverdance",
+      "roost"
+    ],
+    "learnable": [
+      "airslash",
+      "swift",
+      "swordsdance",
+      "calmmind",
+      "agility",
+      "toxic",
+      "roost",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "sandstorm",
+      "uturn",
+      "quiverdance",
+      "aerialace",
+      "steelwing",
+      "hurricane",
+      "acrobatics",
+      "trailblaze",
+      "icywind",
+      "tailwind",
+      "taunt",
+      "substitute",
+      "safeguard",
+      "psychup",
+      "workup",
+      "facade",
+      "fly",
+      "dualwingbeat",
+      "swagger",
+      "charm",
+      "featherdance",
+      "batonpass",
+      "mirrormove",
+      "endure",
+      "reversal",
+      "skyattack",
+      "flatter",
+      "teeterdance",
+      "sleeptalk",
+      "snore",
+      "revelationdance",
+      "pluck"
+    ],
+    "hurtRadius": 14,
+    "flying": true,
+    "legendary": false
+  },
+  "heatmor": {
+    "key": "heatmor",
+    "name": "Heatmor",
+    "dex": 631,
+    "spriteId": "0631",
+    "types": [
+      "Fire"
+    ],
+    "baseStats": {
+      "hp": 85,
+      "atk": 97,
+      "def": 66,
+      "spa": 105,
+      "spd": 66,
+      "spe": 65
+    },
+    "bst": 484,
+    "abilities": [
+      "gluttony",
+      "flashfire",
+      "whitesmoke"
+    ],
+    "abilityNames": {
+      "gluttony": "Gluttony",
+      "flashfire": "Flash Fire",
+      "whitesmoke": "White Smoke"
+    },
+    "weightkg": 58,
+    "gen": 5,
+    "moves": [
+      "firelash",
+      "suckerpunch",
+      "knockoff",
+      "gigadrain"
+    ],
+    "learnable": [
+      "lick",
+      "flamethrower",
+      "fireblast",
+      "solarbeam",
+      "flareblitz",
+      "focusblast",
+      "bodyslam",
+      "gigaimpact",
+      "feintattack",
+      "nightslash",
+      "suckerpunch",
+      "willowisp",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "knockoff",
+      "gigadrain",
+      "drainpunch",
+      "superpower",
+      "firepunch",
+      "thunderpunch",
+      "shadowclaw",
+      "aerialace",
+      "heatwave",
+      "firespin",
+      "focuspunch",
+      "dig",
+      "taunt",
+      "substitute",
+      "curse",
+      "gastroacid",
+      "overheat",
+      "amnesia",
+      "facade",
+      "poweruppunch",
+      "thief",
+      "fling",
+      "scorchingsands",
+      "burningjealousy",
+      "swagger",
+      "stockpile",
+      "swallow",
+      "endure",
+      "spitup",
+      "furyswipes",
+      "firelash",
+      "sleeptalk",
+      "snore",
+      "belch",
+      "stompingtantrum",
+      "bugbite"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "stoutland": {
+    "key": "stoutland",
+    "name": "Stoutland",
+    "dex": 508,
+    "spriteId": "0508",
+    "types": [
+      "Normal"
+    ],
+    "baseStats": {
+      "hp": 85,
+      "atk": 110,
+      "def": 90,
+      "spa": 45,
+      "spd": 90,
+      "spe": 80
+    },
+    "bst": 500,
+    "abilities": [
+      "intimidate",
+      "sandrush",
+      "scrappy"
+    ],
+    "abilityNames": {
+      "intimidate": "Intimidate",
+      "sandrush": "Sand Rush",
+      "scrappy": "Scrappy"
+    },
+    "weightkg": 61,
+    "gen": 5,
+    "moves": [
+      "retaliate",
+      "crunch",
+      "playrough",
+      "wildcharge"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "crunch",
+      "lick",
+      "shadowball",
+      "thunderbolt",
+      "thunder",
+      "bite",
+      "gigaimpact",
+      "payback",
+      "surf",
+      "ironhead",
+      "thunderwave",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "firefang",
+      "icefang",
+      "thunderfang",
+      "superpower",
+      "hypervoice",
+      "playrough",
+      "aerialace",
+      "wildcharge",
+      "psychicfangs",
+      "dig",
+      "substitute",
+      "yawn",
+      "workup",
+      "facade",
+      "swagger",
+      "charm",
+      "endure",
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "stompingtantrum",
+      "retaliate"
+    ],
+    "hurtRadius": 17,
+    "flying": false,
+    "legendary": false
+  },
+  "emolga": {
+    "key": "emolga",
+    "name": "Emolga",
+    "dex": 587,
+    "spriteId": "0587",
+    "types": [
+      "Electric",
+      "Flying"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "atk": 75,
+      "def": 60,
+      "spa": 75,
+      "spd": 60,
+      "spe": 103
+    },
+    "bst": 428,
+    "abilities": [
+      "static",
+      "motordrive"
+    ],
+    "abilityNames": {
+      "static": "Static",
+      "motordrive": "Motor Drive"
+    },
+    "weightkg": 5,
+    "gen": 5,
+    "moves": [
+      "nuzzle",
+      "acrobatics",
+      "voltswitch",
+      "encore"
+    ],
+    "learnable": [
+      "airslash",
+      "solarbeam",
+      "quickattack",
+      "thunderbolt",
+      "irontail",
+      "thunder",
+      "swift",
+      "energyball",
+      "agility",
+      "thunderwave",
+      "toxic",
+      "roost",
+      "rest",
+      "protect",
+      "raindance",
+      "uturn",
+      "knockoff",
+      "aerialace",
+      "wildcharge",
+      "discharge",
+      "acrobatics",
+      "nuzzle",
+      "voltswitch",
+      "electroball",
+      "tailwind",
+      "lightscreen",
+      "taunt",
+      "encore",
+      "electroweb",
+      "substitute",
+      "risingvoltage",
+      "facade",
+      "dualwingbeat",
+      "fling",
+      "swagger",
+      "charm",
+      "batonpass",
+      "endure",
+      "sleeptalk",
+      "snore",
+      "charge"
+    ],
+    "hurtRadius": 14,
+    "flying": true,
+    "legendary": false
+  },
+  "lilligant": {
+    "key": "lilligant",
+    "name": "Lilligant",
+    "dex": 549,
+    "spriteId": "0549",
+    "types": [
+      "Grass"
+    ],
+    "baseStats": {
+      "hp": 70,
+      "atk": 60,
+      "def": 75,
+      "spa": 110,
+      "spd": 75,
+      "spe": 90
+    },
+    "bst": 480,
+    "abilities": [
+      "chlorophyll",
+      "owntempo",
+      "leafguard"
+    ],
+    "abilityNames": {
+      "chlorophyll": "Chlorophyll",
+      "owntempo": "Own Tempo",
+      "leafguard": "Leaf Guard"
+    },
+    "weightkg": 16.3,
+    "gen": 5,
+    "moves": [
+      "quiverdance",
+      "petaldance",
+      "gigadrain",
+      "sleeppowder"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "petaldance",
+      "solarbeam",
+      "gigaimpact",
+      "leafblade",
+      "energyball",
+      "leafstorm",
+      "swordsdance",
+      "toxic",
+      "synthesis",
+      "rest",
+      "protect",
+      "sunnyday",
+      "gigadrain",
+      "quiverdance",
+      "bulletseed",
+      "trailblaze",
+      "seedbomb",
+      "sleeppowder",
+      "leechseed",
+      "lightscreen",
+      "encore",
+      "pollenpuff",
+      "substitute",
+      "healingwish",
+      "aromatherapy",
+      "healbell",
+      "safeguard",
+      "ingrain",
+      "psychup",
+      "weatherball",
+      "growth",
+      "facade",
+      "grassyglide",
+      "stunspore",
+      "swagger",
+      "charm",
+      "endure",
+      "bide",
+      "dreameater",
+      "magicalleaf",
+      "petalblizzard",
+      "teeterdance",
+      "sleeptalk",
+      "snore",
+      "grassyterrain"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "meowstic": {
+    "key": "meowstic",
+    "name": "Meowstic",
+    "dex": 678,
+    "spriteId": "0678",
+    "types": [
+      "Psychic"
+    ],
+    "baseStats": {
+      "hp": 74,
+      "atk": 48,
+      "def": 76,
+      "spa": 83,
+      "spd": 81,
+      "spe": 104
+    },
+    "bst": 466,
+    "abilities": [
+      "keeneye",
+      "infiltrator",
+      "prankster"
+    ],
+    "abilityNames": {
+      "keeneye": "Keen Eye",
+      "infiltrator": "Infiltrator",
+      "prankster": "Prankster"
+    },
+    "weightkg": 8.5,
+    "gen": 6,
+    "moves": [
+      "psychicnoise",
+      "reflect",
+      "lightscreen",
+      "yawn"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "shadowball",
+      "darkpulse",
+      "psychic",
+      "thunderbolt",
+      "irontail",
+      "zenheadbutt",
+      "swift",
+      "gigaimpact",
+      "payback",
+      "psybeam",
+      "energyball",
+      "suckerpunch",
+      "nastyplot",
+      "calmmind",
+      "thunderwave",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "playrough",
+      "trailblaze",
+      "fakeout",
+      "psyshock",
+      "dig",
+      "reflect",
+      "lightscreen",
+      "trickroom",
+      "psychicterrain",
+      "mistyterrain",
+      "storedpower",
+      "expandingforce",
+      "tailslap",
+      "substitute",
+      "healbell",
+      "gravity",
+      "safeguard",
+      "yawn",
+      "trick",
+      "psychup",
+      "skillswap",
+      "workup",
+      "facade",
+      "poweruppunch",
+      "swagger",
+      "charm",
+      "batonpass",
+      "endure",
+      "dreameater",
+      "payday",
+      "echoedvoice",
+      "sleeptalk",
+      "snore",
+      "psychicnoise"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "durant": {
+    "key": "durant",
+    "name": "Durant",
+    "dex": 632,
+    "spriteId": "0632",
+    "types": [
+      "Bug",
+      "Steel"
+    ],
+    "baseStats": {
+      "hp": 58,
+      "atk": 109,
+      "def": 112,
+      "spa": 48,
+      "spd": 48,
+      "spe": 109
+    },
+    "bst": 484,
+    "abilities": [
+      "swarm",
+      "hustle",
+      "truant"
+    ],
+    "abilityNames": {
+      "swarm": "Swarm",
+      "hustle": "Hustle",
+      "truant": "Truant"
+    },
+    "weightkg": 33,
+    "gen": 5,
+    "moves": [
+      "xscissor",
+      "ironhead",
+      "rockslide",
+      "bugbite"
+    ],
+    "learnable": [
+      "flashcannon",
+      "crunch",
+      "stoneedge",
+      "metalclaw",
+      "rockslide",
+      "bite",
+      "gigaimpact",
+      "feintattack",
+      "xscissor",
+      "ironhead",
+      "energyball",
+      "irondefense",
+      "agility",
+      "thunderwave",
+      "toxic",
+      "rest",
+      "protect",
+      "sandstorm",
+      "thunderfang",
+      "superpower",
+      "shadowclaw",
+      "aerialace",
+      "dig",
+      "firstimpression",
+      "substitute",
+      "rockpolish",
+      "facade",
+      "beatup",
+      "skittersmack",
+      "swagger",
+      "screech",
+      "batonpass",
+      "endure",
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "stompingtantrum",
+      "retaliate",
+      "bugbite"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "leavanny": {
+    "key": "leavanny",
+    "name": "Leavanny",
+    "dex": 542,
+    "spriteId": "0542",
+    "types": [
+      "Bug",
+      "Grass"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "atk": 103,
+      "def": 80,
+      "spa": 70,
+      "spd": 80,
+      "spe": 92
+    },
+    "bst": 500,
+    "abilities": [
+      "swarm",
+      "chlorophyll",
+      "overcoat"
+    ],
+    "abilityNames": {
+      "swarm": "Swarm",
+      "chlorophyll": "Chlorophyll",
+      "overcoat": "Overcoat"
+    },
+    "weightkg": 20.5,
+    "gen": 5,
+    "moves": [
+      "leafblade",
+      "xscissor",
+      "knockoff",
+      "swordsdance"
+    ],
+    "learnable": [
+      "airslash",
+      "hyperbeam",
+      "razorleaf",
+      "solarbeam",
+      "gigaimpact",
+      "payback",
+      "xscissor",
+      "leafblade",
+      "energyball",
+      "leafstorm",
+      "swordsdance",
+      "calmmind",
+      "irondefense",
+      "agility",
+      "toxic",
+      "synthesis",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "knockoff",
+      "gigadrain",
+      "bugbuzz",
+      "shadowclaw",
+      "aerialace",
+      "steelwing",
+      "bulletseed",
+      "trailblaze",
+      "poisonjab",
+      "seedbomb",
+      "fellstinger",
+      "reflect",
+      "lightscreen",
+      "stickyweb",
+      "electroweb",
+      "pollenpuff",
+      "lunge",
+      "substitute",
+      "healbell",
+      "safeguard",
+      "facade",
+      "tripleaxel",
+      "grassyglide",
+      "skittersmack",
+      "swagger",
+      "charm",
+      "screech",
+      "batonpass",
+      "endure",
+      "dreameater",
+      "magicalleaf",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "retaliate",
+      "bugbite"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "swoobat": {
+    "key": "swoobat",
+    "name": "Swoobat",
+    "dex": 528,
+    "spriteId": "0528",
+    "types": [
+      "Psychic",
+      "Flying"
+    ],
+    "baseStats": {
+      "hp": 67,
+      "atk": 57,
+      "def": 55,
+      "spa": 77,
+      "spd": 55,
+      "spe": 114
+    },
+    "bst": 425,
+    "abilities": [
+      "unaware",
+      "klutz",
+      "simple"
+    ],
+    "abilityNames": {
+      "unaware": "Unaware",
+      "klutz": "Klutz",
+      "simple": "Simple"
+    },
+    "weightkg": 10.5,
+    "gen": 5,
+    "moves": [
+      "storedpower",
+      "airslash",
+      "psychic",
+      "calmmind"
+    ],
+    "learnable": [
+      "airslash",
+      "hyperbeam",
+      "shadowball",
+      "psychocut",
+      "psychic",
+      "zenheadbutt",
+      "swift",
+      "gigaimpact",
+      "energyball",
+      "nastyplot",
+      "calmmind",
+      "thunderwave",
+      "toxic",
+      "roost",
+      "rest",
+      "protect",
+      "raindance",
+      "uturn",
+      "knockoff",
+      "gigadrain",
+      "aerialace",
+      "steelwing",
+      "heatwave",
+      "acrobatics",
+      "psychicfangs",
+      "psyshock",
+      "gyroball",
+      "tailwind",
+      "reflect",
+      "lightscreen",
+      "trickroom",
+      "taunt",
+      "storedpower",
+      "expandingforce",
+      "substitute",
+      "safeguard",
+      "trick",
+      "psychup",
+      "skillswap",
+      "amnesia",
+      "facade",
+      "thief",
+      "fly",
+      "dualwingbeat",
+      "swagger",
+      "charm",
+      "batonpass",
+      "endure",
+      "superfang",
+      "dreameater",
+      "skyattack",
+      "flatter",
+      "futuresight",
+      "sleeptalk",
+      "snore",
+      "psychoshift",
+      "pluck"
+    ],
+    "hurtRadius": 14,
+    "flying": true,
+    "legendary": false
+  },
+  "palossand": {
+    "key": "palossand",
+    "name": "Palossand",
+    "dex": 770,
+    "spriteId": "0770",
+    "types": [
+      "Ghost",
+      "Ground"
+    ],
+    "baseStats": {
+      "hp": 85,
+      "atk": 75,
+      "def": 110,
+      "spa": 100,
+      "spd": 75,
+      "spe": 35
+    },
+    "bst": 480,
+    "abilities": [
+      "watercompaction",
+      "sandveil"
+    ],
+    "abilityNames": {
+      "watercompaction": "Water Compaction",
+      "sandveil": "Sand Veil"
+    },
+    "weightkg": 250,
+    "gen": 7,
+    "moves": [
+      "shoreup",
+      "earthpower",
+      "shadowball",
+      "stealthrock"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "flashcannon",
+      "earthpower",
+      "stoneedge",
+      "shadowball",
+      "sludgebomb",
+      "psychic",
+      "earthquake",
+      "rockslide",
+      "bodyslam",
+      "gigaimpact",
+      "energyball",
+      "ancientpower",
+      "irondefense",
+      "toxic",
+      "confuseray",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "sandstorm",
+      "gigadrain",
+      "hex",
+      "bulldoze",
+      "stealthrock",
+      "destinybond",
+      "substitute",
+      "curse",
+      "gravity",
+      "painsplit",
+      "trick",
+      "skillswap",
+      "poltergeist",
+      "rockpolish",
+      "amnesia",
+      "facade",
+      "fling",
+      "scorchingsands",
+      "hypnosis",
+      "spite",
+      "swagger",
+      "scaryface",
+      "stockpile",
+      "swallow",
+      "endure",
+      "nightshade",
+      "mudshot",
+      "spitup",
+      "sleeptalk",
+      "snore",
+      "shoreup"
+    ],
+    "hurtRadius": 19,
+    "flying": false,
+    "legendary": false
+  },
+  "archeops": {
+    "key": "archeops",
+    "name": "Archeops",
+    "dex": 567,
+    "spriteId": "0567",
+    "types": [
+      "Rock",
+      "Flying"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "atk": 140,
+      "def": 65,
+      "spa": 112,
+      "spd": 65,
+      "spe": 110
+    },
+    "bst": 567,
+    "abilities": [
+      "defeatist"
+    ],
+    "abilityNames": {
+      "defeatist": "Defeatist"
+    },
+    "weightkg": 32,
+    "gen": 5,
+    "moves": [
+      "acrobatics",
+      "headsmash",
+      "stoneedge",
+      "uturn"
+    ],
+    "learnable": [
+      "airslash",
+      "dragonpulse",
+      "hyperbeam",
+      "crunch",
+      "earthpower",
+      "stoneedge",
+      "dragonclaw",
+      "aquatail",
+      "quickattack",
+      "irontail",
+      "focusblast",
+      "zenheadbutt",
+      "earthquake",
+      "rockslide",
+      "swift",
+      "bite",
+      "gigaimpact",
+      "wingattack",
+      "outrage",
+      "ancientpower",
+      "irondefense",
+      "agility",
+      "toxic",
+      "roost",
+      "rest",
+      "protect",
+      "sandstorm",
+      "uturn",
+      "knockoff",
+      "shadowclaw",
+      "aerialace",
+      "steelwing",
+      "headsmash",
+      "heatwave",
+      "acrobatics",
+      "bulldoze",
+      "stealthrock",
+      "dig",
+      "tailwind",
+      "taunt",
+      "rockblast",
+      "dragontail",
+      "substitute",
+      "rockpolish",
+      "facade",
+      "lashout",
+      "fly",
+      "bounce",
+      "dualwingbeat",
+      "swagger",
+      "scaryface",
+      "endure",
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "pluck"
+    ],
+    "hurtRadius": 14,
+    "flying": true,
+    "legendary": false
+  },
+  "sawk": {
+    "key": "sawk",
+    "name": "Sawk",
+    "dex": 539,
+    "spriteId": "0539",
+    "types": [
+      "Fighting"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "atk": 125,
+      "def": 75,
+      "spa": 30,
+      "spd": 75,
+      "spe": 85
+    },
+    "bst": 465,
+    "abilities": [
+      "sturdy",
+      "innerfocus",
+      "moldbreaker"
+    ],
+    "abilityNames": {
+      "sturdy": "Sturdy",
+      "innerfocus": "Inner Focus",
+      "moldbreaker": "Mold Breaker"
+    },
+    "weightkg": 51,
+    "gen": 5,
+    "moves": [
+      "closecombat",
+      "knockoff",
+      "bulkup",
+      "stoneedge"
+    ],
+    "learnable": [
+      "closecombat",
+      "stoneedge",
+      "focusblast",
+      "zenheadbutt",
+      "earthquake",
+      "rockslide",
+      "gigaimpact",
+      "payback",
+      "bulkup",
+      "focusenergy",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "knockoff",
+      "superpower",
+      "firepunch",
+      "icepunch",
+      "thunderpunch",
+      "lowsweep",
+      "poisonjab",
+      "bulldoze",
+      "focuspunch",
+      "dig",
+      "counter",
+      "taunt",
+      "substitute",
+      "painsplit",
+      "workup",
+      "coaching",
+      "facade",
+      "poweruppunch",
+      "fling",
+      "swagger",
+      "scaryface",
+      "endure",
+      "bide",
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "retaliate"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "klinklang": {
+    "key": "klinklang",
+    "name": "Klinklang",
+    "dex": 601,
+    "spriteId": "0601",
+    "types": [
+      "Steel"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "atk": 100,
+      "def": 115,
+      "spa": 70,
+      "spd": 85,
+      "spe": 90
+    },
+    "bst": 520,
+    "abilities": [
+      "plus",
+      "minus",
+      "clearbody"
+    ],
+    "abilityNames": {
+      "plus": "Plus",
+      "minus": "Minus",
+      "clearbody": "Clear Body"
+    },
+    "weightkg": 81,
+    "gen": 5,
+    "moves": [
+      "geargrind",
+      "shiftgear",
+      "wildcharge",
+      "magnetrise"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "flashcannon",
+      "thunderbolt",
+      "thunder",
+      "gigaimpact",
+      "irondefense",
+      "thunderwave",
+      "toxic",
+      "rest",
+      "protect",
+      "sandstorm",
+      "wildcharge",
+      "discharge",
+      "powergem",
+      "voltswitch",
+      "zapcannon",
+      "trickroom",
+      "shiftgear",
+      "substitute",
+      "gravity",
+      "magnetrise",
+      "risingvoltage",
+      "rockpolish",
+      "facade",
+      "steelroller",
+      "swagger",
+      "screech",
+      "endure",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "autotomize",
+      "electricterrain",
+      "geargrind"
+    ],
+    "hurtRadius": 16,
+    "flying": false,
+    "legendary": false
+  },
+  "silvally": {
+    "key": "silvally",
+    "name": "Silvally",
+    "dex": 773,
+    "spriteId": "0773",
+    "types": [
+      "Normal"
+    ],
+    "baseStats": {
+      "hp": 95,
+      "atk": 95,
+      "def": 95,
+      "spa": 95,
+      "spd": 95,
+      "spe": 95
+    },
+    "bst": 570,
+    "abilities": [
+      "rkssystem"
+    ],
+    "abilityNames": {
+      "rkssystem": "RKS System"
+    },
+    "weightkg": 100.5,
+    "gen": 7,
+    "moves": [
+      "multiattack",
+      "swordsdance",
+      "flamecharge",
+      "partingshot"
+    ],
+    "learnable": [
+      "airslash",
+      "hyperbeam",
+      "dracometeor",
+      "flashcannon",
+      "crunch",
+      "shadowball",
+      "flamethrower",
+      "dragonclaw",
+      "thunderbolt",
+      "zenheadbutt",
+      "rockslide",
+      "swift",
+      "bite",
+      "gigaimpact",
+      "outrage",
+      "payback",
+      "icebeam",
+      "surf",
+      "xscissor",
+      "ironhead",
+      "swordsdance",
+      "irondefense",
+      "thunderwave",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "sandstorm",
+      "firefang",
+      "icefang",
+      "thunderfang",
+      "uturn",
+      "hypervoice",
+      "shadowclaw",
+      "aerialace",
+      "steelwing",
+      "heatwave",
+      "flamecharge",
+      "psychicfangs",
+      "icywind",
+      "triattack",
+      "tailwind",
+      "substitute",
+      "partingshot",
+      "explosion",
+      "workup",
+      "facade",
+      "doublehit",
+      "swagger",
+      "scaryface",
+      "endure",
+      "poisonfang",
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "multiattack"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": true
+  },
+  "carbink": {
+    "key": "carbink",
+    "name": "Carbink",
+    "dex": 703,
+    "spriteId": "0703",
+    "types": [
+      "Rock",
+      "Fairy"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "atk": 50,
+      "def": 150,
+      "spa": 50,
+      "spd": 150,
+      "spe": 50
+    },
+    "bst": 500,
+    "abilities": [
+      "clearbody",
+      "sturdy"
+    ],
+    "abilityNames": {
+      "clearbody": "Clear Body",
+      "sturdy": "Sturdy"
+    },
+    "weightkg": 5.7,
+    "gen": 6,
+    "moves": [
+      "powergem",
+      "moonblast",
+      "stealthrock",
+      "trickroom"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "flashcannon",
+      "earthpower",
+      "stoneedge",
+      "psychic",
+      "moonblast",
+      "rockslide",
+      "bodyslam",
+      "gigaimpact",
+      "ironhead",
+      "ancientpower",
+      "calmmind",
+      "irondefense",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "sandstorm",
+      "heavyslam",
+      "bodypress",
+      "powergem",
+      "dazzlinggleam",
+      "spikes",
+      "stealthrock",
+      "gyroball",
+      "reflect",
+      "lightscreen",
+      "trickroom",
+      "mistyterrain",
+      "rockblast",
+      "substitute",
+      "gravity",
+      "safeguard",
+      "magnetrise",
+      "psychup",
+      "skillswap",
+      "explosion",
+      "rockpolish",
+      "facade",
+      "mistyexplosion",
+      "swagger",
+      "charm",
+      "endure",
+      "sleeptalk",
+      "snore",
+      "smackdown",
+      "stompingtantrum"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "gigalith": {
+    "key": "gigalith",
+    "name": "Gigalith",
+    "dex": 526,
+    "spriteId": "0526",
+    "types": [
+      "Rock"
+    ],
+    "baseStats": {
+      "hp": 85,
+      "atk": 135,
+      "def": 130,
+      "spa": 60,
+      "spd": 80,
+      "spe": 25
+    },
+    "bst": 515,
+    "abilities": [
+      "sturdy",
+      "sandstream",
+      "sandforce"
+    ],
+    "abilityNames": {
+      "sturdy": "Sturdy",
+      "sandstream": "Sand Stream",
+      "sandforce": "Sand Force"
+    },
+    "weightkg": 260,
+    "gen": 5,
+    "moves": [
+      "stoneedge",
+      "earthquake",
+      "explosion",
+      "stealthrock"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "flashcannon",
+      "earthpower",
+      "stoneedge",
+      "solarbeam",
+      "earthquake",
+      "rockslide",
+      "gigaimpact",
+      "ironhead",
+      "irondefense",
+      "toxic",
+      "rest",
+      "protect",
+      "sandstorm",
+      "superpower",
+      "heavyslam",
+      "bodypress",
+      "powergem",
+      "bulldoze",
+      "stealthrock",
+      "rockblast",
+      "substitute",
+      "curse",
+      "gravity",
+      "weatherball",
+      "explosion",
+      "rockpolish",
+      "facade",
+      "swagger",
+      "endure",
+      "sleeptalk",
+      "snore",
+      "autotomize",
+      "smackdown",
+      "stompingtantrum"
+    ],
+    "hurtRadius": 19,
+    "flying": false,
+    "legendary": false
+  },
+  "lurantis": {
+    "key": "lurantis",
+    "name": "Lurantis",
+    "dex": 754,
+    "spriteId": "0754",
+    "types": [
+      "Grass"
+    ],
+    "baseStats": {
+      "hp": 70,
+      "atk": 105,
+      "def": 90,
+      "spa": 80,
+      "spd": 90,
+      "spe": 45
+    },
+    "bst": 480,
+    "abilities": [
+      "leafguard",
+      "contrary"
+    ],
+    "abilityNames": {
+      "leafguard": "Leaf Guard",
+      "contrary": "Contrary"
+    },
+    "weightkg": 18.5,
+    "gen": 7,
+    "moves": [
+      "leafblade",
+      "superpower",
+      "knockoff",
+      "synthesis"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "psychocut",
+      "razorleaf",
+      "solarbeam",
+      "gigaimpact",
+      "payback",
+      "xscissor",
+      "nightslash",
+      "leafblade",
+      "energyball",
+      "leafstorm",
+      "swordsdance",
+      "toxic",
+      "synthesis",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "knockoff",
+      "gigadrain",
+      "superpower",
+      "aerialace",
+      "crosspoison",
+      "bulletseed",
+      "trailblaze",
+      "lowsweep",
+      "poisonjab",
+      "leechlife",
+      "seedbomb",
+      "pollenpuff",
+      "substitute",
+      "aromatherapy",
+      "safeguard",
+      "ingrain",
+      "weatherball",
+      "growth",
+      "facade",
+      "grassyglide",
+      "skittersmack",
+      "fling",
+      "swagger",
+      "scaryface",
+      "endure",
+      "magicalleaf",
+      "petalblizzard",
+      "furycutter",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "bugbite"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "gogoat": {
+    "key": "gogoat",
+    "name": "Gogoat",
+    "dex": 673,
+    "spriteId": "0673",
+    "types": [
+      "Grass"
+    ],
+    "baseStats": {
+      "hp": 123,
+      "atk": 100,
+      "def": 62,
+      "spa": 97,
+      "spd": 81,
+      "spe": 68
+    },
+    "bst": 531,
+    "abilities": [
+      "sapsipper",
+      "grasspelt"
+    ],
+    "abilityNames": {
+      "sapsipper": "Sap Sipper",
+      "grasspelt": "Grass Pelt"
+    },
+    "weightkg": 91,
+    "gen": 6,
+    "moves": [
+      "hornleech",
+      "earthquake",
+      "milkdrink",
+      "bulkup"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "razorleaf",
+      "solarbeam",
+      "irontail",
+      "zenheadbutt",
+      "earthquake",
+      "rockslide",
+      "bodyslam",
+      "gigaimpact",
+      "payback",
+      "surf",
+      "leafblade",
+      "energyball",
+      "leafstorm",
+      "bulkup",
+      "toxic",
+      "synthesis",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "gigadrain",
+      "superpower",
+      "playrough",
+      "aerialace",
+      "wildcharge",
+      "bulletseed",
+      "trailblaze",
+      "seedbomb",
+      "bulldoze",
+      "leechseed",
+      "hornleech",
+      "dig",
+      "rollout",
+      "milkdrink",
+      "highhorsepower",
+      "substitute",
+      "growth",
+      "workup",
+      "facade",
+      "bounce",
+      "grassyglide",
+      "swagger",
+      "endure",
+      "mudshot",
+      "magicalleaf",
+      "sleeptalk",
+      "snore",
+      "grassyterrain",
+      "stompingtantrum",
+      "retaliate"
+    ],
+    "hurtRadius": 18,
+    "flying": false,
+    "legendary": false
+  },
+  "cofagrigus": {
+    "key": "cofagrigus",
+    "name": "Cofagrigus",
+    "dex": 563,
+    "spriteId": "0563",
+    "types": [
+      "Ghost"
+    ],
+    "baseStats": {
+      "hp": 58,
+      "atk": 50,
+      "def": 145,
+      "spa": 95,
+      "spd": 105,
+      "spe": 30
+    },
+    "bst": 483,
+    "abilities": [
+      "mummy"
+    ],
+    "abilityNames": {
+      "mummy": "Mummy"
+    },
+    "weightkg": 76.5,
+    "gen": 5,
+    "moves": [
+      "shadowball",
+      "willowisp",
+      "trickroom",
+      "painsplit"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "shadowball",
+      "darkpulse",
+      "psychic",
+      "zenheadbutt",
+      "gigaimpact",
+      "payback",
+      "energyball",
+      "nastyplot",
+      "calmmind",
+      "irondefense",
+      "willowisp",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "knockoff",
+      "shadowclaw",
+      "bodypress",
+      "hex",
+      "toxicspikes",
+      "destinybond",
+      "trickroom",
+      "haze",
+      "phantomforce",
+      "substitute",
+      "curse",
+      "safeguard",
+      "painsplit",
+      "trick",
+      "psychup",
+      "skillswap",
+      "poltergeist",
+      "facade",
+      "thief",
+      "spite",
+      "swagger",
+      "scaryface",
+      "endure",
+      "nightshade",
+      "dreameater",
+      "sleeptalk",
+      "snore"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "beheeyem": {
+    "key": "beheeyem",
+    "name": "Beheeyem",
+    "dex": 606,
+    "spriteId": "0606",
+    "types": [
+      "Psychic"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "atk": 75,
+      "def": 75,
+      "spa": 125,
+      "spd": 95,
+      "spe": 40
+    },
+    "bst": 485,
+    "abilities": [
+      "telepathy",
+      "synchronize",
+      "analytic"
+    ],
+    "abilityNames": {
+      "telepathy": "Telepathy",
+      "synchronize": "Synchronize",
+      "analytic": "Analytic"
+    },
+    "weightkg": 34.5,
+    "gen": 5,
+    "moves": [
+      "psychic",
+      "shadowball",
+      "trickroom",
+      "nastyplot"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "flashcannon",
+      "shadowball",
+      "darkpulse",
+      "psychic",
+      "thunderbolt",
+      "zenheadbutt",
+      "rockslide",
+      "gigaimpact",
+      "psybeam",
+      "energyball",
+      "nastyplot",
+      "calmmind",
+      "agility",
+      "thunderwave",
+      "toxic",
+      "recover",
+      "rest",
+      "protect",
+      "raindance",
+      "steelwing",
+      "psyshock",
+      "triattack",
+      "destinybond",
+      "reflect",
+      "lightscreen",
+      "trickroom",
+      "psychicterrain",
+      "storedpower",
+      "expandingforce",
+      "substitute",
+      "gravity",
+      "safeguard",
+      "teleport",
+      "painsplit",
+      "trick",
+      "psychup",
+      "skillswap",
+      "facade",
+      "thief",
+      "swagger",
+      "screech",
+      "endure",
+      "dreameater",
+      "echoedvoice",
+      "cosmicpower",
+      "futuresight",
+      "sleeptalk",
+      "snore"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "dedenne": {
+    "key": "dedenne",
+    "name": "Dedenne",
+    "dex": 702,
+    "spriteId": "0702",
+    "types": [
+      "Electric",
+      "Fairy"
+    ],
+    "baseStats": {
+      "hp": 67,
+      "atk": 58,
+      "def": 57,
+      "spa": 81,
+      "spd": 67,
+      "spe": 101
+    },
+    "bst": 431,
+    "abilities": [
+      "cheekpouch",
+      "pickup",
+      "plus"
+    ],
+    "abilityNames": {
+      "cheekpouch": "Cheek Pouch",
+      "pickup": "Pickup",
+      "plus": "Plus"
+    },
+    "weightkg": 2.2,
+    "gen": 6,
+    "moves": [
+      "paraboliccharge",
+      "nuzzle",
+      "voltswitch",
+      "charge"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "thunderbolt",
+      "irontail",
+      "thunder",
+      "swift",
+      "gigaimpact",
+      "agility",
+      "thunderwave",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "uturn",
+      "thunderpunch",
+      "playrough",
+      "aerialace",
+      "wildcharge",
+      "discharge",
+      "trailblaze",
+      "nuzzle",
+      "drainingkiss",
+      "voltswitch",
+      "seedbomb",
+      "dazzlinggleam",
+      "electroball",
+      "dig",
+      "lightscreen",
+      "mistyterrain",
+      "electroweb",
+      "substitute",
+      "magnetrise",
+      "risingvoltage",
+      "facade",
+      "thief",
+      "fling",
+      "swagger",
+      "charm",
+      "endure",
+      "superfang",
+      "sleeptalk",
+      "snore",
+      "charge",
+      "electricterrain",
+      "paraboliccharge",
+      "retaliate"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "seismitoad": {
+    "key": "seismitoad",
+    "name": "Seismitoad",
+    "dex": 537,
+    "spriteId": "0537",
+    "types": [
+      "Water",
+      "Ground"
+    ],
+    "baseStats": {
+      "hp": 105,
+      "atk": 95,
+      "def": 75,
+      "spa": 85,
+      "spd": 75,
+      "spe": 74
+    },
+    "bst": 509,
+    "abilities": [
+      "swiftswim",
+      "poisontouch",
+      "waterabsorb"
+    ],
+    "abilityNames": {
+      "swiftswim": "Swift Swim",
+      "poisontouch": "Poison Touch",
+      "waterabsorb": "Water Absorb"
+    },
+    "weightkg": 62,
+    "gen": 5,
+    "moves": [
+      "earthquake",
+      "liquidation",
+      "sludgewave",
+      "stealthrock"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "earthpower",
+      "sludgebomb",
+      "waterpulse",
+      "hydropump",
+      "focusblast",
+      "earthquake",
+      "rockslide",
+      "gigaimpact",
+      "payback",
+      "surf",
+      "mudbomb",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "knockoff",
+      "drainpunch",
+      "scald",
+      "icepunch",
+      "hypervoice",
+      "poisonjab",
+      "liquidation",
+      "icywind",
+      "sludgewave",
+      "bulldoze",
+      "stealthrock",
+      "focuspunch",
+      "powerwhip",
+      "dig",
+      "substitute",
+      "aquaring",
+      "gastroacid",
+      "weatherball",
+      "facade",
+      "poweruppunch",
+      "bounce",
+      "dive",
+      "fling",
+      "swagger",
+      "screech",
+      "endure",
+      "bubblebeam",
+      "mudshot",
+      "echoedvoice",
+      "muddywater",
+      "sleeptalk",
+      "snore",
+      "venoshock",
+      "stompingtantrum"
+    ],
+    "hurtRadius": 18,
+    "flying": false,
+    "legendary": false
+  },
+  "minior": {
+    "key": "minior",
+    "name": "Minior",
+    "dex": 774,
+    "spriteId": "0774",
+    "types": [
+      "Rock",
+      "Flying"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "atk": 100,
+      "def": 60,
+      "spa": 100,
+      "spd": 60,
+      "spe": 120
+    },
+    "bst": 500,
+    "abilities": [
+      "shieldsdown"
+    ],
+    "abilityNames": {
+      "shieldsdown": "Shields Down"
+    },
+    "weightkg": 0.3,
+    "gen": 7,
+    "moves": [
+      "shellsmash",
+      "acrobatics",
+      "powergem",
+      "earthquake"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "earthpower",
+      "stoneedge",
+      "psychic",
+      "solarbeam",
+      "zenheadbutt",
+      "earthquake",
+      "rockslide",
+      "swift",
+      "gigaimpact",
+      "ironhead",
+      "ancientpower",
+      "calmmind",
+      "shellsmash",
+      "toxic",
+      "confuseray",
+      "rest",
+      "protect",
+      "sandstorm",
+      "uturn",
+      "acrobatics",
+      "powergem",
+      "dazzlinggleam",
+      "bulldoze",
+      "stealthrock",
+      "rollout",
+      "gyroball",
+      "reflect",
+      "lightscreen",
+      "rockblast",
+      "substitute",
+      "gravity",
+      "safeguard",
+      "magnetrise",
+      "psychup",
+      "explosion",
+      "rockpolish",
+      "facade",
+      "scorchingsands",
+      "swagger",
+      "endure",
+      "cosmicpower",
+      "sleeptalk",
+      "snore",
+      "autotomize"
+    ],
+    "hurtRadius": 14,
+    "flying": true,
+    "legendary": false
+  },
+  "garbodor": {
+    "key": "garbodor",
+    "name": "Garbodor",
+    "dex": 569,
+    "spriteId": "0569",
+    "types": [
+      "Poison"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "atk": 95,
+      "def": 82,
+      "spa": 60,
+      "spd": 82,
+      "spe": 75
+    },
+    "bst": 474,
+    "abilities": [
+      "stench",
+      "weakarmor",
+      "aftermath"
+    ],
+    "abilityNames": {
+      "stench": "Stench",
+      "weakarmor": "Weak Armor",
+      "aftermath": "Aftermath"
+    },
+    "weightkg": 107.3,
+    "gen": 5,
+    "moves": [
+      "gunkshot",
+      "toxicspikes",
+      "belch",
+      "explosion"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "darkpulse",
+      "sludgebomb",
+      "psychic",
+      "solarbeam",
+      "thunderbolt",
+      "metalclaw",
+      "focusblast",
+      "bodyslam",
+      "gigaimpact",
+      "payback",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "gigadrain",
+      "drainpunch",
+      "crosspoison",
+      "bodypress",
+      "seedbomb",
+      "gunkshot",
+      "sludgewave",
+      "clearsmog",
+      "spikes",
+      "toxicspikes",
+      "rollout",
+      "haze",
+      "rockblast",
+      "substitute",
+      "curse",
+      "painsplit",
+      "explosion",
+      "rockpolish",
+      "amnesia",
+      "facade",
+      "thief",
+      "fling",
+      "spite",
+      "swagger",
+      "screech",
+      "stockpile",
+      "swallow",
+      "endure",
+      "sleeptalk",
+      "snore",
+      "autotomize",
+      "belch",
+      "acidspray",
+      "venoshock",
+      "smackdown",
+      "stompingtantrum"
+    ],
+    "hurtRadius": 14,
+    "flying": false,
+    "legendary": false
+  },
+  "beartic": {
+    "key": "beartic",
+    "name": "Beartic",
+    "dex": 614,
+    "spriteId": "0614",
+    "types": [
+      "Ice"
+    ],
+    "baseStats": {
+      "hp": 95,
+      "atk": 130,
+      "def": 80,
+      "spa": 70,
+      "spd": 80,
+      "spe": 50
+    },
+    "bst": 505,
+    "abilities": [
+      "snowcloak",
+      "slushrush",
+      "swiftswim"
+    ],
+    "abilityNames": {
+      "snowcloak": "Snow Cloak",
+      "slushrush": "Slush Rush",
+      "swiftswim": "Swift Swim"
+    },
+    "weightkg": 260,
+    "gen": 5,
+    "moves": [
+      "iciclecrash",
+      "superpower",
+      "aquajet",
+      "swordsdance"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "closecombat",
+      "crunch",
+      "stoneedge",
+      "waterpulse",
+      "metalclaw",
+      "focusblast",
+      "earthquake",
+      "rockslide",
+      "bodyslam",
+      "gigaimpact",
+      "icebeam",
+      "surf",
+      "xscissor",
+      "nightslash",
+      "swordsdance",
+      "bulkup",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "icefang",
+      "superpower",
+      "icepunch",
+      "playrough",
+      "shadowclaw",
+      "aerialace",
+      "blizzard",
+      "iciclecrash",
+      "snowscape",
+      "aquajet",
+      "heavyslam",
+      "trailblaze",
+      "bodypress",
+      "liquidation",
+      "icywind",
+      "bulldoze",
+      "iciclespear",
+      "focuspunch",
+      "dig",
+      "taunt",
+      "encore",
+      "substitute",
+      "curse",
+      "yawn",
+      "avalanche",
+      "facade",
+      "poweruppunch",
+      "thief",
+      "dive",
+      "fling",
+      "swagger",
+      "charm",
+      "scaryface",
+      "endure",
+      "bide",
+      "mudshot",
+      "echoedvoice",
+      "furyswipes",
+      "reversal",
+      "sleeptalk",
+      "snore",
+      "snarl"
+    ],
+    "hurtRadius": 19,
+    "flying": false,
+    "legendary": false
+  },
+  "swanna": {
+    "key": "swanna",
+    "name": "Swanna",
+    "dex": 581,
+    "spriteId": "0581",
+    "types": [
+      "Water",
+      "Flying"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "atk": 87,
+      "def": 63,
+      "spa": 87,
+      "spd": 63,
+      "spe": 98
+    },
+    "bst": 473,
+    "abilities": [
+      "keeneye",
+      "bigpecks",
+      "hydration"
+    ],
+    "abilityNames": {
+      "keeneye": "Keen Eye",
+      "bigpecks": "Big Pecks",
+      "hydration": "Hydration"
+    },
+    "weightkg": 24.2,
+    "gen": 5,
+    "moves": [
+      "hurricane",
+      "scald",
+      "roost",
+      "bravebird"
+    ],
+    "learnable": [
+      "airslash",
+      "hyperbeam",
+      "waterpulse",
+      "hydropump",
+      "swift",
+      "gigaimpact",
+      "wingattack",
+      "icebeam",
+      "surf",
+      "toxic",
+      "roost",
+      "rest",
+      "protect",
+      "raindance",
+      "knockoff",
+      "scald",
+      "bravebird",
+      "aerialace",
+      "steelwing",
+      "hurricane",
+      "aquajet",
+      "acrobatics",
+      "trailblaze",
+      "liquidation",
+      "icywind",
+      "tailwind",
+      "whirlpool",
+      "flipturn",
+      "substitute",
+      "aquaring",
+      "weatherball",
+      "facade",
+      "fly",
+      "dive",
+      "swagger",
+      "featherdance",
+      "mirrormove",
+      "endure",
+      "bubblebeam",
+      "skyattack",
+      "sleeptalk",
+      "snore",
+      "pluck"
+    ],
+    "hurtRadius": 14,
+    "flying": true,
+    "legendary": false
+  },
+  "vanilluxe": {
+    "key": "vanilluxe",
+    "name": "Vanilluxe",
+    "dex": 584,
+    "spriteId": "0584",
+    "types": [
+      "Ice"
+    ],
+    "baseStats": {
+      "hp": 71,
+      "atk": 95,
+      "def": 85,
+      "spa": 110,
+      "spd": 95,
+      "spe": 79
+    },
+    "bst": 535,
+    "abilities": [
+      "icebody",
+      "snowwarning",
+      "weakarmor"
+    ],
+    "abilityNames": {
+      "icebody": "Ice Body",
+      "snowwarning": "Snow Warning",
+      "weakarmor": "Weak Armor"
+    },
+    "weightkg": 57.5,
+    "gen": 5,
+    "moves": [
+      "blizzard",
+      "freezedry",
+      "flashcannon",
+      "autotomize"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "flashcannon",
+      "waterpulse",
+      "gigaimpact",
+      "icebeam",
+      "irondefense",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "hypervoice",
+      "freezedry",
+      "iceshard",
+      "blizzard",
+      "iciclecrash",
+      "icywind",
+      "iciclespear",
+      "mirrorcoat",
+      "lightscreen",
+      "taunt",
+      "substitute",
+      "auroraveil",
+      "magnetrise",
+      "weatherball",
+      "explosion",
+      "avalanche",
+      "facade",
+      "beatup",
+      "swagger",
+      "endure",
+      "sleeptalk",
+      "snore",
+      "autotomize"
+    ],
+    "hurtRadius": 14,
+    "flying": true,
+    "legendary": false
+  },
+  "cryogonal": {
+    "key": "cryogonal",
+    "name": "Cryogonal",
+    "dex": 615,
+    "spriteId": "0615",
+    "types": [
+      "Ice"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "atk": 50,
+      "def": 50,
+      "spa": 95,
+      "spd": 135,
+      "spe": 105
+    },
+    "bst": 515,
+    "abilities": [
+      "levitate"
+    ],
+    "abilityNames": {
+      "levitate": "Levitate"
+    },
+    "weightkg": 148,
+    "gen": 5,
+    "moves": [
+      "freezedry",
+      "rapidspin",
+      "recover",
+      "haze"
+    ],
+    "learnable": [
+      "hyperbeam",
+      "flashcannon",
+      "waterpulse",
+      "solarbeam",
+      "bodyslam",
+      "gigaimpact",
+      "icebeam",
+      "nightslash",
+      "ancientpower",
+      "irondefense",
+      "toxic",
+      "confuseray",
+      "recover",
+      "rest",
+      "protect",
+      "raindance",
+      "knockoff",
+      "freezedry",
+      "iceshard",
+      "blizzard",
+      "snowscape",
+      "rapidspin",
+      "acrobatics",
+      "poisonjab",
+      "icywind",
+      "iciclespear",
+      "icespinner",
+      "reflect",
+      "lightscreen",
+      "haze",
+      "substitute",
+      "auroraveil",
+      "explosion",
+      "avalanche",
+      "facade",
+      "tripleaxel",
+      "swagger",
+      "scaryface",
+      "endure",
+      "sleeptalk",
+      "snore"
+    ],
+    "hurtRadius": 14,
+    "flying": true,
+    "legendary": false
+  },
+  "druddigon": {
+    "key": "druddigon",
+    "name": "Druddigon",
+    "dex": 621,
+    "spriteId": "0621",
+    "types": [
+      "Dragon"
+    ],
+    "baseStats": {
+      "hp": 77,
+      "atk": 120,
+      "def": 90,
+      "spa": 60,
+      "spd": 90,
+      "spe": 48
+    },
+    "bst": 485,
+    "abilities": [
+      "roughskin",
+      "sheerforce",
+      "moldbreaker"
+    ],
+    "abilityNames": {
+      "roughskin": "Rough Skin",
+      "sheerforce": "Sheer Force",
+      "moldbreaker": "Mold Breaker"
+    },
+    "weightkg": 139,
+    "gen": 5,
+    "moves": [
+      "outrage",
+      "superpower",
+      "suckerpunch",
+      "glare"
+    ],
+    "learnable": [
+      "dragonpulse",
+      "hyperbeam",
+      "dracometeor",
+      "flashcannon",
+      "crunch",
+      "darkpulse",
+      "sludgebomb",
+      "flamethrower",
+      "dragonclaw",
+      "aquatail",
+      "irontail",
+      "metalclaw",
+      "focusblast",
+      "earthquake",
+      "rockslide",
+      "bite",
+      "bodyslam",
+      "gigaimpact",
+      "outrage",
+      "feintattack",
+      "payback",
+      "surf",
+      "ironhead",
+      "nightslash",
+      "suckerpunch",
+      "toxic",
+      "rest",
+      "protect",
+      "raindance",
+      "sunnyday",
+      "firefang",
+      "thunderfang",
+      "superpower",
+      "firepunch",
+      "thunderpunch",
+      "shadowclaw",
+      "aerialace",
+      "heatwave",
+      "gunkshot",
+      "bulldoze",
+      "stealthrock",
+      "dig",
+      "taunt",
+      "scaleshot",
+      "dragontail",
+      "substitute",
+      "glare",
+      "facade",
+      "poweruppunch",
+      "lashout",
+      "dualwingbeat",
+      "fling",
+      "swagger",
+      "scaryface",
+      "endure",
+      "sleeptalk",
+      "snore",
+      "snarl",
+      "smackdown",
+      "stompingtantrum",
+      "retaliate"
+    ],
+    "hurtRadius": 18,
     "flying": false,
     "legendary": false
   }
