@@ -8,6 +8,8 @@ export const FX = { particles: {}, beams: {} };
 // Earthquake_Ranger is a fiery-looking ring: recolour it as dust for ground moves.
 const AUTO_TINT = { Earthquake_Ranger: '#b88848', Light_Ball_Green: '#48d030', Light_Ball_Blue: '#4898f8', Light_Ball_Pink: '#f870c0', Light_Ball_Purple: '#a050e8', Light_Ball_Yellow: '#f8d830', Light_Pink: '#f8a8d0', Light_Yellow: '#f8e040', Ice_Shard_Hit: '#a8dcff', Mud_Bomb_Hit: '#a07040', Smoke_Purple: '#9a50c8' };
 const AUTO_ALPHA = { 'Protect.None': 0.55, 'Psycho_Cut.None': 0.7, 'Psycho_Cut_Hole.None': 0.6, 'Psycho_Boost_Front.None': 0.8, 'Dark_Pulse_Back.None': 0.75, 'Gunk_Shot_Hit.None': 0.8 };
+// Sheets whose last frames are a grey smoke puff that reads as a grey square on the grass: stop before it.
+const AUTO_FRAMES = { 'Fire_Fang_Hit.None': 4 };
 const tintCache = new Map();
 /** A recoloured copy of a particle sheet: white / grey pixels take the colour, shading is kept. */
 function tintedSheet(sheet, color, amt) {
@@ -84,7 +86,8 @@ export class Effect {
 
   /** Frames to play: `frames` in the def keeps only the first ones (Light Ball sheets grow into a flash). */
   get frameCount() {
-    return this.def.frames ? Math.min(this.def.frames, this.sheet.frames) : this.sheet.frames;
+    const cap = this.def.frames || AUTO_FRAMES[this.def.fx];
+    return cap ? Math.min(cap, this.sheet.frames) : this.sheet.frames;
   }
 
   update(dt) {
