@@ -582,10 +582,9 @@
       },
       "shake": 3,
       "hit2": {
-        "fx": "Me_First_Rings.None",
+        "fx": "Wave_Circle_Pink.Dir5",
         "fps": 20,
-        "scale": 1.4,
-        "tint": "#f870b0"
+        "scale": 2.0
       }
     },
     "psychoboost": {
