@@ -1015,6 +1015,56 @@ Artists for the files used here (from each folder's `credits.txt`, names from `c
 | Delcatty (#0301) | CHUNSOFT, Ginnie | CHUNSOFT, 0palite, baronessfaron |
 | Aron (#0304) | CHUNSOFT, Emboarger | CHUNSOFT, Discord user 589906152708505648, Morei |
 | Lairon (#0305) | CHUNSOFT | CHUNSOFT, baronessfaron, Magu |
+| Electrike (#0309) | CHUNSOFT, JFain | CHUNSOFT, Caitemis, baronessfaron |
+| Manectric (#0310) | CHUNSOFT, Caitemis | CHUNSOFT, Gust |
+| Roselia (#0315) | CHUNSOFT, JFain | CHUNSOFT, JFain, G〜 |
+| Carvanha (#0318) | CHUNSOFT | CHUNSOFT, baronessfaron |
+| Wailmer (#0320) | CHUNSOFT | CHUNSOFT, Noo, Caitemis |
+| Wailord (#0321) | CHUNSOFT | CHUNSOFT, FalafelPorpoise |
+| Baltoy (#0343) | CHUNSOFT | CHUNSOFT, Gust, Caitemis, lumiscosity, JustAGunk |
+| Lileep (#0345) | CHUNSOFT | CHUNSOFT, Aviivix, NOLASMOR |
+| Anorith (#0347) | CHUNSOFT | CHUNSOFT, Frostdrop1 |
+| Wynaut (#0360) | CHUNSOFT | CHUNSOFT, Gust, baronessfaron, Emmuffin |
+| Spheal (#0363) | CHUNSOFT, JFain | CHUNSOFT, Emmuffin |
+| Sealeo (#0364) | CHUNSOFT | CHUNSOFT, Emmuffin |
+| Clamperl (#0366) | CHUNSOFT | CHUNSOFT, baronessfaron, Magu |
+| Bidoof (#0399) | CHUNSOFT, Emmuffin | CHUNSOFT, Gust, Emmuffin |
+| Budew (#0406) | CHUNSOFT, Uni | CHUNSOFT, Discord user 237814999634935808, Deeshura |
+| Cherubi (#0420) | CHUNSOFT | CHUNSOFT, baronessfaron |
+| Buneary (#0427) | CHUNSOFT, JFain | CHUNSOFT, frostibirb, smbmaster99, Gust |
+| Glameow (#0431) | CHUNSOFT, baronessfaron | CHUNSOFT, JFain, ShyStarryRain |
+| Mime Jr. (#0439) | CHUNSOFT, JFain | CHUNSOFT, Emitone, G〜 |
+| Skorupi (#0451) | CHUNSOFT | CHUNSOFT, Sunny, Cloudy |
+| Mantyke (#0458) | CHUNSOFT | CHUNSOFT, Gust |
+| Patrat (#0504) | Pink_no_tori, baronessfaron | mucrush, baronessfaron |
+| Watchog (#0505) | baronessfaron | mucrush, baronessfaron, ◥θ┴θ◤ |
+| Lillipup (#0506) | baronessfaron | mucrush, baronessfaron, bwappi |
+| Herdier (#0507) | LightBlueBlaze | mucrush, baronessfaron, Caitemis |
+| Purrloin (#0509) | baronessfaron | mucrush, baronessfaron |
+| Pansage (#0511) | Pokejavi. | Top_Kec |
+| Simisage (#0512) | baronessfaron | G〜 |
+| Pansear (#0513) | AllPatchedUp | mucrush, Discord user 315528859921678336, Emmuffin, baronessfaron |
+| Panpour (#0515) | Pokejavi. | mucrush, Emmuffin, baronessfaron |
+| Munna (#0517) | baronessfaron, ShyStarryRain | mucrush, chime, ShyStarryRain, baronessfaron |
+| Pidove (#0519) | powercristal, Caitemis | mucrush, TawnySoup |
+| Unfezant (#0521) | Top_Kec | Gust |
+| Roggenrola (#0524) | powercristal | mucrush, Gust |
+| Boldore (#0525) | Soulja | mucrush, Emmuffin |
+| Woobat (#0527) | NeroIntruder, ShyStarryRain | mucrush, Emmuffin |
+| Tympole (#0535) | JFain | G〜, JustAGunk |
+| Palpitoad (#0536) | JFain | mucrush, G〜, JustAGunk |
+| Venipede (#0543) | baronessfaron, pi3.14, Soulja, JFain | Soulja, Emmuffin |
+| Whirlipede (#0544) | G〜, Soulja | G〜 |
+| Darumaka (#0554) | Pink_no_tori, baronessfaron | mucrush, Emmuffin |
+| Maractus (#0556) | JFain | mucrush, baronessfaron |
+| Dwebble (#0557) | Pink_no_tori, Leif | mucrush, Emmuffin |
+| Yamask (#0562) | Michael12, baronessfaron | mucrush, Emmuffin |
+| Archen (#0566) | Soulja | Emmuffin |
+| Trubbish (#0568) | powercristal, cyboy_bit | mucrush, Noivern, cyboy_bit, powercristal, Noo |
+| Vanillite (#0582) | JFain, baronessfaron | mucrush, JFain, NOLASMOR |
+| Vanillish (#0583) | JFain | mucrush, Precascer, Emboarger, Emmuffin |
+| Karrablast (#0588) | Pink_no_tori, Pokejavi. | mucrush |
+| Ferroseed (#0597) | G〜, Emmuffin | mucrush, Fearless-Quit, G〜 |
 
 ## Move effects (VFX) — [PMDCollab/RawAsset](https://github.com/PMDCollab/RawAsset)
 
