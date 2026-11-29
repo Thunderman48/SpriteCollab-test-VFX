@@ -3654,9 +3654,9 @@
         "at": "front"
       },
       "projectile": {
-        "fx": "Light_Ball_White.None",
-        "fps": 20,
-        "scale": 2.2,
+        "fx": "Me_First_Ball.None",
+        "fps": 16,
+        "scale": 1.8,
         "loop": true,
         "speed": 240,
         "radius": 18,
@@ -3667,8 +3667,7 @@
           "scale": 0.8,
           "every": 0.06,
           "jitter": 8
-        },
-        "frames": 7
+        }
       },
       "hit": {
         "fx": "Mist_Ball.None",
@@ -5094,11 +5093,11 @@
         "radius": 13,
         "life": 1.3,
         "trail": {
-          "fx": "Wave_Circle_Purple.Dir5",
-          "fps": 20,
-          "scale": 0.5,
-          "alpha": 0.7,
-          "every": 0.07
+          "fx": "Miracle_Eye_Eye.None",
+          "fps": 16,
+          "scale": 0.7,
+          "every": 0.12,
+          "alpha": 0.8
         },
         "frames": 6
       },
@@ -5663,7 +5662,7 @@
         "at": "front"
       },
       "projectile": {
-        "fx": "Light_Ball_White.None",
+        "fx": "Tri_Attack.None",
         "fps": 24,
         "scale": 1.0,
         "loop": true,
@@ -5816,9 +5815,9 @@
       "anim": "Shoot",
       "range": 300,
       "projectile": {
-        "fx": "Light_Ball_Yellow.None",
+        "fx": "Charge_Beam_Start.None",
         "fps": 24,
-        "scale": 1.2,
+        "scale": 0.9,
         "loop": true,
         "speed": 340,
         "radius": 13,
@@ -5830,8 +5829,7 @@
           "scale": 0.7,
           "every": 0.04,
           "jitter": 6
-        },
-        "frames": 6
+        }
       },
       "hit": {
         "fx": "Discharge_Hit.None",
@@ -8093,14 +8091,13 @@
         "at": "front"
       },
       "projectile": {
-        "fx": "Light_Ball_Blue.None",
-        "fps": 24,
+        "fx": "Wave_Circle_Blue.Dir5",
+        "fps": 16,
         "scale": 1.0,
         "loop": true,
         "speed": 280,
         "radius": 14,
         "life": 1.1,
-        "frames": 5,
         "grow": 1.4,
         "count": 3,
         "spread": 0.3,
@@ -8110,7 +8107,8 @@
           "scale": 0.8,
           "every": 0.04,
           "jitter": 8
-        }
+        },
+        "tint": "#3070e0"
       },
       "hit": {
         "fx": "Water_Spout_Splash.None",
@@ -17295,14 +17293,14 @@
       "anim": "Shoot",
       "range": 260,
       "projectile": {
-        "fx": "Light_Ball_Blue.None",
-        "fps": 24,
-        "scale": 1.0,
+        "fx": "Guard_Swap.None",
+        "fps": 20,
+        "scale": 2.2,
         "loop": true,
         "speed": 320,
         "radius": 13,
         "life": 1.1,
-        "frames": 5
+        "tint": "#58a0f8"
       },
       "hit": {
         "fx": "Heart_Swap_Hit.None",
@@ -17326,14 +17324,16 @@
       "anim": "Shoot",
       "range": 260,
       "projectile": {
-        "fx": "Light_Ball_Yellow.None",
-        "fps": 24,
-        "scale": 1.0,
+        "fx": "Stat_Yellow_Line.Dir1",
+        "fps": 20,
+        "scale": 1.6,
         "loop": true,
         "speed": 320,
         "radius": 13,
         "life": 1.1,
-        "frames": 5
+        "dirRows": false,
+        "rotate": true,
+        "rotOffset": -90
       },
       "hit": {
         "fx": "Heart_Swap_Hit.None",
@@ -17357,14 +17357,14 @@
       "anim": "Shoot",
       "range": 260,
       "projectile": {
-        "fx": "Light_Ball_Purple.None",
-        "fps": 24,
-        "scale": 1.0,
+        "fx": "Power_Swap.None",
+        "fps": 20,
+        "scale": 2.2,
         "loop": true,
         "speed": 320,
         "radius": 13,
         "life": 1.1,
-        "frames": 5
+        "tint": "#b070f0"
       },
       "hit": {
         "fx": "Heart_Swap_Hit.None",
