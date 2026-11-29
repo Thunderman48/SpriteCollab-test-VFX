@@ -28,7 +28,9 @@ export const setHitMove = (m) => {
   hitMove = m;
 };
 const breaks = (att) => ab(att, 'moldbreaker') || ab(att, 'turboblaze') || ab(att, 'teravolt') || !!hitMove?.ignoreAbility;
-const PROTECTS = ['protect', 'spikyshield', 'kingsshield', 'banefulbunker', 'obstruct', 'silktrap'];
+const PLEDGES = ['grasspledge', 'waterpledge', 'firepledge'];
+const PLEDGE_FIELD = { 'firepledge+grasspledge': ['seaoffire', 'foe', 'seaOfFire'], 'firepledge+waterpledge': ['rainbow', 'own', 'rainbow'], 'grasspledge+waterpledge': ['swamp', 'foe', 'swamp'] };
+const PROTECTS = ['protect', 'detect', 'spikyshield', 'kingsshield', 'banefulbunker', 'obstruct', 'silktrap'];
 /** The defender's ability, unless the attacker ignores it. */
 const defAb = (att, def, id) => !breaks(att) && ab(def, id);
 /** A move's type for this user (Pixilate turns Normal moves into Fairy moves). */
@@ -331,6 +333,8 @@ export function tickFighter(game, f, dt) {
   f.gastroT = Math.max(0, (f.gastroT || 0) - dt);
   f.healBlockT = Math.max(0, (f.healBlockT || 0) - dt);
   f.helpT = Math.max(0, (f.helpT || 0) - dt);
+  f.throatT = Math.max(0, (f.throatT || 0) - dt);
+  if (f.disabled && (f.disabled.t -= dt) <= 0) f.disabled = null;
   f.powderT = Math.max(0, (f.powderT || 0) - dt);
   // Commander: Tatsugiri dives into its Dondozo partner's mouth.
   if (ab(f, 'commander') && !f.commanding && !f.commandDone && f.alive) {
@@ -443,6 +447,11 @@ export function tickFighter(game, f, dt) {
   if (f.syrupBomb > 0 && perSecond && f.alive) {
     f.syrupBomb -= 1;
     boost(game, f, { spe: -1 }, f.syrupBy);
+  }
+  // Fire + Grass Pledge: a sea of fire burns the team caught in it (not Fire types).
+  if (sideOn(game, f.team, 'seaoffire') && perSecond && f.alive && !f.types.includes('Fire') && !ab(f, 'magicguard')) {
+    hurt(game, f, 0.03, '#f88830');
+    fxAt(game, MOVEFX.status.burnGround || MOVEFX.status.brn, f, { layer: 'under' });
   }
   if (f.cursed && perSecond && f.alive) {
     hurt(game, f, 0.025, '#a058f8');
@@ -670,7 +679,9 @@ export function onSwitchOut(game, f) {
 
 /** Final damage tweaks: Disguise blocks the first hit. */
 export function adjustDamage(game, att, def, dmg) {
-  if (dmg > 0 && hitMove && OHKO.includes(hitMove.id)) dmg = Math.ceil(def.hp); // one-hit KO: all of it, whatever the hit's share
+  if (dmg > 0 && hitMove && OHKO.includes(hitMove.id)) dmg = Math.ceil(def.hp);
+  if (dmg > 0 && hitMove?.id === 'endeavor') dmg = Math.max(0, Math.ceil(def.hp - att.hp)); // down to the user's HP
+  if (hitMove?.id === 'falseswipe' && dmg >= def.hp && def.hp > 1) return Math.ceil(def.hp) - 1; // always leaves 1 HP // one-hit KO: all of it, whatever the hit's share
   if (def.endureT > 0 && dmg >= def.hp) {
     // Endure: hangs on with 1 HP.
     game.ui?.log(t('enduredHit', { who: game.who(def) }));
@@ -756,6 +767,8 @@ export function wantsMove(game, f, id, foe) {
   const w = weatherNow(game);
   if (fx.behavior === 'hazard') return !!foe?.alive && (game.hazardCount?.(f, id) ?? 0) < (fx.max || 6) - 1;
   if (f.tauntT > 0 && m.category === 'Status') return false; // Taunt
+  if (f.disabled?.id === id) return false; // Disable
+  if (f.throatT > 0 && m.flags?.includes('sound')) return false; // Throat Chop
   if (fx.stance && !fx.stance.bide) return threatenedBy(game, f, fx.stance.cat);
   if (fx.behavior === 'self') {
     if (id === 'auroraveil') return w === 'snowscape' && !sideOn(game, f.team, id);
@@ -777,6 +790,9 @@ export function wantsMove(game, f, id, foe) {
     if (id === 'mirrormove' || id === 'copycat') return !!foe?.lastMove && (game.fightTime || 0) - (foe.lastMoveAt || 0) < 2 && !!MOVEFX.moves[foe.lastMove] && !['mirrormove', 'copycat', 'transform', 'sketch'].includes(foe.lastMove) && f.distTo(foe) < (MOVEFX.moves[foe.lastMove].range || 200);
     if (id === 'conversion') return !f.colorType;
     if (id === 'endure') return f.hp < f.maxHp * 0.3 && threatened(game, f);
+    if (id === 'allyswitch') return allies(game, f).some((o) => !o.commanding && threatenedBy(game, o, 'any')) || (threatened(game, f) && allies(game, f).length > 0);
+    if (id === 'wonderroom') return !game.room && !!foe && (foe.statVal('atk') > foe.statVal('spa') ? f.statVal('spd') > f.statVal('def') * 1.2 : f.statVal('def') > f.statVal('spd') * 1.2);
+    if (id === 'perishsong') return !!foe && !game.fighters.some((o) => o.alive && o.perishT > 0) && (foe.trapT > 0 || f.hp / f.maxHp < 0.35) && foe.hp / foe.maxHp > f.hp / f.maxHp;
     if (id === 'helpinghand') return allies(game, f).some((o) => !(o.helpT > 0) && !o.commanding);
     if (id === 'floralhealing') return (allies(game, f).length ? allies(game, f) : [f]).some((o) => o.hp < o.maxHp * 0.6 && !(o.healBlockT > 0));
     if (id === 'ragepowder') return allies(game, f).length > 0 && !(f.followT > 0);
@@ -835,6 +851,14 @@ export function wantsMove(game, f, id, foe) {
     if (id === 'psychoshift') return !!f.status && !foe.status && !statusBlock(game, foe, f.status.id, f);
     if (id === 'spicyextract') return stageOf(foe, 'def') > -4 && foe.moves.every((x) => DB.moves[x]?.category !== 'Physical');
     if (id === 'teeterdance') return foe.confusedT <= 0 && f.distTo(foe) < 120;
+    if (id === 'worryseed') return !['insomnia', 'truant', ...UNSUPPRESSED].includes(foe.ability) && (foe.moves.includes('rest') || foe.status?.id === 'slp' || Math.random() < 0.2);
+    if (id === 'roleplay') return foe.ability !== f.ability && !UNSUPPRESSED.includes(foe.ability) && !['wonderguard', 'illusion', 'trace'].includes(foe.ability) && Math.random() < 0.3;
+    if (id === 'meanlook') return (game.mode?.party || 1) > 1 && !(foe.trapT > 0);
+    if (id === 'disable') return !!foe.lastMove && !foe.disabled && (game.fightTime || 0) - (foe.lastMoveAt || 0) < 4;
+    if (id === 'soak') return !(foe.types.length === 1 && foe.types[0] === 'Water');
+    if (id === 'memento') return f.hp < f.maxHp * 0.25;
+    if (id === 'defog') return game.objects.some((o) => o.hazard && !o.dead) || ['reflect', 'lightscreen', 'auroraveil', 'safeguard'].some((k) => sideOn(game, foe.team, k));
+    if (id === 'roar') return f.distTo(foe) < 100;
     if (id === 'smokescreen') return !(foe.inkT > 0);
     if (id === 'powder') return !(foe.powderT > 0) && foe.moves.some((x) => DB.moves[x]?.type === 'Fire' && DB.moves[x].category !== 'Status');
     if (id === 'spite') return !!foe.lastMove && (foe.cd[foe.lastMove] || 0) < 1;
@@ -853,6 +877,8 @@ export function wantsMove(game, f, id, foe) {
   if (!breaks(f) && immuneAbility(foe, type) && id !== 'thousandarrows') return false;
   if (id === 'solarbeam' && w === 'raindance') return Math.random() < 0.02;
   if (id === 'lastresort') return lastResortReady(f);
+  if (id === 'endeavor') return foe.hp - f.hp > foe.maxHp * 0.25;
+  if (id === 'steelbeam') return f.hp > f.maxHp * 0.55 || foe.hp < foe.maxHp * 0.3;
   if (id === 'upperhand') return !!foe.cast && !foe.cast.released;
   if (OHKO.includes(id)) return !(ab(foe, 'sturdy') && !breaks(f)) && !(id === 'sheercold' && foe.types.includes('Ice'));
   if (id === 'fakeout' || id === 'firstimpression') return (game.fightTime || 0) - (f.enteredAt || 0) < 4;
@@ -1009,6 +1035,10 @@ function preHitInner(game, att, def, cast) {
       cast.ohkoHit ??= Math.random() < (m.id === 'sheercold' && !att.types.includes('Ice') ? 0.2 : 0.3);
       if (effectiveness(moveType(att, m), def.types) > 0 && !cast.ohkoHit) return miss(game, att, def);
     }
+    if (m.id === 'endeavor' && def.hp <= att.hp) {
+      float(game, def, t('failed'), '#c8c8c8');
+      return true;
+    }
     if (m.id === 'upperhand' && !(def.cast && !def.cast.released)) {
       float(game, def, t('failed'), '#c8c8c8');
       return true;
@@ -1148,6 +1178,13 @@ export function damageMods(game, att, def, cast) {
   const typeless = m.id === 'struggle'; // Struggle has no type: it hits everything for neutral damage
   const eff = typeless ? 1 : effectiveness(type, scrappy ? def.types.filter((x) => x !== 'Ghost' && !(m.id === 'thousandarrows' && x === 'Flying')) : def.types);
   if (m.id === 'lastrespects') power = 50 + 50 * (game.parties?.[att.slot]?.members.filter((o) => o !== att && o.ko).length || 0);
+  if (m.id === 'brine' && def.hp <= def.maxHp / 2) power *= 2;
+  if (m.id === 'assurance' && (game.fightTime || 0) - (def.lastHurtAt ?? -99) < 1.5) power *= 2;
+  if (m.id === 'lowkick' || m.id === 'grassknot') {
+    const kg = (def.data.weightkg || 50) * (def.weightMul || 1);
+    power = kg < 10 ? 20 : kg < 25 ? 40 : kg < 50 ? 60 : kg < 100 ? 80 : kg < 200 ? 100 : 120;
+  }
+  if (PLEDGES.includes(m.id) && (game.fightTime || 0) - (att.pledgeComboAt ?? -99) < 1.5) power *= 2; // combined Pledge
   if (m.id === 'powertrip') power = 20 + 20 * Object.values(att.boosts).reduce((n, b) => n + Math.max(0, b.n), 0);
   if (m.id === 'hardpress') power = Math.max(1, Math.floor((100 * def.hp) / def.maxHp));
   if (m.id === 'temperflare' && (game.fightTime || 0) - (att.failAt ?? -99) < 4) power *= 2;
@@ -1245,7 +1282,7 @@ export function damageMods(game, att, def, cast) {
     eff: defAb(att, def, 'terashell') && def.hp >= def.maxHp && eff > 0 && !typeless ? ((def.shellPop = true), 0.5) : scrappy || typeless ? eff : undefined,
     offFrom: m.id === 'foulplay' ? 'def' : null, // Foul Play uses the target's Attack
     // Seismic Toss: damage equal to the user's level. Ruination: 1/8 of the target's current HP.
-    fixed: m.id === 'dragonrage' ? 40 : OHKO.includes(m.id) ? Math.max(1, Math.ceil(def.hp)) : m.id === 'finalgambit' ? Math.max(1, Math.round(att.hp)) : m.id === 'seismictoss' || m.id === 'nightshade' ? LEVEL : m.id === 'ruination' || m.id === 'superfang' ? Math.max(1, Math.floor(def.hp / 8)) : m.id === 'comeuppance' ? Math.max(1, Math.round((att.lastHurtDmg || 0) * 1.5)) : 0,
+    fixed: m.id === 'endeavor' ? Math.max(1, Math.ceil(def.hp - att.hp)) : m.id === 'dragonrage' ? 40 : OHKO.includes(m.id) ? Math.max(1, Math.ceil(def.hp)) : m.id === 'finalgambit' ? Math.max(1, Math.round(att.hp)) : m.id === 'seismictoss' || m.id === 'nightshade' ? LEVEL : m.id === 'ruination' || m.id === 'superfang' ? Math.max(1, Math.floor(def.hp / 8)) : m.id === 'comeuppance' ? Math.max(1, Math.round((att.lastHurtDmg || 0) * 1.5)) : 0,
     noCrit: defAb(att, def, 'shellarmor') || defAb(att, def, 'battlearmor'),
     critMul: ab(att, 'sniper') ? 2.25 : 1.5,
     noKnock: ab(def, 'stalwart'),
@@ -1261,7 +1298,7 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
   const once = (cast.effected ||= new Set());
   const first = !once.has(def);
   once.add(def);
-  const sg = (ab(att, 'serenegrace') ? 2 : 1) * (ab(att, 'compoundeyes') ? 1.3 : 1) * (victoryStar(game, att) ? 1.2 : 1);
+  const sg = (sideOn(game, att.team, 'rainbow') ? 2 : 1) * (ab(att, 'serenegrace') ? 2 : 1) * (ab(att, 'compoundeyes') ? 1.3 : 1) * (victoryStar(game, att) ? 1.2 : 1);
 
   if (dmg > 0 && def.stance) stanceAnswer(game, def, att, m, dmg);
   if (dmg > 0) {
@@ -1338,6 +1375,14 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
     if (ab(def, 'rattled') && ['Bug', 'Ghost', 'Dark'].includes(moveType(att, m)) && def.alive) {
       ability(game, def);
       boost(game, def, { spe: 1 }, def);
+    }
+    if (m.id === 'incinerate' && def.alive && def.item && !def.itemSpent && def.mods?.sitrus && !ab(def, 'stickyhold')) {
+      say(game, 'incinerated', { who: game.who(def) });
+      def.loseItem();
+    }
+    if (m.id === 'throatchop' && def.alive) {
+      def.throatT = 4;
+      say(game, 'throatChopped', { who: game.who(def) });
     }
     if (def.shellPop) {
       def.shellPop = false;
@@ -1610,6 +1655,45 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
         att._cantHurt = undefined;
         say(game, 'sketched', { who: game.who(att), move: DB.moves[id2].name });
       }
+    } else if (m.id === 'worryseed') {
+      ok = !['insomnia', 'truant', ...UNSUPPRESSED].includes(def.ability);
+      if (ok) {
+        def.ability = 'insomnia';
+        if (def.status?.id === 'slp') cureStatus(game, def);
+        say(game, 'worrySeed', { who: game.who(def) });
+      }
+    } else if (m.id === 'roleplay') {
+      ok = def.ability !== att.ability && !UNSUPPRESSED.includes(def.ability) && !['wonderguard', 'illusion', 'trace'].includes(def.ability);
+      if (ok) {
+        att.ability = def.ability;
+        say(game, 'rolePlay', { who: game.who(att), foe: game.who(def) });
+      }
+    } else if (m.id === 'meanlook') {
+      ok = true;
+      def.trapT = Math.max(def.trapT || 0, 8);
+      say(game, 'meanLook', { who: game.who(def) });
+    } else if (m.id === 'disable') {
+      ok = !!def.lastMove && !def.disabled;
+      if (ok) {
+        def.disabled = { id: def.lastMove, t: 5 };
+        if (def.cast?.id === def.lastMove && !def.cast.released) game.cancelCast(def);
+        say(game, 'disabled', { who: game.who(def), move: DB.moves[def.lastMove].name });
+      }
+    } else if (m.id === 'soak') {
+      ok = !(def.types.length === 1 && def.types[0] === 'Water') && !ab(def, 'multitype');
+      if (ok) {
+        def.colorType = 'Water';
+        say(game, 'soaked', { who: game.who(def) });
+      }
+    } else if (m.id === 'roar') {
+      ok = true;
+      if ((game.mode?.party || 1) > 1 && (game.benchOf?.(def.slot) || []).length && !ab(def, 'suctioncups')) game.dragOut?.(def);
+      else if (!ab(def, 'suctioncups')) def.takeHit(0, att.angleTo(def), 4);
+    } else if (m.id === 'defog') {
+      ok = true;
+      game.clearAllHazards?.();
+      for (const k of ['reflect', 'lightscreen', 'auroraveil', 'safeguard']) if (game.sides?.[def.team]) delete game.sides[def.team][k];
+      say(game, 'defogged');
     } else if (m.id === 'smokescreen') {
       ok = true;
       def.inkT = 3;
@@ -1716,6 +1800,23 @@ export function onMoveUsed(game, c, id) {
   }
   if (id === 'struggle') game.after(0.4, () => game.recoil(c, Math.ceil(c.maxHp * 0.025)), null);
   (c.usedMoves ||= new Set()).add(id);
+  if (PLEDGES.includes(id)) {
+    // Pledges: a partner's different Pledge just before combines with this one.
+    const now = game.fightTime || 0;
+    const lp = game.lastPledge;
+    const field = lp && lp.team === c.team && lp.by !== c && lp.id !== id && now - lp.at < 2.5 && PLEDGE_FIELD[[lp.id, id].sort().join('+')];
+    if (field) {
+      const [key, who, msg] = field;
+      game.sides ||= [{}, {}];
+      game.sides[who === 'own' ? c.team : 1 - c.team][key] = 8;
+      c.pledgeComboAt = now;
+      game.lastPledge = null;
+      say(game, msg);
+      game.shake(5, 0.3);
+    } else game.lastPledge = { id, team: c.team, by: c, at: now };
+  }
+  if (id === 'memento') game.after(0.6, () => c.alive && (c.hp = 0, c.faint()), null);
+  if (id === 'steelbeam' && !ab(c, 'magicguard')) game.recoil(c, Math.ceil(c.maxHp / 2), 'steelbeam', false);
   if (id === 'round') game.lastRound = { team: c.team, by: c, at: game.fightTime || 0 };
   if (id === 'electroshot' || id === 'meteorbeam') boost(game, c, { spa: 1 }, c);
   const xs = MOVEFX.moves[id]?.extra;
@@ -1890,6 +1991,29 @@ export function selfMove(game, c, cast) {
   if (m.id === 'endure') {
     c.endureT = 0.8;
     return say(game, 'protectLog', { who: game.who(c) });
+  }
+  if (m.id === 'allyswitch') {
+    const mate = allies(game, c).find((o) => !o.commanding);
+    if (!mate) return float(game, c, t('failed'), '#c8c8c8');
+    [c.x, c.y, mate.x, mate.y] = [mate.x, mate.y, c.x, c.y];
+    c.invuln = Math.max(c.invuln, 0.35);
+    mate.invuln = Math.max(mate.invuln, 0.35);
+    fxAt(game, MOVEFX.common.dodge, c, { scale: 1.3 });
+    fxAt(game, MOVEFX.common.dodge, mate, { scale: 1.3 });
+    return say(game, 'allySwitch', { who: game.who(c) });
+  }
+  if (m.id === 'wonderroom') {
+    if (game.room?.id === 'wonderroom') {
+      game.room = null;
+      return say(game, 'roomEnd');
+    }
+    game.room = { id: 'wonderroom', t: 10 };
+    return say(game, 'wonderRoom');
+  }
+  if (m.id === 'perishsong') {
+    // Everyone who hears it (the user too) faints in 6 s unless it switches out.
+    for (const f of game.fighters) if (f.alive && !(f.perishT > 0) && !ab(f, 'soundproof')) f.perishT = f === c ? 6 : 6.1;
+    return say(game, 'perishSong');
   }
   if (m.id === 'splash') {
     game.addEffect(new FloatText('...', c.x, c.y - 26, '#c8c8c8'));

@@ -172,6 +172,7 @@ export class Fighter {
     if ((critSide === 'atk' && n < 0) || (critSide === 'def' && n > 0)) n = 0;
     // Stance Change: Blade Forme swaps attack and defense stats.
     let key = this.bladeT > 0 && ab(this, 'stancechange') ? { atk: 'def', def: 'atk', spa: 'spd', spd: 'spa' }[k] || k : k;
+    if (this.game?.room?.id === 'wonderroom' && (key === 'def' || key === 'spd')) key = key === 'def' ? 'spd' : 'def'; // Wonder Room
     // Zen Mode: Attack and Sp. Atk trade places; Hero Palafin is far stronger.
     // Power Trick swaps Attack and Defense.
     if (this.powerTrick && (key === 'atk' || key === 'def')) key = key === 'atk' ? 'def' : 'atk';
@@ -183,6 +184,7 @@ export class Fighter {
     if (this.tera) v *= { atk: 1.4, def: 1.25, spa: 1.55, spd: 1.25, spe: 1.35 }[k] || 1; // Terapagos Terastal Form
     const w = weatherNow(this.game);
     if (k === 'spe' && sideOn(this.game, this.team, 'tailwind')) v *= 2;
+    if (k === 'spe' && sideOn(this.game, this.team, 'swamp')) v *= 0.5; // Grass + Water Pledge
     if (k === 'spe' && ab(this, 'slushrush') && w === 'snowscape') v *= 2;
     if (k === 'def' && ab(this, 'grasspelt') && terrainNow(this.game) === 'grassy') v *= 1.5;
     if (k === 'spa' && ab(this, 'minus') && this.game.fighters?.some((o) => o !== this && !o.ko && o.team === this.team)) v *= 1.5;

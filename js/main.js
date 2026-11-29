@@ -488,6 +488,7 @@ class Game {
     this.terrain = null;
     this.room = null;
     this.sides = [{}, {}];
+    this.lastPledge = this.lastRound = this.lastFusion = this.lastFaint = null; // combos don't carry over between battles
     this.gravity = null;
     this.healWish = {};
   }
@@ -514,6 +515,7 @@ class Game {
     this.terrain = null;
     this.room = null;
     this.sides = [{}, {}];
+    this.lastPledge = this.lastRound = this.lastFusion = this.lastFaint = null; // combos don't carry over between battles
     this.fighters = [];
     this.parties = [];
     this.objects = [];

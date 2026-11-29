@@ -10195,5 +10195,614 @@
     "flags": [
       "contact"
     ]
+  },
+  "grasspledge": {
+    "id": "grasspledge",
+    "name": "Grass Pledge",
+    "type": "Grass",
+    "category": "Special",
+    "power": 80,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Use with Fire or Water Pledge for added effect."
+  },
+  "waterpledge": {
+    "id": "waterpledge",
+    "name": "Water Pledge",
+    "type": "Water",
+    "category": "Special",
+    "power": 80,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Use with Grass or Fire Pledge for added effect."
+  },
+  "firepledge": {
+    "id": "firepledge",
+    "name": "Fire Pledge",
+    "type": "Fire",
+    "category": "Special",
+    "power": 80,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Use with Grass or Water Pledge for added effect."
+  },
+  "endeavor": {
+    "id": "endeavor",
+    "name": "Endeavor",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "Lowers the target's HP to the user's HP.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "falseswipe": {
+    "id": "falseswipe",
+    "name": "False Swipe",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 40,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 1.13,
+    "shortDesc": "Always leaves the target with at least 1 HP.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "detect": {
+    "id": "detect",
+    "name": "Detect",
+    "type": "Fighting",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 5,
+    "priority": 4,
+    "target": "self",
+    "cooldown": 30,
+    "shortDesc": "Prevents moves from affecting the user this turn.",
+    "volatile": "protect"
+  },
+  "brine": {
+    "id": "brine",
+    "name": "Brine",
+    "type": "Water",
+    "category": "Special",
+    "power": 65,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Power doubles if the target's HP is 50% or less."
+  },
+  "assurance": {
+    "id": "assurance",
+    "name": "Assurance",
+    "type": "Dark",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Power doubles if target was damaged this turn.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "incinerate": {
+    "id": "incinerate",
+    "name": "Incinerate",
+    "type": "Fire",
+    "category": "Special",
+    "power": 60,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "cooldown": 3,
+    "shortDesc": "Destroys the foe(s) Berry/Gem."
+  },
+  "worryseed": {
+    "id": "worryseed",
+    "name": "Worry Seed",
+    "type": "Grass",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 15,
+    "shortDesc": "The target's Ability becomes Insomnia."
+  },
+  "roleplay": {
+    "id": "roleplay",
+    "name": "Role Play",
+    "type": "Psychic",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 15,
+    "shortDesc": "User replaces its Ability with the target's."
+  },
+  "allyswitch": {
+    "id": "allyswitch",
+    "name": "Ally Switch",
+    "type": "Psychic",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 15,
+    "priority": 2,
+    "target": "self",
+    "cooldown": 10,
+    "shortDesc": "User and ally swap positions; using again can fail."
+  },
+  "wonderroom": {
+    "id": "wonderroom",
+    "name": "Wonder Room",
+    "type": "Psychic",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 10,
+    "priority": 0,
+    "target": "all",
+    "cooldown": 15,
+    "shortDesc": "For 5 turns, all Defense and Sp. Def stats switch."
+  },
+  "sing": {
+    "id": "sing",
+    "name": "Sing",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 55,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 10,
+    "shortDesc": "Causes the target to fall asleep.",
+    "status": "slp",
+    "flags": [
+      "sound"
+    ]
+  },
+  "perishsong": {
+    "id": "perishsong",
+    "name": "Perish Song",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 5,
+    "priority": 0,
+    "target": "all",
+    "cooldown": 30,
+    "shortDesc": "All active Pokemon will faint in 3 turns.",
+    "flags": [
+      "sound"
+    ]
+  },
+  "meanlook": {
+    "id": "meanlook",
+    "name": "Mean Look",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 30,
+    "shortDesc": "Prevents the target from switching out."
+  },
+  "disable": {
+    "id": "disable",
+    "name": "Disable",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 7.5,
+    "shortDesc": "For 4 turns, disables the target's last move used.",
+    "volatile": "disable"
+  },
+  "thrash": {
+    "id": "thrash",
+    "name": "Thrash",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 120,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "randomNormal",
+    "cooldown": 4.5,
+    "shortDesc": "Lasts 2-3 turns. Confuses the user afterwards.",
+    "locked": true,
+    "flags": [
+      "contact"
+    ]
+  },
+  "roar": {
+    "id": "roar",
+    "name": "Roar",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 20,
+    "priority": -6,
+    "target": "normal",
+    "cooldown": 7.5,
+    "shortDesc": "Forces the target to switch to a random ally.",
+    "flags": [
+      "sound"
+    ]
+  },
+  "defog": {
+    "id": "defog",
+    "name": "Defog",
+    "type": "Flying",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 10,
+    "shortDesc": "-1 evasion; ends user and target hazards/terrain."
+  },
+  "feint": {
+    "id": "feint",
+    "name": "Feint",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 30,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 2,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Nullifies Detect, Protect, and Quick/Wide Guard.",
+    "noProtect": true
+  },
+  "soak": {
+    "id": "soak",
+    "name": "Soak",
+    "type": "Water",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 7.5,
+    "shortDesc": "Changes the target's type to Water."
+  },
+  "memento": {
+    "id": "memento",
+    "name": "Memento",
+    "type": "Dark",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 15,
+    "shortDesc": "Lowers target's Attack, Sp. Atk by 2. User faints.",
+    "boosts": {
+      "atk": -2,
+      "spa": -2
+    }
+  },
+  "chargebeam": {
+    "id": "chargebeam",
+    "name": "Charge Beam",
+    "type": "Electric",
+    "category": "Special",
+    "power": 50,
+    "accuracy": 90,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "70% chance to raise the user's Sp. Atk by 1.",
+    "secondary": [
+      {
+        "chance": 70,
+        "selfBoosts": {
+          "spa": 1
+        }
+      }
+    ]
+  },
+  "lowkick": {
+    "id": "lowkick",
+    "name": "Low Kick",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "More power the heavier the target.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "grassknot": {
+    "id": "grassknot",
+    "name": "Grass Knot",
+    "type": "Grass",
+    "category": "Special",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "More power the heavier the target.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "steelbeam": {
+    "id": "steelbeam",
+    "name": "Steel Beam",
+    "type": "Steel",
+    "category": "Special",
+    "power": 140,
+    "accuracy": 95,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "User loses 50% max HP."
+  },
+  "throatchop": {
+    "id": "throatchop",
+    "name": "Throat Chop",
+    "type": "Dark",
+    "category": "Physical",
+    "power": 80,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "For 2 turns, the target cannot use sound moves.",
+    "secondary": [
+      {
+        "chance": 100
+      }
+    ],
+    "flags": [
+      "contact"
+    ]
+  },
+  "inferno": {
+    "id": "inferno",
+    "name": "Inferno",
+    "type": "Fire",
+    "category": "Special",
+    "power": 100,
+    "accuracy": 50,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "100% chance to burn the target.",
+    "secondary": [
+      {
+        "chance": 100,
+        "status": "brn"
+      }
+    ]
+  },
+  "aircutter": {
+    "id": "aircutter",
+    "name": "Air Cutter",
+    "type": "Flying",
+    "category": "Special",
+    "power": 60,
+    "accuracy": 95,
+    "alwaysHits": false,
+    "pp": 25,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "cooldown": 1.8,
+    "shortDesc": "High critical hit ratio. Hits adjacent foes.",
+    "critRatio": 2,
+    "flags": [
+      "slicing",
+      "wind"
+    ]
+  },
+  "vacuumwave": {
+    "id": "vacuumwave",
+    "name": "Vacuum Wave",
+    "type": "Fighting",
+    "category": "Special",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 30,
+    "priority": 1,
+    "target": "normal",
+    "cooldown": 1.5,
+    "shortDesc": "Usually goes first."
+  },
+  "sandtomb": {
+    "id": "sandtomb",
+    "name": "Sand Tomb",
+    "type": "Ground",
+    "category": "Physical",
+    "power": 35,
+    "accuracy": 85,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "Traps and damages the target for 4-5 turns.",
+    "volatile": "partiallytrapped"
+  },
+  "takedown": {
+    "id": "takedown",
+    "name": "Take Down",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 90,
+    "accuracy": 85,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "Has 1/4 recoil.",
+    "recoil": 0.25,
+    "flags": [
+      "contact"
+    ]
+  },
+  "doubleedge": {
+    "id": "doubleedge",
+    "name": "Double-Edge",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 120,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "Has 33% recoil.",
+    "recoil": 0.33,
+    "flags": [
+      "contact"
+    ]
+  },
+  "headbutt": {
+    "id": "headbutt",
+    "name": "Headbutt",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 70,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "30% chance to make the target flinch.",
+    "secondary": [
+      {
+        "chance": 30,
+        "volatile": "flinch"
+      }
+    ],
+    "flags": [
+      "contact"
+    ]
+  },
+  "supersonic": {
+    "id": "supersonic",
+    "name": "Supersonic",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 55,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 7.5,
+    "shortDesc": "Causes the target to become confused.",
+    "volatile": "confusion",
+    "flags": [
+      "sound"
+    ]
+  },
+  "growl": {
+    "id": "growl",
+    "name": "Growl",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 40,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "cooldown": 3.75,
+    "shortDesc": "Lowers the foe(s) Attack by 1.",
+    "boosts": {
+      "atk": -1
+    },
+    "flags": [
+      "sound"
+    ]
   }
 }

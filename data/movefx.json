@@ -15103,6 +15103,947 @@
         "desc": "Electrified charge. Recoil 1/3 of the damage; 10% paralysis.",
         "descKo": "전기를 두르고 돌진. 데미지의 1/3 반동, 10% 마비."
       }
+    },
+    "grasspledge": {
+      "behavior": "burst",
+      "style": "line",
+      "anim": "SpAttack",
+      "range": 250,
+      "radius": 250,
+      "delay": 0.3,
+      "points": 6,
+      "gap": 0.07,
+      "width": 28,
+      "spike": {
+        "fx": "Magical_Leaf.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "crack": {
+        "fx": "Leaf_Storm_Particle.None",
+        "fps": 24,
+        "scale": 1.0
+      },
+      "hit": {
+        "fx": "Leaf_Blade.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "shake": 4,
+      "extra": {
+        "desc": "Pillars of grass burst up in a line. Right after its partner uses a different Pledge (2.5 s), the two combine: power ×2 and with Fire: a sea of fire around the foes; with Water: a swamp that slows them (8 s).",
+        "descKo": "풀기둥이 일직선으로 솟는다. 동료가 다른 맹세 기술을 쓴 직후(2.5초)면 합체한다: 위력 2배, 그리고 불꽃과: 상대 주변이 불바다, 물과: 상대를 느리게 하는 습지 (8초)."
+      }
+    },
+    "waterpledge": {
+      "behavior": "burst",
+      "style": "line",
+      "anim": "SpAttack",
+      "range": 250,
+      "radius": 250,
+      "delay": 0.3,
+      "points": 6,
+      "gap": 0.07,
+      "width": 28,
+      "spike": {
+        "fx": "Water_Column_Ranger.None",
+        "fps": 20,
+        "scale": 1.2
+      },
+      "crack": {
+        "fx": "Bubbles_Blue.None",
+        "fps": 20,
+        "scale": 1.0
+      },
+      "hit": {
+        "fx": "Water_Spout_Splash.None",
+        "fps": 24,
+        "scale": 1.4
+      },
+      "shake": 4,
+      "extra": {
+        "desc": "Pillars of water burst up in a line. Right after its partner uses a different Pledge (2.5 s), the two combine: power ×2 and with Fire: a rainbow that doubles its team's added-effect chances; with Grass: a swamp (8 s).",
+        "descKo": "물기둥이 일직선으로 솟는다. 동료가 다른 맹세 기술을 쓴 직후(2.5초)면 합체한다: 위력 2배, 그리고 불꽃과: 같은 편의 추가 효과 확률이 2배가 되는 무지개, 풀과: 습지 (8초)."
+      }
+    },
+    "firepledge": {
+      "behavior": "burst",
+      "style": "line",
+      "anim": "SpAttack",
+      "range": 250,
+      "radius": 250,
+      "delay": 0.3,
+      "points": 6,
+      "gap": 0.07,
+      "width": 28,
+      "spike": {
+        "fx": "Fire_Spin_Front.None",
+        "fps": 20,
+        "scale": 1.0
+      },
+      "crack": {
+        "fx": "Ember.None",
+        "fps": 24,
+        "scale": 1.0
+      },
+      "hit": {
+        "fx": "Fire_Fang_Hit.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "shake": 4,
+      "extra": {
+        "desc": "Pillars of fire burst up in a line. Right after its partner uses a different Pledge (2.5 s), the two combine: power ×2 and with Grass: a sea of fire around the foes; with Water: a rainbow (8 s).",
+        "descKo": "불기둥이 일직선으로 솟는다. 동료가 다른 맹세 기술을 쓴 직후(2.5초)면 합체한다: 위력 2배, 그리고 풀과: 상대 주변이 불바다, 물과: 무지개 (8초)."
+      }
+    },
+    "endeavor": {
+      "behavior": "dash",
+      "style": "charge",
+      "anim": "Walk",
+      "range": 230,
+      "windup": 0.3,
+      "dashSpeed": 640,
+      "dashTime": 0.4,
+      "charge": {
+        "fx": "Rage.None",
+        "fps": 30,
+        "scale": 0.9
+      },
+      "trail": {
+        "fx": "Puff_White.None",
+        "fps": 24,
+        "scale": 0.8
+      },
+      "impact": {
+        "fx": "Hit_Super_Effective.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "ghostTint": "#f8c070",
+      "shake": 6,
+      "hit": {
+        "fx": "Hit_Neutral.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "extra": {
+        "desc": "Cuts the target's HP down to the user's own HP. Fails if the target has less.",
+        "descKo": "상대의 HP를 자신의 HP와 같게 깎는다. 상대가 더 적으면 실패."
+      }
+    },
+    "falseswipe": {
+      "behavior": "melee",
+      "anim": "Attack",
+      "range": 70,
+      "lunge": 38,
+      "hit": {
+        "fx": "Slash.None",
+        "fps": 24,
+        "scale": 1.3
+      },
+      "style": "sweep",
+      "reach": 44,
+      "arc": 1.2,
+      "extra": {
+        "desc": "A gentle slash that always leaves the target at least 1 HP.",
+        "descKo": "상대의 HP를 반드시 1 남기는 칼질."
+      }
+    },
+    "detect": {
+      "behavior": "self",
+      "anim": "Charge",
+      "range": 9999,
+      "time": 0.15,
+      "over": {
+        "fx": "Miracle_Eye_Glow.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "extra": {
+        "desc": "Sees it coming: blocks every attack for 0.8 s.",
+        "descKo": "꿰뚫어 보고 0.8초 동안 모든 공격을 막는다."
+      }
+    },
+    "brine": {
+      "behavior": "projectile",
+      "anim": "SpAttack",
+      "range": 280,
+      "projectile": {
+        "fx": "Water_Spout_Drop.None",
+        "fps": 20,
+        "scale": 1.8,
+        "loop": true,
+        "speed": 300,
+        "radius": 14,
+        "life": 1.2,
+        "homing": 1.6,
+        "trail": {
+          "fx": "Bubbles_White.None",
+          "fps": 24,
+          "scale": 0.7,
+          "every": 0.04
+        }
+      },
+      "hit": {
+        "fx": "Brine_Splashes.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "extra": {
+        "desc": "Salt water: ×2 against a target at half HP or below.",
+        "descKo": "소금물: HP가 절반 이하인 상대에게 위력 2배."
+      }
+    },
+    "assurance": {
+      "behavior": "dash",
+      "style": "blink",
+      "anim": "Attack",
+      "range": 210,
+      "blinkTime": 0.1,
+      "under": {
+        "fx": "Smoke_Black.None",
+        "fps": 24,
+        "scale": 1.0
+      },
+      "hit": {
+        "fx": "Night_Slash_Hit.None",
+        "fps": 20,
+        "scale": 1.5
+      },
+      "extra": {
+        "desc": "×2 if the target was hurt in the last 1.5 s.",
+        "descKo": "1.5초 안에 데미지를 받은 상대에게 위력 2배."
+      }
+    },
+    "incinerate": {
+      "behavior": "burst",
+      "style": "cone",
+      "anim": "SpAttack",
+      "range": 150,
+      "radius": 170,
+      "delay": 0.25,
+      "rows": 4,
+      "spread": 0.5,
+      "spike": {
+        "fx": "Fire_Spin_Fireball.None",
+        "fps": 20,
+        "scale": 1.0
+      },
+      "hit": {
+        "fx": "Fire_Fang_Hit.None",
+        "fps": 20,
+        "scale": 1.3
+      },
+      "tint": "rgba(255,160,80,0.15)",
+      "shake": 3,
+      "extra": {
+        "desc": "Flames in a cone that burn up the targets' berries.",
+        "descKo": "부채꼴의 불꽃이 상대의 나무열매를 태워버린다."
+      }
+    },
+    "worryseed": {
+      "behavior": "projectile",
+      "anim": "Shoot",
+      "range": 250,
+      "projectile": {
+        "fx": "Light_Ball_Green.None",
+        "fps": 24,
+        "scale": 0.9,
+        "loop": true,
+        "speed": 300,
+        "radius": 12,
+        "life": 1.1,
+        "frames": 5,
+        "spin": 6
+      },
+      "hit": {
+        "fx": "Leaf_Storm_Hit.None",
+        "fps": 20,
+        "scale": 1.2
+      },
+      "extra": {
+        "desc": "Plants a seed of worry: the target's ability becomes Insomnia (and it wakes up).",
+        "descKo": "고민의 씨앗: 상대의 특성이 불면이 된다 (자고 있으면 깬다)."
+      }
+    },
+    "roleplay": {
+      "behavior": "projectile",
+      "anim": "Shoot",
+      "range": 260,
+      "projectile": {
+        "fx": "Light_Ball_Pink.None",
+        "fps": 24,
+        "scale": 1.0,
+        "loop": true,
+        "speed": 320,
+        "radius": 12,
+        "life": 1.0,
+        "frames": 5
+      },
+      "hit": {
+        "fx": "Heart_Swap_Hit.None",
+        "fps": 20,
+        "scale": 1.3
+      },
+      "extra": {
+        "desc": "Mimics the target and copies its ability.",
+        "descKo": "상대를 흉내 내 특성을 복사한다."
+      }
+    },
+    "allyswitch": {
+      "behavior": "self",
+      "anim": "Charge",
+      "range": 9999,
+      "time": 0.15,
+      "over": {
+        "fx": "Psycho_Shift_Charge.None",
+        "fps": 24,
+        "scale": 1.3
+      },
+      "extra": {
+        "desc": "In 2vs2: teleports to swap places with its partner (both dodge the incoming hit).",
+        "descKo": "2vs2: 순간이동으로 동료와 위치를 바꾼다 (둘 다 날아오는 공격을 피한다)."
+      }
+    },
+    "wonderroom": {
+      "behavior": "self",
+      "anim": "Charge",
+      "range": 9999,
+      "time": 0.5,
+      "over": {
+        "fx": "Psycho_Shift_Charge.None",
+        "fps": 24,
+        "scale": 1.6
+      },
+      "under": {
+        "fx": "Wave_Circle_Pink.Dir5",
+        "fps": 16,
+        "scale": 2.6
+      },
+      "extra": {
+        "desc": "For 10 s, everyone's Defense and Sp. Def are swapped. Using it again ends it.",
+        "descKo": "10초 동안 모두의 방어와 특수방어가 바뀐다. 다시 쓰면 끝난다."
+      }
+    },
+    "sing": {
+      "behavior": "projectile",
+      "style": "wave",
+      "anim": "SpAttack",
+      "range": 240,
+      "projectile": {
+        "fx": "Music_Notes.None",
+        "fps": 20,
+        "scale": 1.4,
+        "loop": true,
+        "speed": 200,
+        "radius": 18,
+        "life": 1.4,
+        "grow": 1.3,
+        "wobble": 8
+      },
+      "hit": {
+        "fx": "Music_Notes_Uproar.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "extra": {
+        "desc": "Sound: a soothing song that puts the target to sleep.",
+        "descKo": "소리 기술: 상냥한 노래로 상대를 잠재운다."
+      }
+    },
+    "perishsong": {
+      "behavior": "self",
+      "anim": "Charge",
+      "range": 9999,
+      "time": 0.6,
+      "over": {
+        "fx": "Music_Notes_Uproar.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "under": {
+        "fx": "Wave_Circle_Pink.Dir5",
+        "fps": 16,
+        "scale": 3.2
+      },
+      "extra": {
+        "desc": "Sound: every Pokémon that hears it (the user too) faints in 6 s unless it switches out.",
+        "descKo": "소리 기술: 들은 포켓몬은 모두 (자신도) 교체하지 않으면 6초 뒤에 쓰러진다."
+      }
+    },
+    "meanlook": {
+      "behavior": "projectile",
+      "anim": "Shoot",
+      "range": 260,
+      "projectile": {
+        "fx": "Smoke_Black.None",
+        "fps": 20,
+        "scale": 1.1,
+        "loop": true,
+        "speed": 360,
+        "radius": 14,
+        "life": 0.9
+      },
+      "hit": {
+        "fx": "Miracle_Eye_Glow.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "extra": {
+        "desc": "A piercing stare: the target can't switch out for 8 s.",
+        "descKo": "날카로운 눈빛: 8초 동안 상대는 교체할 수 없다."
+      }
+    },
+    "disable": {
+      "behavior": "projectile",
+      "anim": "Shoot",
+      "range": 260,
+      "projectile": {
+        "fx": "Light_Ball_Purple.None",
+        "fps": 24,
+        "scale": 1.0,
+        "loop": true,
+        "speed": 340,
+        "radius": 12,
+        "life": 1.0,
+        "frames": 5
+      },
+      "hit": {
+        "fx": "Heal_Block_Sparkle.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "extra": {
+        "desc": "Seals the target's last skill for 5 s.",
+        "descKo": "상대가 마지막으로 쓴 기술을 5초 동안 봉인한다."
+      }
+    },
+    "thrash": {
+      "behavior": "melee",
+      "style": "rage",
+      "anim": "Attack",
+      "range": 76,
+      "lunge": 50,
+      "hits": 3,
+      "hitGap": 0.12,
+      "hit": {
+        "fx": "Hit_Neutral.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "hit2": {
+        "fx": "Rage.None",
+        "fps": 30,
+        "scale": 0.9
+      },
+      "shake": 5,
+      "extra": {
+        "desc": "A wild rampage: keeps thrashing for 2 more uses, then becomes confused.",
+        "descKo": "날뛰기: 2번 더 날뛴 뒤 혼란에 빠진다."
+      }
+    },
+    "roar": {
+      "behavior": "burst",
+      "anim": "Attack",
+      "range": 100,
+      "radius": 110,
+      "delay": 0.4,
+      "under": {
+        "fx": "Circle_Uproar_Red_Out.None",
+        "fps": 20,
+        "scale": 2.6
+      },
+      "ring": {
+        "fx": "Uproar.None",
+        "fps": 20,
+        "scale": 1.3,
+        "n": 6,
+        "r": 70
+      },
+      "shake": 5,
+      "hit": {
+        "fx": "Hit_Neutral.None",
+        "fps": 20,
+        "scale": 1.0
+      },
+      "extra": {
+        "desc": "Sound: a roar that blows the foe away (in Trio, it's dragged out and a teammate comes in).",
+        "descKo": "소리 기술: 울부짖어 상대를 날려 보낸다 (트리오에서는 강제로 교체시킨다)."
+      }
+    },
+    "defog": {
+      "behavior": "burst",
+      "anim": "SpAttack",
+      "range": 110,
+      "radius": 130,
+      "delay": 0.3,
+      "under": {
+        "fx": "Wave_Circle_White.Dir5",
+        "fps": 16,
+        "scale": 2.8
+      },
+      "ring": {
+        "fx": "Gust_Wind.None",
+        "fps": 24,
+        "scale": 1.2,
+        "n": 8,
+        "r": 80
+      },
+      "shake": 2,
+      "hit": {
+        "fx": "Gust_Wind.None",
+        "fps": 24,
+        "scale": 1.2
+      },
+      "extra": {
+        "desc": "A strong wind blows every hazard off the field and the foes' screens away.",
+        "descKo": "강풍으로 필드의 압정·바위를 모두 날리고 상대의 벽을 없앤다."
+      }
+    },
+    "feint": {
+      "behavior": "dash",
+      "style": "blink",
+      "anim": "Attack",
+      "range": 200,
+      "blinkTime": 0.08,
+      "under": {
+        "fx": "Puff_White.None",
+        "fps": 30,
+        "scale": 1.0
+      },
+      "hit": {
+        "fx": "Hit_Neutral.None",
+        "fps": 20,
+        "scale": 1.3
+      },
+      "extra": {
+        "breakProtect": true,
+        "desc": "A quick feint (priority) that breaks through Protect.",
+        "descKo": "빠른 페인트 (우선도). 방어를 뚫고 깨뜨린다."
+      }
+    },
+    "soak": {
+      "behavior": "projectile",
+      "anim": "Shoot",
+      "range": 250,
+      "projectile": {
+        "fx": "Water_Spout_Drop.None",
+        "fps": 20,
+        "scale": 1.6,
+        "loop": true,
+        "speed": 300,
+        "radius": 14,
+        "life": 1.1
+      },
+      "hit": {
+        "fx": "Water_Spout_Splash.None",
+        "fps": 24,
+        "scale": 1.8
+      },
+      "extra": {
+        "desc": "Drenches the target: it becomes pure Water type.",
+        "descKo": "물을 끼얹어 상대를 물 타입으로 만든다."
+      }
+    },
+    "memento": {
+      "behavior": "projectile",
+      "anim": "SpAttack",
+      "range": 250,
+      "projectile": {
+        "fx": "Smoke_Black.None",
+        "fps": 20,
+        "scale": 1.4,
+        "loop": true,
+        "speed": 240,
+        "radius": 16,
+        "life": 1.2
+      },
+      "hit": {
+        "fx": "Shadow_Force_Smoke_Reverse.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "extra": {
+        "desc": "Faints, leaving the target's Attack and Sp. Atk −2.",
+        "descKo": "스스로 쓰러지며 상대의 공격과 특수공격 −2."
+      }
+    },
+    "chargebeam": {
+      "behavior": "beam",
+      "anim": "SpAttack",
+      "chargeAnim": "Charge",
+      "range": 300,
+      "charge": {
+        "fx": "Charge_Beam_Charge.None",
+        "fps": 20,
+        "scale": 1.2,
+        "time": 0.25,
+        "at": "front"
+      },
+      "beam": {
+        "set": "Beam/Lightning",
+        "length": 300,
+        "width": 1.0,
+        "time": 0.4,
+        "fps": 24,
+        "tile": true,
+        "growTime": 0.05
+      },
+      "hit": {
+        "fx": "Charge_Beam_Hit.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "extra": {
+        "desc": "An electric beam. 70%: its Sp. Atk +1.",
+        "descKo": "전기 빔. 70% 확률로 자신의 특수공격 +1."
+      }
+    },
+    "lowkick": {
+      "behavior": "melee",
+      "anim": "Attack",
+      "range": 70,
+      "lunge": 46,
+      "hit": {
+        "fx": "Hit_Super_Effective.None",
+        "fps": 20,
+        "scale": 1.3
+      },
+      "style": "trip",
+      "land": {
+        "fx": "Puff_Brown.None",
+        "fps": 24,
+        "scale": 1.0
+      },
+      "shake": 4,
+      "extra": {
+        "desc": "Sweeps the legs: the heavier the target, the stronger (up to 120).",
+        "descKo": "다리를 걸어 넘어뜨린다: 상대가 무거울수록 강하다 (최대 위력 120)."
+      }
+    },
+    "grassknot": {
+      "behavior": "targetArea",
+      "anim": "SpAttack",
+      "range": 280,
+      "warn": 0.35,
+      "count": 1,
+      "radius": 30,
+      "under": {
+        "fx": "Leaf_Storm_Hit_Mark.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "hit": {
+        "fx": "Grass_Knot_Grass_Front.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "shake": 4,
+      "extra": {
+        "desc": "Grass trips the target: the heavier it is, the stronger (up to 120).",
+        "descKo": "풀로 상대를 넘어뜨린다: 무거울수록 강하다 (최대 위력 120)."
+      }
+    },
+    "steelbeam": {
+      "behavior": "beam",
+      "anim": "SpAttack",
+      "chargeAnim": "Charge",
+      "range": 360,
+      "charge": {
+        "fx": "Flash_Cannon_Sparkle_Gather.None",
+        "fps": 30,
+        "scale": 1.6,
+        "time": 0.5,
+        "at": "front"
+      },
+      "beam": {
+        "set": "Beam/Column_White",
+        "length": 360,
+        "width": 1.9,
+        "time": 0.6,
+        "frameDriven": true
+      },
+      "hit": {
+        "fx": "Metal_Burst_Hit.None",
+        "fps": 20,
+        "scale": 2.0
+      },
+      "shake": 8,
+      "extra": {
+        "desc": "Fires its whole body as a steel beam: the user loses half its max HP.",
+        "descKo": "온몸을 강철 빔으로 쏜다: 자신의 최대 HP 절반을 잃는다."
+      }
+    },
+    "throatchop": {
+      "behavior": "melee",
+      "anim": "Attack",
+      "range": 70,
+      "lunge": 46,
+      "hit": {
+        "fx": "Night_Slash_Hit.None",
+        "fps": 20,
+        "scale": 1.5
+      },
+      "style": "basic",
+      "extra": {
+        "desc": "A chop to the throat: for 4 s the target can't use sound moves.",
+        "descKo": "목을 쳐서 4초 동안 상대가 소리 기술을 쓸 수 없게 한다."
+      }
+    },
+    "inferno": {
+      "behavior": "projectile",
+      "anim": "SpAttack",
+      "range": 280,
+      "projectile": {
+        "fx": "Fire_Spin_Fireball.None",
+        "fps": 20,
+        "scale": 2.4,
+        "loop": true,
+        "speed": 170,
+        "radius": 22,
+        "life": 1.8,
+        "trail": {
+          "fx": "Ember.None",
+          "fps": 24,
+          "scale": 1.2,
+          "every": 0.03,
+          "jitter": 14
+        }
+      },
+      "hit": {
+        "fx": "Fire_Spin_Front.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "hit2": {
+        "fx": "Fire_Spin_Back.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "shake": 6,
+      "extra": {
+        "desc": "A huge, slow fireball that always burns.",
+        "descKo": "느리고 거대한 불덩이. 반드시 화상을 입힌다."
+      }
+    },
+    "aircutter": {
+      "behavior": "projectile",
+      "style": "volley",
+      "anim": "Shoot",
+      "range": 270,
+      "projectile": {
+        "fx": "Air_Slash_Slash.None",
+        "fps": 20,
+        "scale": 1.1,
+        "loop": true,
+        "speed": 420,
+        "radius": 12,
+        "life": 0.8,
+        "gap": 0.05,
+        "spread": 0.35,
+        "max": 3,
+        "factor": 0.4
+      },
+      "hit": {
+        "fx": "Air_Slash_Particle.Flip",
+        "fps": 20,
+        "scale": 1.2
+      },
+      "extra": {
+        "desc": "Three razor-like winds in a fan. High critical-hit ratio.",
+        "descKo": "부채꼴로 날카로운 바람 세 줄기. 급소에 맞기 쉽다."
+      }
+    },
+    "vacuumwave": {
+      "behavior": "projectile",
+      "anim": "Shoot",
+      "range": 240,
+      "projectile": {
+        "fx": "Vacuum_Wave_Dust.None",
+        "fps": 20,
+        "scale": 1.2,
+        "loop": true,
+        "speed": 460,
+        "radius": 13,
+        "life": 0.6
+      },
+      "hit": {
+        "fx": "Hit_Super_Effective.None",
+        "fps": 20,
+        "scale": 1.1
+      },
+      "extra": {
+        "desc": "A fast vacuum wave (priority).",
+        "descKo": "빠른 진공파 (우선도)."
+      }
+    },
+    "sandtomb": {
+      "behavior": "targetArea",
+      "anim": "SpAttack",
+      "range": 280,
+      "warn": 0.4,
+      "count": 1,
+      "radius": 36,
+      "under": {
+        "fx": "Smoke_Brown.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "hit": {
+        "fx": "Mud_Bomb_Hit.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "shake": 3,
+      "zone": {
+        "time": 4,
+        "every": 0.5,
+        "factor": 0.2,
+        "loopFx": {
+          "fx": "Sand_Tomb_Sand.None",
+          "fps": 20,
+          "scale": 1.4
+        },
+        "edge": {
+          "fx": "Smoke_Brown.None",
+          "fps": 20,
+          "scale": 0.8
+        },
+        "edgeEvery": 0.08
+      },
+      "extra": {
+        "desc": "A swirling sand tomb traps the target for 4 s: it keeps taking damage and is slowed inside.",
+        "descKo": "모래지옥이 4초 동안 상대를 가둔다: 안에서는 계속 데미지를 받고 느려진다."
+      }
+    },
+    "takedown": {
+      "behavior": "dash",
+      "style": "straight",
+      "anim": "Walk",
+      "range": 230,
+      "dashSpeed": 680,
+      "dashTime": 0.36,
+      "trail": {
+        "fx": "Puff_White.None",
+        "fps": 24,
+        "scale": 0.8
+      },
+      "ghostTint": "#f0e0c8",
+      "hit": {
+        "fx": "Hit_Super_Effective.None",
+        "fps": 20,
+        "scale": 1.3
+      },
+      "shake": 4,
+      "extra": {
+        "desc": "A reckless tackle. Recoil 1/4 of the damage.",
+        "descKo": "무모한 몸통박치기. 데미지의 1/4 반동."
+      }
+    },
+    "doubleedge": {
+      "behavior": "dash",
+      "style": "charge",
+      "anim": "Walk",
+      "range": 250,
+      "windup": 0.3,
+      "dashSpeed": 700,
+      "dashTime": 0.42,
+      "charge": {
+        "fx": "Puff_White.None",
+        "fps": 24,
+        "scale": 1.0
+      },
+      "trail": {
+        "fx": "Puff_White.None",
+        "fps": 24,
+        "scale": 0.9
+      },
+      "impact": {
+        "fx": "Explosion.None",
+        "fps": 30,
+        "scale": 1.0
+      },
+      "ghostTint": "#f8f0e0",
+      "shake": 7,
+      "hit": {
+        "fx": "Hit_Super_Effective.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "extra": {
+        "desc": "An all-out charge. Recoil 1/3 of the damage.",
+        "descKo": "전력 돌진. 데미지의 1/3 반동."
+      }
+    },
+    "headbutt": {
+      "behavior": "melee",
+      "anim": "Attack",
+      "range": 70,
+      "lunge": 48,
+      "hit": {
+        "fx": "Hit_Super_Effective.None",
+        "fps": 20,
+        "scale": 1.3
+      },
+      "style": "basic",
+      "extra": {
+        "desc": "A headbutt. 30% flinch.",
+        "descKo": "박치기. 30% 풀죽음."
+      }
+    },
+    "supersonic": {
+      "behavior": "projectile",
+      "style": "wave",
+      "anim": "SpAttack",
+      "range": 250,
+      "projectile": {
+        "fx": "Wave_Circle_White.Dir5",
+        "fps": 16,
+        "scale": 0.9,
+        "loop": true,
+        "speed": 300,
+        "radius": 16,
+        "life": 1.0,
+        "grow": 1.6
+      },
+      "hit": {
+        "fx": "Confuse_Ray.None",
+        "fps": 20,
+        "scale": 1.2
+      },
+      "extra": {
+        "desc": "Sound: odd sound waves that confuse the target.",
+        "descKo": "소리 기술: 이상한 음파로 상대를 혼란시킨다."
+      }
+    },
+    "growl": {
+      "behavior": "burst",
+      "anim": "Attack",
+      "range": 100,
+      "radius": 110,
+      "delay": 0.25,
+      "under": {
+        "fx": "Circle_Uproar_Yellow_Out.None",
+        "fps": 20,
+        "scale": 2.0
+      },
+      "ring": {
+        "fx": "Growl.Dir8",
+        "fps": 20,
+        "scale": 1.0,
+        "n": 6,
+        "r": 65
+      },
+      "hit": {
+        "fx": "Hit_Neutral.None",
+        "fps": 20,
+        "scale": 0.8
+      },
+      "extra": {
+        "desc": "Sound: a cute growl. Foes around: Attack −1.",
+        "descKo": "소리 기술: 귀엽게 울어 주위 상대의 공격 −1."
+      }
     }
   },
   "status": {
