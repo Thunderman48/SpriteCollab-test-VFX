@@ -579,7 +579,13 @@
         "fps": 40,
         "scale": 1.8
       },
-      "shake": 3
+      "shake": 3,
+      "hit2": {
+        "fx": "Me_First_Rings.None",
+        "fps": 20,
+        "scale": 1.4,
+        "tint": "#f870b0"
+      }
     },
     "psychoboost": {
       "behavior": "burst",
@@ -5329,8 +5335,9 @@
       },
       "hit": {
         "fx": "Discharge_Hit.None",
-        "fps": 30,
-        "scale": 1.2
+        "fps": 20,
+        "scale": 1.2,
+        "tint": "#f8a0f0"
       },
       "shake": 3,
       "extra": {
@@ -6442,9 +6449,9 @@
         "scale": 2.2
       },
       "hit": {
-        "fx": "Discharge_Hit.None",
-        "fps": 30,
-        "scale": 1.6
+        "fx": "Charge_Beam_Start.None",
+        "fps": 24,
+        "scale": 1.4
       },
       "hit2": {
         "fx": "Spark.None",
@@ -6574,9 +6581,10 @@
         "scale": 2.0
       },
       "burst": {
-        "fx": "Hit_Neutral.None",
-        "fps": 24,
-        "scale": 1.0
+        "fx": "Rock_Pieces.None",
+        "fps": 20,
+        "scale": 1.0,
+        "tint": "#c0c8d0"
       },
       "land": {
         "fx": "Puff_Brown.None",
@@ -7716,6 +7724,11 @@
       "extra": {
         "desc": "Psychic Terrain for 20 s: Psychic moves ×1.3; grounded Pokémon can't be hit by priority moves.",
         "descKo": "20초 동안 사이코필드: 에스퍼 기술 1.3배, 땅에 있는 포켓몬은 선제공격을 받지 않는다."
+      },
+      "over": {
+        "fx": "Psycho_Shift_Charge.None",
+        "fps": 24,
+        "scale": 1.6
       }
     },
     "mistyterrain": {
@@ -7724,13 +7737,19 @@
       "range": 9999,
       "time": 0.5,
       "under": {
-        "fx": "Wave_Circle_White.Dir5",
+        "fx": "Wave_Circle_Pink.Dir5",
         "fps": 16,
-        "scale": 2.6
+        "scale": 2.6,
+        "tint": "#f8d0f0"
       },
       "extra": {
         "desc": "Misty Terrain for 20 s: grounded Pokémon can't get status conditions; Dragon moves against them ×0.5.",
         "descKo": "20초 동안 미스트필드: 땅에 있는 포켓몬은 상태 이상이 되지 않고, 드래곤 기술을 0.5배로 받는다."
+      },
+      "over": {
+        "fx": "Moonlight_Sparkles_2.None",
+        "fps": 16,
+        "scale": 2.4
       }
     },
     "haze": {
@@ -9738,6 +9757,11 @@
       "extra": {
         "desc": "Puts down roots: heals 2% HP every second for 20 s, but it can't switch out.",
         "descKo": "뿌리를 내려 20초 동안 매초 HP 2% 회복. 대신 교체할 수 없다."
+      },
+      "over": {
+        "fx": "Synthesis_Sparkle.None",
+        "fps": 20,
+        "scale": 1.4
       }
     },
     "followme": {
@@ -10318,13 +10342,19 @@
       },
       "hit": {
         "fx": "Discharge_Hit.None",
-        "fps": 30,
-        "scale": 1.6
+        "fps": 20,
+        "scale": 1.6,
+        "tint": "#f8f0a0"
       },
       "shake": 5,
       "extra": {
         "desc": "Electricity surges up from the ground under the target. ×2 in Electric Terrain on a grounded target.",
         "descKo": "상대 밑의 땅에서 전기가 솟구친다. 일렉트릭필드에서 땅에 있는 상대에게 위력 2배."
+      },
+      "hit2": {
+        "fx": "Magnet_Rise_Line.Dir1",
+        "fps": 20,
+        "scale": 1.8
       }
     },
     "ruination": {
@@ -13458,6 +13488,11 @@
       "extra": {
         "desc": "Electric Terrain for 20 s.",
         "descKo": "20초 동안 일렉트릭필드."
+      },
+      "over": {
+        "fx": "Spark.None",
+        "fps": 20,
+        "scale": 2.0
       }
     },
     "grassyterrain": {
@@ -13473,6 +13508,11 @@
       "extra": {
         "desc": "Grassy Terrain for 20 s.",
         "descKo": "20초 동안 그래스필드."
+      },
+      "over": {
+        "fx": "Wind_Leaves.None",
+        "fps": 20,
+        "scale": 1.6
       }
     },
     "lunardance": {
@@ -13628,9 +13668,9 @@
         "scale": 1.4
       },
       "hit": {
-        "fx": "Discharge_Hit.None",
-        "fps": 30,
-        "scale": 1.1
+        "fx": "Charge_Beam_Particle.None",
+        "fps": 16,
+        "scale": 2.0
       },
       "shake": 3,
       "extra": {
@@ -14853,8 +14893,8 @@
         "scale": 1.2
       },
       "hit": {
-        "fx": "Ice_Shard_Hit.None",
-        "fps": 24,
+        "fx": "Icy_Wind_Particle.None",
+        "fps": 20,
         "scale": 1.4
       },
       "tint": "rgba(200,235,255,0.2)",
@@ -19997,9 +20037,9 @@
         "every": 0.04
       },
       "hit": {
-        "fx": "Rock_Smash.None",
+        "fx": "Rock_Smash_Front.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.4
       },
       "shake": 8,
       "extra": {
@@ -20298,22 +20338,28 @@
         "alpha": 0.55
       },
       "ring": {
-        "fx": "Earth_Power_Eruption.None",
+        "fx": "Rock_Smash_Front.None",
         "fps": 20,
-        "scale": 1.2,
+        "scale": 1.3,
         "n": 8,
         "r": 80
       },
       "hit": {
-        "fx": "Rock_Smash.None",
+        "fx": "Fissure.None",
         "fps": 20,
-        "scale": 1.3
+        "scale": 1.0,
+        "alpha": 0.8
       },
       "extra": {
         "desc": "The land's wrath strikes all foes around.",
         "descKo": "대지의 분노가 주위의 상대를 모두 덮친다."
       },
-      "shake": 7
+      "shake": 7,
+      "hit2": {
+        "fx": "Rock_Smash.None",
+        "fps": 20,
+        "scale": 1.3
+      }
     },
     "naturesmadness": {
       "behavior": "burst",
@@ -20362,15 +20408,20 @@
         "r": 85
       },
       "hit": {
-        "fx": "Explosion.None",
-        "fps": 30,
-        "scale": 1.0
+        "fx": "Fire_Fang_Hit.None",
+        "fps": 24,
+        "scale": 1.4
       },
       "extra": {
         "desc": "Fireballs burst all around. 30% burn.",
         "descKo": "주위로 불덩이가 터진다. 30% 화상."
       },
-      "shake": 5
+      "shake": 5,
+      "hit2": {
+        "fx": "Drought_Orb.None",
+        "fps": 20,
+        "scale": 1.0
+      }
     },
     "craftyshield": {
       "behavior": "self",
@@ -20568,9 +20619,9 @@
         "scale": 1.2
       },
       "hit": {
-        "fx": "Ice_Shard_Hit.None",
-        "fps": 24,
-        "scale": 1.1
+        "fx": "Ice_Shard_Hit_Sparkle.None",
+        "fps": 20,
+        "scale": 1.3
       },
       "tint": "rgba(220,240,255,0.15)",
       "extra": {
