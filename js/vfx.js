@@ -6,7 +6,8 @@ export const FX = { particles: {}, beams: {} };
 
 // Light Ball sheets are white orbs with a thin coloured rim: tint them with their own colour.
 // Earthquake_Ranger is a fiery-looking ring: recolour it as dust for ground moves.
-const AUTO_TINT = { Earthquake_Ranger: '#b88848', Light_Ball_Green: '#48d030', Light_Ball_Blue: '#4898f8', Light_Ball_Pink: '#f870c0', Light_Ball_Purple: '#a050e8', Light_Ball_Yellow: '#f8d830', Light_Pink: '#f8a8d0', Light_Yellow: '#f8e040', Ice_Shard_Hit: '#a8dcff', Mud_Bomb_Hit: '#a07040' };
+const AUTO_TINT = { Earthquake_Ranger: '#b88848', Light_Ball_Green: '#48d030', Light_Ball_Blue: '#4898f8', Light_Ball_Pink: '#f870c0', Light_Ball_Purple: '#a050e8', Light_Ball_Yellow: '#f8d830', Light_Pink: '#f8a8d0', Light_Yellow: '#f8e040', Ice_Shard_Hit: '#a8dcff', Mud_Bomb_Hit: '#a07040', Smoke_Purple: '#9a50c8' };
+const AUTO_ALPHA = { 'Protect.None': 0.55, 'Psycho_Cut.None': 0.7, 'Psycho_Cut_Hole.None': 0.6, 'Psycho_Boost_Front.None': 0.8, 'Dark_Pulse_Back.None': 0.75, 'Gunk_Shot_Hit.None': 0.8 };
 const tintCache = new Map();
 /** A recoloured copy of a particle sheet: white / grey pixels take the colour, shading is kept. */
 function tintedSheet(sheet, color, amt) {
@@ -71,8 +72,8 @@ export class Effect {
     this.fps = def.fps || 20;
     this.loop = opts.loop ?? def.loop ?? false;
     this.life = opts.life ?? Infinity;
-    // The Protect dome is opaque: see-through unless the def says otherwise.
-    this.alpha = opts.alpha ?? def.alpha ?? (def.fx === 'Protect.None' ? 0.55 : 1);
+    // Solid sheets (the Protect dome, Psycho Cut's dark portal) are see-through unless the def says otherwise.
+    this.alpha = opts.alpha ?? def.alpha ?? AUTO_ALPHA[def.fx] ?? 1;
     this.fadeOut = opts.fadeOut || 0;
     this.blend = def.blend || opts.blend || null;
     this.flipX = !!opts.flipX;
