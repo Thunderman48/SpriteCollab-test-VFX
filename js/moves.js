@@ -450,10 +450,11 @@ const BEHAVIORS = {
         }, null);
         if (d.ring) {
           // Shards erupt around the circle just before the centre one.
-          for (let k = 0; k < d.ring.n; k++) {
-            const ang = (k / d.ring.n) * Math.PI * 2 + Math.random() * 0.4;
+          const rr = d.ring.r ?? radius;
+          for (let k = 0; k < (d.ring.n || 8); k++) {
+            const ang = (k / (d.ring.n || 8)) * Math.PI * 2 + Math.random() * 0.4;
             game.after(Math.max(0, warn - 0.25 + k * 0.04), () => {
-              spawnFx(game, d.ring, p.x + Math.cos(ang) * d.ring.r, p.y + Math.sin(ang) * d.ring.r * 0.6);
+              spawnFx(game, d.ring, p.x + Math.cos(ang) * rr, p.y + Math.sin(ang) * rr * 0.6);
             }, null);
           }
         }
@@ -517,7 +518,8 @@ const BEHAVIORS = {
       c.sprite.play(d.anim, { loop: false, restart: true });
     }
     game.sfx?.('charge');
-    if (d.ring) {
+    // Shockwave-style rings (no `r`) are drawn by their wave instead; the opening ring needs a radius.
+    if (d.ring && d.ring.r != null) {
       for (let k = 0; k < d.ring.n; k++) {
         const ang = (k / d.ring.n) * Math.PI * 2;
         game.after(d.delay * 0.4 + k * 0.03, () => {
