@@ -15,7 +15,9 @@ const WEATHER_TIME = 20;
 export const STAT_KEYS = ['atk', 'def', 'spa', 'spd', 'spe', 'crit'];
 
 // Abilities that Neutralizing Gas can't switch off.
-const UNSUPPRESSED = ['neutralizinggas', 'multitype', 'stancechange', 'zerotohero', 'zenmode', 'disguise'];
+const UNSUPPRESSED = ['neutralizinggas', 'multitype', 'stancechange', 'zerotohero', 'zenmode', 'disguise', 'commander', 'terashift'];
+/** One-hit KO moves. */
+export const OHKO = ['sheercold', 'fissure', 'guillotine', 'horndrill'];
 /** Neutralizing Gas: while one is out, every other Pokémon's ability stops working. */
 const gassed = (f) => !UNSUPPRESSED.includes(f.ability) && !!f.game?.fighters?.some((o) => o !== f && !o.ko && o.ability === 'neutralizinggas');
 export const ab = (f, id) => !!f && f.ability === id && !gassed(f) && !(f.gastroT > 0 && !UNSUPPRESSED.includes(id));
@@ -34,6 +36,7 @@ export function moveType(f, m) {
   // Weather Ball takes the weather's type; Aura Wheel turns Dark when Morpeko is hangry.
   if (m.id === 'weatherball') return { sunnyday: 'Fire', raindance: 'Water', sandstorm: 'Rock', snowscape: 'Ice' }[weatherNow(f.game)] || 'Normal';
   if (m.id === 'aurawheel' && f.hangry) return 'Dark';
+  if (m.id === 'terablast') return f.types[0]; // Tera Blast: the user's (Tera) type
   if (m.id === 'revelationdance') return f.types[0];
   if (m.type === 'Normal' && ab(f, 'pixilate')) return 'Fairy';
   if (m.type === 'Normal' && ab(f, 'refrigerate')) return 'Ice';
@@ -44,7 +47,8 @@ export function moveType(f, m) {
 /** Priority (faster wind-up): the move's own priority, or Gale Wings on Flying moves at full HP. */
 export const hasPriority = (f, m) =>
   m.priority > 0 ||
-  (m.id === 'grassyglide' && f.game?.terrain?.id === 'grassy') || (ab(f, 'galewings') && m.type === 'Flying' && f.hp >= f.maxHp) || (ab(f, 'prankster') && m.category === 'Status');
+  (m.id === 'grassyglide' && f.game?.terrain?.id === 'grassy') || (ab(f, 'triage') && (TRIAGE.includes(m.id) || !!m.heal || !!m.drain)) || (ab(f, 'galewings') && m.type === 'Flying' && f.hp >= f.maxHp) || (ab(f, 'prankster') && m.category === 'Status');
+const TRIAGE = ['floralhealing', 'healpulse', 'wish', 'lifedew', 'junglehealing', 'synthesis', 'moonlight', 'morningsun', 'roost', 'recover', 'softboiled', 'milkdrink', 'shoreup', 'rest'];
 /** Grounded (not flying / Levitate): affected by terrain. */
 const grounded = (f) => f.smackT > 0 || f.game?.gravity?.t > 0 || (!(f.magnetT > 0) && !f.data.flying && !ab(f, 'levitate'));
 export const isGrounded = grounded;
@@ -326,6 +330,22 @@ export function tickFighter(game, f, dt) {
   f.tauntT = Math.max(0, (f.tauntT || 0) - dt);
   f.gastroT = Math.max(0, (f.gastroT || 0) - dt);
   f.healBlockT = Math.max(0, (f.healBlockT || 0) - dt);
+  f.helpT = Math.max(0, (f.helpT || 0) - dt);
+  f.powderT = Math.max(0, (f.powderT || 0) - dt);
+  // Commander: Tatsugiri dives into its Dondozo partner's mouth.
+  if (ab(f, 'commander') && !f.commanding && !f.commandDone && f.alive) {
+    const dz = allies(game, f).find((o) => o.data.key === 'dondozo' && !o.commandedBy);
+    if (dz) {
+      f.commanding = dz;
+      f.commandDone = true;
+      dz.commandedBy = f;
+      if (f.cast) game.cancelCast(f);
+      ability(game, f);
+      say(game, 'commanderIn', { who: game.who(f), foe: game.who(dz) });
+      boost(game, dz, { atk: 2, def: 2, spa: 2, spd: 2, spe: 2 }, dz);
+      for (const k of ['atk', 'def', 'spa', 'spd', 'spe']) if (dz.boosts[k]) dz.boosts[k].t = 999;
+    }
+  }
   f.magnetT = Math.max(0, (f.magnetT || 0) - dt);
   f.followT = Math.max(0, (f.followT || 0) - dt);
   // Perish Body: a countdown to fainting (switching out clears it).
@@ -526,6 +546,14 @@ export function tickFighter(game, f, dt) {
 export function onEntry(game, f) {
   const foes = game.enemiesOf(f);
   f.enteredAt = game.fightTime || 0; // Fake Out works only right after entering
+  if (ab(f, 'terashift') && !f.tera) {
+    // Tera Shift: Terapagos shifts into its Terastal Form (its ability becomes Tera Shell).
+    f.tera = true;
+    ability(game, f);
+    f.ability = 'terashell';
+    say(game, 'teraShift', { who: game.who(f) });
+    fxAt(game, MOVEFX.status.statUpRing, f, { dy: 6, layer: 'under' });
+  }
   if (ab(f, 'trace')) {
     const near = game.nearestEnemy(f);
     const copy = near && !['trace', 'illusion', ...UNSUPPRESSED].includes(near.ability) ? near.ability : null;
@@ -641,6 +669,7 @@ export function onSwitchOut(game, f) {
 
 /** Final damage tweaks: Disguise blocks the first hit. */
 export function adjustDamage(game, att, def, dmg) {
+  if (dmg > 0 && hitMove && OHKO.includes(hitMove.id)) dmg = Math.ceil(def.hp); // one-hit KO: all of it, whatever the hit's share
   if (def.endureT > 0 && dmg >= def.hp) {
     // Endure: hangs on with 1 HP.
     game.ui?.log(t('enduredHit', { who: game.who(def) }));
@@ -667,6 +696,17 @@ export function beforeCast(game, f, target, id) {
     say(game, 'fullPara', { who: game.who(f) });
     float(game, f, t('stn_par'), '#f8e048');
     fxAt(game, MOVEFX.status.par, f);
+    f.castGap = 0.8;
+    return false;
+  }
+  if (f.powderT > 0 && DB.moves[id]?.category !== 'Status' && moveType(f, DB.moves[id]) === 'Fire') {
+    // Powder: the Fire move ignites the powder and fails.
+    f.powderT = 0;
+    say(game, 'powderBlew', { who: game.who(f) });
+    fxAt(game, MOVEFX.common.hitBig || MOVEFX.status.brn, f);
+    game.addEffect(new Effect({ fx: 'Explosion.None', fps: 30, scale: 1.1 }, f.x, f.y - 6));
+    if (!ab(f, 'magicguard')) hurt(game, f, 0.25, '#f8a858');
+    f.cd[id] = DB.moves[id].cooldown;
     f.castGap = 0.8;
     return false;
   }
@@ -726,6 +766,13 @@ export function wantsMove(game, f, id, foe) {
     if (id === 'mirrormove' || id === 'copycat') return !!foe?.lastMove && (game.fightTime || 0) - (foe.lastMoveAt || 0) < 2 && !!MOVEFX.moves[foe.lastMove] && !['mirrormove', 'copycat', 'transform', 'sketch'].includes(foe.lastMove) && f.distTo(foe) < (MOVEFX.moves[foe.lastMove].range || 200);
     if (id === 'conversion') return !f.colorType;
     if (id === 'endure') return f.hp < f.maxHp * 0.3 && threatened(game, f);
+    if (id === 'helpinghand') return allies(game, f).some((o) => !(o.helpT > 0) && !o.commanding);
+    if (id === 'floralhealing') return (allies(game, f).length ? allies(game, f) : [f]).some((o) => o.hp < o.maxHp * 0.6 && !(o.healBlockT > 0));
+    if (id === 'ragepowder') return allies(game, f).length > 0 && !(f.followT > 0);
+    if (id === 'howl') return [f, ...allies(game, f)].some((o) => stageOf(o, 'atk') < 3);
+    if (id === 'gearup') return [f, ...allies(game, f)].some((o) => (ab(o, 'plus') || ab(o, 'minus')) && stageOf(o, 'atk') < 3);
+    if (id === 'dragoncheer') return allies(game, f).some((o) => stageOf(o, 'crit') < 2);
+    if (id === 'naturepower') return !!foe?.alive && f.distTo(foe) < 320;
     if (id === 'healpulse') return allies(game, f).some((o) => o.hp < o.maxHp * 0.6);
     if (id === 'bide') return threatened(game, f) && f.hp > f.maxHp * 0.4;
     if (id === 'coaching') return allies(game, f).length > 0 && allies(game, f).some((o) => stageOf(o, 'atk') < 3);
@@ -777,6 +824,7 @@ export function wantsMove(game, f, id, foe) {
     if (id === 'psychoshift') return !!f.status && !foe.status && !statusBlock(game, foe, f.status.id, f);
     if (id === 'spicyextract') return stageOf(foe, 'def') > -4 && foe.moves.every((x) => DB.moves[x]?.category !== 'Physical');
     if (id === 'teeterdance') return foe.confusedT <= 0 && f.distTo(foe) < 120;
+    if (id === 'powder') return !(foe.powderT > 0) && foe.moves.some((x) => DB.moves[x]?.type === 'Fire' && DB.moves[x].category !== 'Status');
     if (id === 'spite') return !!foe.lastMove && (foe.cd[foe.lastMove] || 0) < 1;
     if (id === 'swagger' || id === 'flatter') return foe.confusedT <= 0;
     if (id === 'sketch') return !!foe.lastMove && !f.moves.includes(foe.lastMove) && !!MOVEFX.moves[foe.lastMove];
@@ -792,6 +840,8 @@ export function wantsMove(game, f, id, foe) {
   if (effectiveness(type, scrappy || arrows ? foe.types.filter((x) => x !== (arrows ? 'Flying' : 'Ghost')) : foe.types) === 0) return false;
   if (!breaks(f) && immuneAbility(foe, type) && id !== 'thousandarrows') return false;
   if (id === 'solarbeam' && w === 'raindance') return Math.random() < 0.02;
+  if (id === 'upperhand') return !!foe.cast && !foe.cast.released;
+  if (OHKO.includes(id)) return !(ab(foe, 'sturdy') && !breaks(f)) && !(id === 'sheercold' && foe.types.includes('Ice'));
   if (id === 'fakeout' || id === 'firstimpression') return (game.fightTime || 0) - (f.enteredAt || 0) < 4;
   if (id === 'focuspunch') return !threatened(game, f); // don't tighten focus with an attack coming
   if (id === 'mindblown') return f.hp > f.maxHp * 0.55 || foe.hp < foe.maxHp * 0.3;
@@ -872,7 +922,7 @@ export function stanceAnswer(game, def, att, m, dmg) {
     if (!def.alive || !att.alive) return;
     if (fx.stance.burst) return game.stanceBurst?.(def, st);
     // Counter / Mirror Coat: double the damage straight back.
-    const back = Math.max(1, Math.round(dmg * 2));
+    const back = Math.max(1, Math.round(dmg * (fx.stance.mul || 2))); // Counter ×2, Metal Burst ×1.5
     game.addEffect(new Effect(fx.hit, att.x, att.y - 6));
     att.takeHit(back, def.angleTo(att), 1.6);
     game.addEffect(new FloatText(String(back), att.x, att.y - 20, '#f8f800', true));
@@ -938,6 +988,21 @@ function preHitInner(game, att, def, cast) {
     if (hasPriority(att, m) && m.category !== 'Status' && terrainNow(game) === 'psychic' && grounded(def)) {
       game.ui?.log(t('psychicProtected', { who: game.who(def) }));
       return true;
+    }
+    if (OHKO.includes(m.id)) {
+      // One-hit KO: Sturdy holds, Ice types ignore Sheer Cold, and most of the time it just misses.
+      if (defAb(att, def, 'sturdy') || (m.id === 'sheercold' && def.types.includes('Ice'))) return nope();
+      // One roll per use (a multi-contact animation doesn't get extra tries).
+      cast.ohkoHit ??= Math.random() < (m.id === 'sheercold' && !att.types.includes('Ice') ? 0.2 : 0.3);
+      if (effectiveness(moveType(att, m), def.types) > 0 && !cast.ohkoHit) return miss(game, att, def);
+    }
+    if (m.id === 'upperhand' && !(def.cast && !def.cast.released)) {
+      float(game, def, t('failed'), '#c8c8c8');
+      return true;
+    }
+    if (m.flags?.includes('wind') && defAb(att, def, 'windrider')) {
+      boost(game, def, { atk: 1 }, def);
+      return nope();
     }
     if (m.category === 'Status' && defAb(att, def, 'wonderskin') && Math.random() < 0.5) return nope();
     // Queenly Majesty / Dazzling / Armor Tail: foes' priority moves can't touch it (or its partner).
@@ -1070,6 +1135,15 @@ export function damageMods(game, att, def, cast) {
   const typeless = m.id === 'struggle'; // Struggle has no type: it hits everything for neutral damage
   const eff = typeless ? 1 : effectiveness(type, scrappy ? def.types.filter((x) => x !== 'Ghost' && !(m.id === 'thousandarrows' && x === 'Flying')) : def.types);
   if (m.id === 'lastrespects') power = 50 + 50 * (game.parties?.[att.slot]?.members.filter((o) => o !== att && o.ko).length || 0);
+  if (m.id === 'powertrip') power = 20 + 20 * Object.values(att.boosts).reduce((n, b) => n + Math.max(0, b.n), 0);
+  if (m.id === 'hardpress') power = Math.max(1, Math.floor((100 * def.hp) / def.maxHp));
+  if (m.id === 'temperflare' && (game.fightTime || 0) - (att.failAt ?? -99) < 4) power *= 2;
+  // Helping Hand: the partner's next attack is ×1.5.
+  if (att.helpT > 0 || cast.helped) {
+    cast.helped = true;
+    att.helpT = 0;
+    mul *= 1.5;
+  }
   if (m.id === 'storedpower') power = 20 + 20 * Object.values(att.boosts).reduce((n, b) => n + Math.max(0, b.n), 0);
   if (m.id === 'crushgrip') power = Math.max(1, Math.floor((120 * def.hp) / def.maxHp));
   if (m.id === 'weatherball' && weatherNow(game)) power *= 2;
@@ -1141,7 +1215,7 @@ export function damageMods(game, att, def, cast) {
   // Protosynthesis: in sun its best stat is ×1.3 (handled in statVal); Photon Geyser hits with its better attack.
   let offStat = m.offStat;
   let defStat = m.defStat;
-  if (m.id === 'photongeyser' && att.statVal('atk') > att.statVal('spa')) {
+  if ((m.id === 'photongeyser' || m.id === 'terablast' || m.id === 'terastarstorm') && att.statVal('atk') > att.statVal('spa')) {
     offStat = 'atk';
     defStat = 'def';
   }
@@ -1152,10 +1226,11 @@ export function damageMods(game, att, def, cast) {
     mul, power, stab, critStage, type,
     offStat, // Body Press attacks with Defense
     defStat, // Psyshock hits Defense
-    eff: scrappy || typeless ? eff : undefined,
+    // Tera Shell: at full HP, every hit is not very effective.
+    eff: defAb(att, def, 'terashell') && def.hp >= def.maxHp && eff > 0 && !typeless ? ((def.shellPop = true), 0.5) : scrappy || typeless ? eff : undefined,
     offFrom: m.id === 'foulplay' ? 'def' : null, // Foul Play uses the target's Attack
     // Seismic Toss: damage equal to the user's level. Ruination: 1/8 of the target's current HP.
-    fixed: m.id === 'finalgambit' ? Math.max(1, Math.round(att.hp)) : m.id === 'seismictoss' || m.id === 'nightshade' ? LEVEL : m.id === 'ruination' || m.id === 'superfang' ? Math.max(1, Math.floor(def.hp / 8)) : m.id === 'comeuppance' ? Math.max(1, Math.round((att.lastHurtDmg || 0) * 1.5)) : 0,
+    fixed: OHKO.includes(m.id) ? Math.max(1, Math.ceil(def.hp)) : m.id === 'finalgambit' ? Math.max(1, Math.round(att.hp)) : m.id === 'seismictoss' || m.id === 'nightshade' ? LEVEL : m.id === 'ruination' || m.id === 'superfang' ? Math.max(1, Math.floor(def.hp / 8)) : m.id === 'comeuppance' ? Math.max(1, Math.round((att.lastHurtDmg || 0) * 1.5)) : 0,
     noCrit: defAb(att, def, 'shellarmor') || defAb(att, def, 'battlearmor'),
     critMul: ab(att, 'sniper') ? 2.25 : 1.5,
     noKnock: ab(def, 'stalwart'),
@@ -1249,6 +1324,13 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
       ability(game, def);
       boost(game, def, { spe: 1 }, def);
     }
+    if (def.shellPop) {
+      def.shellPop = false;
+      ability(game, def);
+    }
+    if (OHKO.includes(m.id) && def.ko) say(game, 'ohko');
+    if (m.id === 'alluringvoice' && def.alive && Object.values(def.boosts).some((b) => b.n > 0)) confuse(game, def);
+    if (m.id === 'orderup' && att.alive && allies(game, att).some((o) => o.commanding === att)) boost(game, att, { atk: 1 }, att);
     if (m.id === 'psychicnoise' && def.alive) {
       def.healBlockT = 4;
       say(game, 'healBlocked', { who: game.who(def) });
@@ -1415,6 +1497,10 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
       if (m.status === 'par' && effectiveness('Electric', def.types) === 0) ok = false;
       else if (m.flags?.includes('powder') && def.types.includes('Grass')) ok = false; // Spore: Grass types are immune
       else ok = inflict(game, def, m.status, att);
+      if (m.id === 'toxicthread') {
+        boost(game, def, { spe: -1 }, att); // Toxic Thread: also slows it
+        ok = true;
+      }
     } else if (m.volatile === 'confusion' && m.id !== 'swagger' && m.id !== 'flatter') ok = confuse(game, def);
     else if (m.volatile === 'leechseed') ok = seed(game, def, att);
     else if (m.volatile === 'taunt') {
@@ -1505,6 +1591,12 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
         att._cantHurt = undefined;
         say(game, 'sketched', { who: game.who(att), move: DB.moves[id2].name });
       }
+    } else if (m.id === 'powder') {
+      ok = !def.types.includes('Grass') && !ab(def, 'overcoat');
+      if (ok) {
+        def.powderT = 4;
+        say(game, 'powdered', { who: game.who(def) });
+      }
     } else if (m.id === 'partingshot') {
       ok = true;
       boost(game, def, { atk: -1, spa: -1 }, att);
@@ -1584,6 +1676,7 @@ export function onMoveUsed(game, c, id) {
     game.after(0.5, () => c.alive && say(game, 'loafing', { who: game.who(c) }), null);
   }
   if (id === 'tailwind') for (const f of game.fighters) if (f.alive && f.team === c.team && ab(f, 'windpower')) f.charged = true;
+  if (id === 'tailwind') for (const f of game.fighters) if (f.alive && f.team === c.team && ab(f, 'windrider')) boost(game, f, { atk: 1 }, f); // Wind Rider
   if ((id === 'surf' || id === 'dive') && ab(c, 'gulpmissile')) c.gulp = true;
   if (id === 'present') {
     const r = Math.random();
@@ -1599,7 +1692,7 @@ export function onMoveUsed(game, c, id) {
     }, null);
   }
   if (id === 'struggle') game.after(0.4, () => game.recoil(c, Math.ceil(c.maxHp * 0.025)), null);
-  if (id === 'electroshot') boost(game, c, { spa: 1 }, c);
+  if (id === 'electroshot' || id === 'meteorbeam') boost(game, c, { spa: 1 }, c);
   const xs = MOVEFX.moves[id]?.extra;
   if (xs?.afterBoost) game.after(0.6, () => c.alive && boost(game, c, xs.afterBoost, c), null);
   // Relic Song: Meloetta switches between Aria and Pirouette Forme.
@@ -1773,6 +1866,52 @@ export function selfMove(game, c, cast) {
     c.endureT = 0.8;
     return say(game, 'protectLog', { who: game.who(c) });
   }
+  if (m.id === 'helpinghand') {
+    const mate = allies(game, c).find((o) => !o.commanding);
+    if (!mate) return float(game, c, t('failed'), '#c8c8c8');
+    mate.helpT = 4;
+    fxAt(game, MOVEFX.moves.helpinghand.over, mate);
+    return say(game, 'helpingHand', { who: game.who(c), foe: game.who(mate) });
+  }
+  if (m.id === 'floralhealing') {
+    // Heals its partner (or itself, alone); more in Grassy Terrain.
+    const mates = allies(game, c).filter((o) => !o.commanding);
+    const tgt = (mates.length ? mates : [c]).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0];
+    fxAt(game, MOVEFX.moves.floralhealing.over, tgt);
+    return healText(game, tgt, tgt.heal(tgt.maxHp * (terrainNow(game) === 'grassy' ? 2 / 3 : 0.5)));
+  }
+  if (m.id === 'ragepowder') {
+    c.followT = 5;
+    c.followKind = 'ragepowder';
+    return say(game, 'followMe', { who: game.who(c) });
+  }
+  if (m.id === 'howl') {
+    for (const f of [c, ...allies(game, c)]) if (!f.commanding) boost(game, f, { atk: 1 }, c);
+    return;
+  }
+  if (m.id === 'gearup') {
+    const geared = [c, ...allies(game, c)].filter((o) => ab(o, 'plus') || ab(o, 'minus'));
+    if (!geared.length) return float(game, c, t('failed'), '#c8c8c8');
+    for (const f of geared) boost(game, f, { atk: 1, spa: 1 }, c);
+    return;
+  }
+  if (m.id === 'dragoncheer') {
+    const mates = allies(game, c);
+    if (!mates.length) return float(game, c, t('failed'), '#c8c8c8');
+    for (const f of mates) {
+      say(game, 'cheered', { who: game.who(f) });
+      boost(game, f, { crit: f.types.includes('Dragon') ? 2 : 1 }, c);
+    }
+    return;
+  }
+  if (m.id === 'naturepower') {
+    // Nature Power: the move depends on the terrain.
+    const pick = { electric: 'thunderbolt', grassy: 'energyball', misty: 'moonblast', psychic: 'psychic' }[terrainNow(game)] || 'triattack';
+    const foe2 = game.nearestEnemy(c);
+    game.ui?.log(t('naturePowerLog', { move: DB.moves[pick].name }));
+    if (foe2) game.after(0.15, () => c.alive && !c.cast && foe2.alive && game.forceCast?.(c, foe2, pick), null);
+    return;
+  }
   if (m.id === 'healpulse') {
     const mate = allies(game, c).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0];
     if (!mate) return float(game, c, t('failed'), '#c8c8c8');
@@ -1846,6 +1985,7 @@ export function selfMove(game, c, cast) {
   }
   if (m.id === 'followme') {
     c.followT = 5;
+    c.followKind = m.id;
     return say(game, 'followMe', { who: game.who(c) });
   }
   if (m.id === 'powertrick') {

@@ -8986,5 +8986,668 @@
     "flags": [
       "contact"
     ]
+  },
+  "helpinghand": {
+    "id": "helpinghand",
+    "name": "Helping Hand",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 20,
+    "priority": 5,
+    "target": "adjacentAlly",
+    "cooldown": 7.5,
+    "shortDesc": "One adjacent ally's move power is 1.5× this turn.",
+    "volatile": "helpinghand"
+  },
+  "metalburst": {
+    "id": "metalburst",
+    "name": "Metal Burst",
+    "type": "Steel",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "scripted",
+    "cooldown": 4.5,
+    "shortDesc": "If hit by an attack, returns 1.5× damage."
+  },
+  "floralhealing": {
+    "id": "floralhealing",
+    "name": "Floral Healing",
+    "type": "Fairy",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 15,
+    "shortDesc": "Heals the target by 50% of its max HP."
+  },
+  "terastarstorm": {
+    "id": "terastarstorm",
+    "name": "Tera Starstorm",
+    "type": "Normal",
+    "category": "Special",
+    "power": 120,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "Terapagos-Stellar: Stellar type, hits both foes."
+  },
+  "terablast": {
+    "id": "terablast",
+    "name": "Tera Blast",
+    "type": "Normal",
+    "category": "Special",
+    "power": 80,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "If Terastallized: Phys. if Atk > SpA, type = Tera."
+  },
+  "orderup": {
+    "id": "orderup",
+    "name": "Order Up",
+    "type": "Dragon",
+    "category": "Physical",
+    "power": 80,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Curly|Droopy|Stretchy eaten: +1 Atk|Def|Spe."
+  },
+  "toxicthread": {
+    "id": "toxicthread",
+    "name": "Toxic Thread",
+    "type": "Poison",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 7.5,
+    "shortDesc": "Lowers the target's Speed by 1 and poisons it.",
+    "boosts": {
+      "spe": -1
+    },
+    "status": "psn"
+  },
+  "sheercold": {
+    "id": "sheercold",
+    "name": "Sheer Cold",
+    "type": "Ice",
+    "category": "Special",
+    "power": 0,
+    "accuracy": 30,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "OHKOs non-Ice targets. Fails if user's lower level."
+  },
+  "fissure": {
+    "id": "fissure",
+    "name": "Fissure",
+    "type": "Ground",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 30,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "OHKOs the target. Fails if user is a lower level."
+  },
+  "guillotine": {
+    "id": "guillotine",
+    "name": "Guillotine",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 30,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "OHKOs the target. Fails if user is a lower level.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "horndrill": {
+    "id": "horndrill",
+    "name": "Horn Drill",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 30,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "OHKOs the target. Fails if user is a lower level.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "solarblade": {
+    "id": "solarblade",
+    "name": "Solar Blade",
+    "type": "Grass",
+    "category": "Physical",
+    "power": 125,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Charges turn 1. Hits turn 2. No charge in sunlight.",
+    "flags": [
+      "contact",
+      "slicing"
+    ]
+  },
+  "naturepower": {
+    "id": "naturepower",
+    "name": "Nature Power",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 7.5,
+    "shortDesc": "Attack depends on terrain (default Tri Attack)."
+  },
+  "silverwind": {
+    "id": "silverwind",
+    "name": "Silver Wind",
+    "type": "Bug",
+    "category": "Special",
+    "power": 60,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "10% chance to raise all stats by 1 (not acc/eva).",
+    "secondary": [
+      {
+        "chance": 10,
+        "selfBoosts": {
+          "atk": 1,
+          "def": 1,
+          "spa": 1,
+          "spd": 1,
+          "spe": 1
+        }
+      }
+    ]
+  },
+  "ominouswind": {
+    "id": "ominouswind",
+    "name": "Ominous Wind",
+    "type": "Ghost",
+    "category": "Special",
+    "power": 60,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "10% chance to raise all stats by 1 (not acc/eva).",
+    "secondary": [
+      {
+        "chance": 10,
+        "selfBoosts": {
+          "atk": 1,
+          "def": 1,
+          "spa": 1,
+          "spd": 1,
+          "spe": 1
+        }
+      }
+    ]
+  },
+  "gust": {
+    "id": "gust",
+    "name": "Gust",
+    "type": "Flying",
+    "category": "Special",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 35,
+    "priority": 0,
+    "target": "any",
+    "cooldown": 1.29,
+    "shortDesc": "Power doubles during Bounce, Fly, and Sky Drop.",
+    "flags": [
+      "wind"
+    ]
+  },
+  "twister": {
+    "id": "twister",
+    "name": "Twister",
+    "type": "Dragon",
+    "category": "Special",
+    "power": 40,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "cooldown": 2.25,
+    "shortDesc": "20% chance to make the foe(s) flinch.",
+    "secondary": [
+      {
+        "chance": 20,
+        "volatile": "flinch"
+      }
+    ],
+    "flags": [
+      "wind"
+    ]
+  },
+  "powder": {
+    "id": "powder",
+    "name": "Powder",
+    "type": "Bug",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 1,
+    "target": "normal",
+    "cooldown": 7.5,
+    "shortDesc": "If using a Fire move, target loses 1/4 max HP.",
+    "volatile": "powder",
+    "flags": [
+      "powder"
+    ]
+  },
+  "ragepowder": {
+    "id": "ragepowder",
+    "name": "Rage Powder",
+    "type": "Bug",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 20,
+    "priority": 2,
+    "target": "self",
+    "cooldown": 7.5,
+    "shortDesc": "The foes' moves target the user on the turn used.",
+    "volatile": "ragepowder",
+    "flags": [
+      "powder"
+    ]
+  },
+  "howl": {
+    "id": "howl",
+    "name": "Howl",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 40,
+    "priority": 0,
+    "target": "allies",
+    "cooldown": 3.75,
+    "shortDesc": "Raises the user's and ally's Attack by 1.",
+    "boosts": {
+      "atk": 1
+    },
+    "flags": [
+      "sound"
+    ]
+  },
+  "nobleroar": {
+    "id": "nobleroar",
+    "name": "Noble Roar",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 30,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 5,
+    "shortDesc": "Lowers the target's Attack and Sp. Atk by 1.",
+    "boosts": {
+      "atk": -1,
+      "spa": -1
+    },
+    "flags": [
+      "sound"
+    ]
+  },
+  "meteorbeam": {
+    "id": "meteorbeam",
+    "name": "Meteor Beam",
+    "type": "Rock",
+    "category": "Special",
+    "power": 120,
+    "accuracy": 90,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Raises user's Sp. Atk by 1 on turn 1. Hits turn 2."
+  },
+  "dragonbreath": {
+    "id": "dragonbreath",
+    "name": "Dragon Breath",
+    "type": "Dragon",
+    "category": "Special",
+    "power": 60,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "30% chance to paralyze the target.",
+    "secondary": [
+      {
+        "chance": 30,
+        "status": "par"
+      }
+    ]
+  },
+  "dualchop": {
+    "id": "dualchop",
+    "name": "Dual Chop",
+    "type": "Dragon",
+    "category": "Physical",
+    "power": 40,
+    "accuracy": 90,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "Hits 2 times in one turn.",
+    "multihit": 2,
+    "flags": [
+      "contact"
+    ]
+  },
+  "gearup": {
+    "id": "gearup",
+    "name": "Gear Up",
+    "type": "Steel",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 20,
+    "priority": 0,
+    "target": "allySide",
+    "cooldown": 7.5,
+    "shortDesc": "Raises Atk, Sp. Atk of allies with Plus/Minus by 1."
+  },
+  "aurorabeam": {
+    "id": "aurorabeam",
+    "name": "Aurora Beam",
+    "type": "Ice",
+    "category": "Special",
+    "power": 65,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "10% chance to lower the target's Attack by 1.",
+    "secondary": [
+      {
+        "chance": 10,
+        "boosts": {
+          "atk": -1
+        }
+      }
+    ]
+  },
+  "frostbreath": {
+    "id": "frostbreath",
+    "name": "Frost Breath",
+    "type": "Ice",
+    "category": "Special",
+    "power": 60,
+    "accuracy": 90,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Always results in a critical hit.",
+    "willCrit": true
+  },
+  "infestation": {
+    "id": "infestation",
+    "name": "Infestation",
+    "type": "Bug",
+    "category": "Special",
+    "power": 20,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "Traps and damages the target for 4-5 turns.",
+    "volatile": "partiallytrapped",
+    "flags": [
+      "contact"
+    ]
+  },
+  "pounce": {
+    "id": "pounce",
+    "name": "Pounce",
+    "type": "Bug",
+    "category": "Physical",
+    "power": 50,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "100% chance to lower the target's Speed by 1.",
+    "secondary": [
+      {
+        "chance": 100,
+        "boosts": {
+          "spe": -1
+        }
+      }
+    ],
+    "flags": [
+      "contact"
+    ]
+  },
+  "powertrip": {
+    "id": "powertrip",
+    "name": "Power Trip",
+    "type": "Dark",
+    "category": "Physical",
+    "power": 20,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": " + 20 power for each of the user's stat boosts.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "hardpress": {
+    "id": "hardpress",
+    "name": "Hard Press",
+    "type": "Steel",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "More power the more HP the target has left.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "alluringvoice": {
+    "id": "alluringvoice",
+    "name": "Alluring Voice",
+    "type": "Fairy",
+    "category": "Special",
+    "power": 80,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "100% confuse target that had a stat rise this turn.",
+    "secondary": [
+      {
+        "chance": 100
+      }
+    ],
+    "flags": [
+      "sound"
+    ]
+  },
+  "temperflare": {
+    "id": "temperflare",
+    "name": "Temper Flare",
+    "type": "Fire",
+    "category": "Physical",
+    "power": 75,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "Power doubles if the user's last move failed.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "upperhand": {
+    "id": "upperhand",
+    "name": "Upper Hand",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 65,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": 3,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "100% flinch. Fails unless target using priority attack.",
+    "secondary": [
+      {
+        "chance": 100,
+        "volatile": "flinch"
+      }
+    ],
+    "flags": [
+      "contact"
+    ]
+  },
+  "dragoncheer": {
+    "id": "dragoncheer",
+    "name": "Dragon Cheer",
+    "type": "Dragon",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 15,
+    "priority": 0,
+    "target": "adjacentAlly",
+    "cooldown": 10,
+    "shortDesc": "Ally: Crit ratio +1, or +2 if ally is Dragon type.",
+    "volatile": "dragoncheer"
+  },
+  "jumpkick": {
+    "id": "jumpkick",
+    "name": "Jump Kick",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 100,
+    "accuracy": 95,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 4.5,
+    "shortDesc": "User is hurt by 50% of its max HP if it misses.",
+    "flags": [
+      "contact"
+    ]
+  },
+  "spark": {
+    "id": "spark",
+    "name": "Spark",
+    "type": "Electric",
+    "category": "Physical",
+    "power": 65,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 2.25,
+    "shortDesc": "30% chance to paralyze the target.",
+    "secondary": [
+      {
+        "chance": 30,
+        "status": "par"
+      }
+    ],
+    "flags": [
+      "contact"
+    ]
   }
 }

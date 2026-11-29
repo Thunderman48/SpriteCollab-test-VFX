@@ -110,9 +110,11 @@ class Game {
   nearestEnemy(f) {
     // Follow Me: a foe calling attention gets targeted first.
     const caller = this.enemiesOf(f).find((o) => o.followT > 0);
-    if (caller && !FXE.ab(f, 'propellertail') && !FXE.ab(f, 'stalwart')) return caller; // Propeller Tail ignores Follow Me
+    const powderProof = caller?.followKind === 'ragepowder' && (f.types.includes('Grass') || FXE.ab(f, 'overcoat')); // Rage Powder
+    if (caller && !powderProof && !FXE.ab(f, 'propellertail') && !FXE.ab(f, 'stalwart')) return caller; // Propeller Tail ignores Follow Me
     let best = null;
-    for (const o of this.enemiesOf(f)) if (!best || f.distTo(o) < f.distTo(best)) best = o;
+    for (const o of this.enemiesOf(f)) if (!o.commanding && (!best || f.distTo(o) < f.distTo(best))) best = o; // a commanding Tatsugiri is out of reach
+    if (!best) best = this.enemiesOf(f)[0] || null;
     return best;
   }
   teamAlive(team) {

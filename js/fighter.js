@@ -180,6 +180,7 @@ export class Fighter {
     let v = this.stats[k2] * stageMul(n);
     if (this.zen && (k2 === 'def' || k2 === 'spd')) v *= 1.6;
     if (this.hero) v *= { atk: 2, def: 1.27, spa: 1.72, spd: 1.3 }[k] || 1;
+    if (this.tera) v *= { atk: 1.4, def: 1.25, spa: 1.55, spd: 1.25, spe: 1.35 }[k] || 1; // Terapagos Terastal Form
     const w = weatherNow(this.game);
     if (k === 'spe' && sideOn(this.game, this.team, 'tailwind')) v *= 2;
     if (k === 'spe' && ab(this, 'slushrush') && w === 'snowscape') v *= 2;
@@ -368,6 +369,21 @@ export class Fighter {
     }
     if (this.game.state === 'fight') tickFighter(this.game, this, dt);
     if (this.ko) return;
+    // Commander: hidden inside Dondozo's mouth until Dondozo faints.
+    if (this.commanding) {
+      const d = this.commanding;
+      if (d.alive && !d.ko) {
+        this.x = d.x;
+        this.y = d.y - 1;
+        this.hidden = true;
+        this.moving = false;
+        return;
+      }
+      this.commanding = null;
+      this.hidden = false;
+      this.invuln = 0.6;
+      this.game.ui.log(t('commanderOut', { who: this.game.who(this) }));
+    }
     if (!this.cast && this.pendingRecharge) {
       this.rechargeT = this.pendingRecharge; // Hyper Beam / Giga Impact: must recharge
       this.pendingRecharge = 0;

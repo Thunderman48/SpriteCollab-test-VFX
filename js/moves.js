@@ -360,7 +360,7 @@ const BEHAVIORS = {
     const d = cast.def;
     // Focus Punch / Wicked Blow: tightens its focus first (Focus Punch is lost if it's hit meanwhile).
     if (d.focus && !cast.focused) {
-      const time = d.focus / cast.speed;
+      const time = (d.extra?.noChargeSun && weatherNow(game) === 'sunnyday' ? 0.12 : d.focus) / cast.speed; // Solar Blade: no charge in sun
       cast.focusing = !!d.extra?.loseFocus;
       c.sprite.play(d.chargeAnim || 'Charge', { loop: true, restart: true });
       const fx = spawnFx(game, d.charge, c.x, c.y - 4, { follow: c, oy: -4, loop: true, life: time, layer: 'over' });

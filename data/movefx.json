@@ -13298,6 +13298,1065 @@
         "desc": "Pecks from behind — and eats the target's berry, getting its effect.",
         "descKo": "뒤에서 쪼아 상대의 나무열매를 먹고 그 효과를 얻는다."
       }
+    },
+    "helpinghand": {
+      "behavior": "self",
+      "anim": "Charge",
+      "range": 9999,
+      "time": 0.25,
+      "over": {
+        "fx": "Helping_Hand.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "extra": {
+        "desc": "In 2vs2: its partner's next attack (within 4 s) is ×1.5.",
+        "descKo": "2vs2: 동료의 다음 공격(4초 안)의 위력이 1.5배."
+      }
+    },
+    "metalburst": {
+      "behavior": "self",
+      "anim": "Charge",
+      "range": 9999,
+      "time": 0.1,
+      "over": {
+        "fx": "Metal_Burst_Charge.None",
+        "fps": 24,
+        "scale": 1.3
+      },
+      "stance": {
+        "cat": "any",
+        "time": 1.0,
+        "mul": 1.5,
+        "fx": {
+          "fx": "Metal_Burst.None",
+          "fps": 20,
+          "scale": 1.2
+        }
+      },
+      "hit": {
+        "fx": "Metal_Burst_Hit.None",
+        "fps": 20,
+        "scale": 1.8
+      },
+      "extra": {
+        "desc": "A 1 s steel stance: the next attack of any kind that hits it is returned at ×1.5 damage.",
+        "descKo": "1초 동안 강철의 자세: 맞은 공격(종류 무관)의 데미지를 1.5배로 되돌려준다."
+      }
+    },
+    "floralhealing": {
+      "behavior": "self",
+      "anim": "Charge",
+      "range": 9999,
+      "time": 0.4,
+      "over": {
+        "fx": "Petal_Dance_Flower_Pink.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "under": {
+        "fx": "Circle_Pink_Out.None",
+        "fps": 20,
+        "scale": 2.0
+      },
+      "extra": {
+        "desc": "Heals its partner 50% (66% in Grassy Terrain). Alone, it heals itself.",
+        "descKo": "동료의 HP를 50% 회복 (그래스필드에서는 66%). 혼자면 자신을 회복한다."
+      }
+    },
+    "terastarstorm": {
+      "behavior": "targetArea",
+      "anim": "SpAttack",
+      "range": 360,
+      "sky": {
+        "fx": "Mega_Background_White.None",
+        "fps": 14,
+        "scale": 1.2,
+        "alpha": 0.35
+      },
+      "warn": 0.7,
+      "count": 6,
+      "scatter": 80,
+      "radius": 36,
+      "damageFactor": 0.32,
+      "meteor": {
+        "fx": "Swift_Star.None",
+        "fps": 30,
+        "scale": 1.8,
+        "loop": true,
+        "fall": 0.4,
+        "fromX": -90,
+        "fromY": -260,
+        "trail": {
+          "fx": "Sparkle_RSE.None",
+          "fps": 20,
+          "scale": 1.0,
+          "every": 0.03,
+          "jitter": 8
+        }
+      },
+      "hit": {
+        "fx": "Draco_Meteor_Explosion.None",
+        "fps": 20,
+        "scale": 0.9
+      },
+      "hit2": {
+        "fx": "Flash_Cannon_Sparkle.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "shake": 5,
+      "extra": {
+        "desc": "A storm of crystal stars over the foes. Uses its higher attacking stat.",
+        "descKo": "상대 위로 결정의 별이 쏟아진다. 공격과 특수공격 중 높은 쪽으로 공격한다."
+      }
+    },
+    "terablast": {
+      "behavior": "beam",
+      "anim": "SpAttack",
+      "chargeAnim": "Charge",
+      "range": 320,
+      "charge": {
+        "fx": "Flash_Cannon_Sparkle_Gather.None",
+        "fps": 30,
+        "scale": 1.4,
+        "time": 0.35,
+        "at": "front"
+      },
+      "beam": {
+        "set": "Beam/Column_White",
+        "length": 320,
+        "width": 1.3,
+        "time": 0.45,
+        "frameDriven": true
+      },
+      "hit": {
+        "fx": "Hit_Super_Effective.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "hit2": {
+        "fx": "Flash_Cannon_Sparkle.None",
+        "fps": 20,
+        "scale": 1.3
+      },
+      "shake": 4,
+      "extra": {
+        "desc": "A crystal beam of the user's own type. Physical if its Attack is higher.",
+        "descKo": "자신의 타입을 띠는 결정 광선. 공격이 더 높으면 물리 기술이 된다."
+      }
+    },
+    "orderup": {
+      "behavior": "dash",
+      "style": "ram",
+      "anim": "Walk",
+      "range": 250,
+      "dashSpeed": 620,
+      "dashTime": 0.45,
+      "carry": 0.2,
+      "over": {
+        "fx": "Water_Spout_Splash.None",
+        "fps": 24,
+        "scale": 1.4,
+        "follow": true
+      },
+      "trail": {
+        "fx": "Bubbles_Blue.None",
+        "fps": 20,
+        "scale": 1.0
+      },
+      "impact": {
+        "fx": "Water_Spout_Splash.None",
+        "fps": 24,
+        "scale": 2.0
+      },
+      "ghostTint": "#a0c8f8",
+      "shake": 7,
+      "hit": {
+        "fx": "Hit_Super_Effective.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "extra": {
+        "desc": "Charges in. With a commanding Tatsugiri inside, Attack +1.",
+        "descKo": "돌진한다. 안에 사령탑 싸리용이 있으면 공격 +1."
+      }
+    },
+    "toxicthread": {
+      "behavior": "projectile",
+      "anim": "Shoot",
+      "range": 260,
+      "projectile": {
+        "fx": "String_Shot_Ball.None",
+        "fps": 20,
+        "scale": 1.3,
+        "loop": true,
+        "speed": 320,
+        "radius": 13,
+        "life": 1.2,
+        "homing": 1.6,
+        "trail": {
+          "fx": "Bubbles_Purple.None",
+          "fps": 24,
+          "scale": 0.6,
+          "every": 0.05
+        }
+      },
+      "hit": {
+        "fx": "String_Shot_Web.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "hit2": {
+        "fx": "Smoke_Purple.None",
+        "fps": 20,
+        "scale": 1.2
+      },
+      "extra": {
+        "desc": "Poison threads: poisons the target and Speed −1.",
+        "descKo": "독실: 상대를 독 상태로 만들고 스피드 −1."
+      }
+    },
+    "sheercold": {
+      "behavior": "targetArea",
+      "anim": "SpAttack",
+      "range": 300,
+      "warn": 0.9,
+      "count": 1,
+      "radius": 40,
+      "under": {
+        "fx": "Sheer_Cold_Back.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "hit": {
+        "fx": "Sheer_Cold_Front.None",
+        "fps": 20,
+        "scale": 1.8
+      },
+      "hit2": {
+        "fx": "Ice_Shard_Hit.None",
+        "fps": 24,
+        "scale": 1.6
+      },
+      "tint": "rgba(200,235,255,0.2)",
+      "shake": 8,
+      "extra": {
+        "cdMul": 1.6,
+        "desc": "Absolute zero around the target (Ice types are immune; 20% for non-Ice users). One-hit KO: if it connects, 30% chance to knock the target out at once (Sturdy blocks it).",
+        "descKo": "상대 주변을 절대영도로 얼린다 (얼음 타입은 통하지 않고, 얼음 타입이 아니면 20%). 일격필살: 맞으면 30% 확률로 상대를 한 번에 쓰러뜨린다 (옹골참은 막는다)."
+      }
+    },
+    "fissure": {
+      "behavior": "burst",
+      "style": "line",
+      "anim": "Attack",
+      "range": 260,
+      "radius": 260,
+      "delay": 0.45,
+      "points": 7,
+      "gap": 0.07,
+      "width": 30,
+      "spike": {
+        "fx": "Rock_Smash.None",
+        "fps": 20,
+        "scale": 1.5
+      },
+      "crack": {
+        "fx": "Smoke_Brown.None",
+        "fps": 20,
+        "scale": 1.3
+      },
+      "hit": {
+        "fx": "Rock_Smash.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "shake": 9,
+      "extra": {
+        "cdMul": 1.6,
+        "desc": "Splits the ground open in a line. One-hit KO: if it connects, 30% chance to knock the target out at once (Sturdy blocks it).",
+        "descKo": "땅을 일직선으로 가른다. 일격필살: 맞으면 30% 확률로 상대를 한 번에 쓰러뜨린다 (옹골참은 막는다)."
+      },
+      "tint": "rgba(120,80,40,0.2)"
+    },
+    "guillotine": {
+      "behavior": "melee",
+      "style": "clamp",
+      "anim": "Attack",
+      "range": 76,
+      "lunge": 50,
+      "hold": 0.5,
+      "hit": {
+        "fx": "Guillotine_Front.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "hit2": {
+        "fx": "Guillotine_Back.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "shake": 8,
+      "extra": {
+        "cdMul": 1.6,
+        "desc": "Huge pincers clamp shut. One-hit KO: if it connects, 30% chance to knock the target out at once (Sturdy blocks it).",
+        "descKo": "거대한 집게로 자른다. 일격필살: 맞으면 30% 확률로 상대를 한 번에 쓰러뜨린다 (옹골참은 막는다)."
+      }
+    },
+    "horndrill": {
+      "behavior": "dash",
+      "style": "spin",
+      "anim": "Attack",
+      "range": 210,
+      "dashSpeed": 440,
+      "dashTime": 0.55,
+      "ticks": 1,
+      "tickGap": 0.12,
+      "over": {
+        "fx": "Megahorn_Front.None",
+        "fps": 20,
+        "scale": 1.2,
+        "follow": true
+      },
+      "trail": {
+        "fx": "Rock_Pieces.None",
+        "fps": 20,
+        "scale": 0.8
+      },
+      "hit": {
+        "fx": "Megahorn_Back.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "ghostTint": "#d8c8a0",
+      "shake": 8,
+      "extra": {
+        "cdMul": 1.6,
+        "desc": "A spinning horn that drills in. One-hit KO: if it connects, 30% chance to knock the target out at once (Sturdy blocks it).",
+        "descKo": "회전하는 뿔로 꿰뚫는다. 일격필살: 맞으면 30% 확률로 상대를 한 번에 쓰러뜨린다 (옹골참은 막는다)."
+      }
+    },
+    "solarblade": {
+      "behavior": "melee",
+      "style": "axe",
+      "anim": "Attack",
+      "chargeAnim": "Charge",
+      "range": 82,
+      "lunge": 54,
+      "hop": 40,
+      "splash": 34,
+      "focus": 0.9,
+      "charge": {
+        "fx": "Solar_Beam_Charge.None",
+        "fps": 50,
+        "scale": 1.4
+      },
+      "hit": {
+        "fx": "Leaf_Blade.None",
+        "fps": 20,
+        "scale": 1.8
+      },
+      "land": {
+        "fx": "Solar_Beam_Particle.None",
+        "fps": 20,
+        "scale": 1.8
+      },
+      "hit2": {
+        "fx": "Hit_Super_Effective.None",
+        "fps": 20,
+        "scale": 1.3
+      },
+      "tint": "rgba(255,250,180,0.2)",
+      "shake": 7,
+      "extra": {
+        "noChargeSun": true,
+        "desc": "Gathers sunlight into a blade, then cuts. No charge in sun.",
+        "descKo": "햇빛을 칼날에 모은 뒤 벤다. 쾌청이면 모으지 않는다."
+      }
+    },
+    "naturepower": {
+      "behavior": "self",
+      "anim": "Charge",
+      "range": 9999,
+      "time": 0.3,
+      "over": {
+        "fx": "Natural_Gift_Sparkle.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "under": {
+        "fx": "Wave_Circle_Green.Dir5",
+        "fps": 16,
+        "scale": 2.2
+      },
+      "extra": {
+        "desc": "Turns into a move that depends on the terrain: Tri Attack, Thunderbolt (Electric), Energy Ball (Grassy), Moonblast (Misty) or Psychic (Psychic).",
+        "descKo": "필드에 따라 다른 기술이 된다: 트라이어택, 10만볼트(일렉트릭), 에너지볼(그래스), 문포스(미스트), 사이코키네시스(사이코)."
+      }
+    },
+    "silverwind": {
+      "behavior": "burst",
+      "style": "cone",
+      "anim": "SpAttack",
+      "range": 150,
+      "radius": 170,
+      "delay": 0.25,
+      "rows": 4,
+      "spread": 0.5,
+      "spike": {
+        "fx": "Moonlight_Sparkles.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "hit": {
+        "fx": "Bug_Buzz.None",
+        "fps": 20,
+        "scale": 1.2
+      },
+      "tint": "rgba(230,230,255,0.2)",
+      "shake": 2,
+      "extra": {
+        "desc": "A wind of silver scales. 10%: all its stats +1.",
+        "descKo": "은빛 비늘의 바람. 10% 확률로 자신의 모든 능력 +1."
+      }
+    },
+    "ominouswind": {
+      "behavior": "burst",
+      "style": "cone",
+      "anim": "SpAttack",
+      "range": 150,
+      "radius": 170,
+      "delay": 0.25,
+      "rows": 4,
+      "spread": 0.5,
+      "spike": {
+        "fx": "Smoke_Purple.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "hit": {
+        "fx": "Shadow_Force_Smoke_Reverse.None",
+        "fps": 20,
+        "scale": 1.0
+      },
+      "tint": "rgba(120,60,160,0.25)",
+      "shake": 2,
+      "extra": {
+        "desc": "An eerie wind. 10%: all its stats +1.",
+        "descKo": "괴상한 바람. 10% 확률로 자신의 모든 능력 +1."
+      }
+    },
+    "gust": {
+      "behavior": "projectile",
+      "style": "tornado",
+      "anim": "SpAttack",
+      "range": 300,
+      "projectile": {
+        "fx": "Gust.None",
+        "fps": 24,
+        "scale": 1.0,
+        "loop": true,
+        "speed": 230,
+        "radius": 18,
+        "life": 1.4,
+        "homing": 1.2,
+        "stack": 4,
+        "stackGap": 12,
+        "frames": 10,
+        "knock": 1.4
+      },
+      "hit": {
+        "fx": "Gust_Wind.None",
+        "fps": 24,
+        "scale": 1.4
+      },
+      "shake": 2,
+      "extra": {
+        "kbMul": 2.0,
+        "desc": "A small whirlwind. Blows the target back.",
+        "descKo": "작은 돌풍. 상대를 날려 보낸다."
+      }
+    },
+    "twister": {
+      "behavior": "projectile",
+      "style": "tornado",
+      "anim": "SpAttack",
+      "range": 300,
+      "projectile": {
+        "fx": "Gust_Purple.None",
+        "fps": 24,
+        "scale": 1.1,
+        "loop": true,
+        "speed": 160,
+        "radius": 20,
+        "life": 2.0,
+        "homing": 1.4,
+        "ticks": 3,
+        "tickGap": 0.3,
+        "pull": 60,
+        "stack": 6,
+        "stackGap": 12,
+        "frames": 10,
+        "trail": {
+          "fx": "Dragon_Pulse_Particle_Purple.Dir2",
+          "fps": 16,
+          "scale": 0.8,
+          "every": 0.05,
+          "jitter": 20
+        }
+      },
+      "hit": {
+        "fx": "Gust_Purple.None",
+        "fps": 24,
+        "scale": 1.2
+      },
+      "shake": 2,
+      "extra": {
+        "desc": "A dragon twister that drags the target in, hitting 3 times. 20% flinch.",
+        "descKo": "용의 회오리가 상대를 끌어당기며 3번 때린다. 20% 풀죽음."
+      }
+    },
+    "powder": {
+      "behavior": "projectile",
+      "anim": "Shoot",
+      "range": 240,
+      "projectile": {
+        "fx": "Spores_RSE_Red.None",
+        "fps": 20,
+        "scale": 1.6,
+        "loop": true,
+        "speed": 200,
+        "radius": 16,
+        "life": 1.5,
+        "homing": 1.6,
+        "wobble": 10
+      },
+      "hit": {
+        "fx": "Spores_RSE_Red.None",
+        "fps": 20,
+        "scale": 2.0
+      },
+      "extra": {
+        "desc": "Explosive powder for 4 s: if the target uses a Fire move, it blows up in its face (−25% HP) and fails. Grass types are immune.",
+        "descKo": "4초 동안 폭발하는 가루: 상대가 불꽃 기술을 쓰면 터져서 실패하고 HP 25%를 잃는다. 풀 타입에게는 통하지 않는다."
+      }
+    },
+    "ragepowder": {
+      "behavior": "self",
+      "anim": "Charge",
+      "range": 9999,
+      "time": 0.3,
+      "over": {
+        "fx": "Spores_RSE_Red.None",
+        "fps": 20,
+        "scale": 1.8
+      },
+      "under": {
+        "fx": "Circle_Uproar_Red_Out.None",
+        "fps": 20,
+        "scale": 2.0
+      },
+      "extra": {
+        "desc": "In 2vs2: for 5 s the foes target it instead of its partner (Grass types and Overcoat ignore it).",
+        "descKo": "2vs2: 5초 동안 상대가 동료 대신 자신을 노린다 (풀 타입과 방진은 무시한다)."
+      }
+    },
+    "howl": {
+      "behavior": "self",
+      "anim": "Charge",
+      "range": 9999,
+      "time": 0.4,
+      "over": {
+        "fx": "Music_Notes_Uproar.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "under": {
+        "fx": "Circle_Uproar_Yellow_Out.None",
+        "fps": 20,
+        "scale": 2.2
+      },
+      "extra": {
+        "desc": "Howls to rouse itself and its partner: Attack +1.",
+        "descKo": "멀리 짖어서 자신과 동료의 공격 +1."
+      }
+    },
+    "nobleroar": {
+      "behavior": "burst",
+      "anim": "Attack",
+      "range": 110,
+      "radius": 120,
+      "delay": 0.3,
+      "under": {
+        "fx": "Circle_Uproar_Red_Out.None",
+        "fps": 20,
+        "scale": 2.4
+      },
+      "ring": {
+        "fx": "Uproar.None",
+        "fps": 20,
+        "scale": 1.2,
+        "n": 6,
+        "r": 75
+      },
+      "hit": {
+        "fx": "Hit_Neutral.None",
+        "fps": 20,
+        "scale": 1.0
+      },
+      "shake": 3,
+      "extra": {
+        "desc": "Sound: a noble roar. Foes around: Attack and Sp. Atk −1.",
+        "descKo": "소리 기술: 부르짖어 주위 상대의 공격과 특수공격 −1."
+      }
+    },
+    "meteorbeam": {
+      "behavior": "beam",
+      "anim": "SpAttack",
+      "chargeAnim": "Charge",
+      "range": 360,
+      "charge": {
+        "fx": "Draco_Meteor_Dust.None",
+        "fps": 16,
+        "scale": 1.4,
+        "time": 0.9,
+        "at": "front",
+        "loop": true
+      },
+      "beam": {
+        "set": "Beam/Beam",
+        "length": 360,
+        "width": 1.7,
+        "time": 0.6,
+        "frameDriven": true
+      },
+      "hit": {
+        "fx": "Draco_Meteor_Explosion.None",
+        "fps": 20,
+        "scale": 1.0
+      },
+      "hit2": {
+        "fx": "Rock_Smash.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "tint": "rgba(255,220,180,0.2)",
+      "shake": 7,
+      "extra": {
+        "desc": "Gathers cosmic power (Sp. Atk +1), then fires a huge beam.",
+        "descKo": "우주의 힘을 모은 뒤 (특수공격 +1) 거대한 빔을 쏜다."
+      }
+    },
+    "dragonbreath": {
+      "behavior": "burst",
+      "style": "cone",
+      "anim": "SpAttack",
+      "range": 140,
+      "radius": 160,
+      "delay": 0.25,
+      "rows": 4,
+      "spread": 0.45,
+      "spike": {
+        "fx": "Dragon_Pulse_Particle_Red.Dir2",
+        "fps": 16,
+        "scale": 1.6
+      },
+      "hit": {
+        "fx": "Dragon_Pulse_Charge.None",
+        "fps": 40,
+        "scale": 0.9
+      },
+      "shake": 3,
+      "extra": {
+        "desc": "A breath of dragon fire in a cone. 30% paralysis.",
+        "descKo": "부채꼴로 용의 숨결을 내뿜는다. 30% 마비."
+      }
+    },
+    "dualchop": {
+      "behavior": "melee",
+      "style": "twin",
+      "anim": "Attack",
+      "range": 78,
+      "lunge": 48,
+      "hitGap": 0.18,
+      "hit": {
+        "fx": "Cross_Chop.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "land": {
+        "fx": "Dragon_Rush_Front.Flip",
+        "fps": 20,
+        "scale": 0.8
+      },
+      "shake": 4,
+      "extra": {
+        "desc": "Two quick dragon chops.",
+        "descKo": "용의 힘으로 두 번 내려친다."
+      }
+    },
+    "gearup": {
+      "behavior": "self",
+      "anim": "Charge",
+      "range": 9999,
+      "time": 0.4,
+      "over": {
+        "fx": "Gyro_Ball_Hit.None",
+        "fps": 20,
+        "scale": 1.2
+      },
+      "under": {
+        "fx": "Circle_Small_Yellow_Out.None",
+        "fps": 20,
+        "scale": 2.0
+      },
+      "extra": {
+        "desc": "Gears up the Plus / Minus Pokémon on its side: Attack and Sp. Atk +1.",
+        "descKo": "같은 편의 플러스·마이너스 포켓몬의 공격과 특수공격 +1."
+      }
+    },
+    "aurorabeam": {
+      "behavior": "beam",
+      "anim": "SpAttack",
+      "range": 320,
+      "beam": {
+        "set": "Beam/Beam_Pink",
+        "length": 320,
+        "width": 1.2,
+        "time": 0.5,
+        "frameDriven": true
+      },
+      "hit": {
+        "fx": "Ice_Shard_Hit.None",
+        "fps": 24,
+        "scale": 1.5
+      },
+      "hit2": {
+        "fx": "Moonlight_Sparkles.None",
+        "fps": 20,
+        "scale": 1.2
+      },
+      "tint": "rgba(255,200,240,0.15)",
+      "shake": 3,
+      "extra": {
+        "desc": "A rainbow beam. 10%: the target's Attack −1.",
+        "descKo": "무지개빛 빔. 10% 확률로 상대의 공격 −1."
+      }
+    },
+    "frostbreath": {
+      "behavior": "burst",
+      "style": "cone",
+      "anim": "SpAttack",
+      "range": 140,
+      "radius": 160,
+      "delay": 0.25,
+      "rows": 4,
+      "spread": 0.45,
+      "spike": {
+        "fx": "Icy_Wind.None",
+        "fps": 20,
+        "scale": 1.2
+      },
+      "hit": {
+        "fx": "Ice_Shard_Hit.None",
+        "fps": 24,
+        "scale": 1.4
+      },
+      "tint": "rgba(200,235,255,0.2)",
+      "shake": 3,
+      "extra": {
+        "desc": "A freezing breath that always lands a critical hit.",
+        "descKo": "반드시 급소에 맞는 차가운 숨결."
+      }
+    },
+    "infestation": {
+      "behavior": "targetArea",
+      "anim": "SpAttack",
+      "range": 280,
+      "warn": 0.4,
+      "count": 1,
+      "radius": 36,
+      "under": {
+        "fx": "Wave_Circle_Green.Dir5",
+        "fps": 16,
+        "scale": 1.8
+      },
+      "hit": {
+        "fx": "Attack_Order_Dust.Flip",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "shake": 2,
+      "zone": {
+        "time": 4,
+        "every": 0.5,
+        "factor": 0.2,
+        "loopFx": {
+          "fx": "Wave_Circle_Green.Dir5",
+          "fps": 16,
+          "scale": 1.6
+        },
+        "edge": {
+          "fx": "Attack_Order_Dust.Flip",
+          "fps": 20,
+          "scale": 0.8
+        },
+        "edgeEvery": 0.08
+      },
+      "extra": {
+        "desc": "A swarm of bugs traps the target for 4 s: it keeps taking damage and is slowed inside.",
+        "descKo": "벌레 떼가 4초 동안 상대를 가둔다: 안에서는 계속 데미지를 받고 느려진다."
+      }
+    },
+    "pounce": {
+      "behavior": "dash",
+      "style": "pounce",
+      "anim": "Attack",
+      "range": 200,
+      "windup": 0.12,
+      "dashTime": 0.24,
+      "height": 26,
+      "pin": 0.3,
+      "charge": {
+        "fx": "Puff_White.None",
+        "fps": 24,
+        "scale": 0.9
+      },
+      "land": {
+        "fx": "Puff_Brown.None",
+        "fps": 24,
+        "scale": 1.1
+      },
+      "ghostTint": "#b8d870",
+      "hit": {
+        "fx": "Bug_Bite.None",
+        "fps": 24,
+        "scale": 1.4
+      },
+      "shake": 3,
+      "extra": {
+        "desc": "Pounces on the target: Speed −1.",
+        "descKo": "덤벼들어 상대의 스피드 −1."
+      }
+    },
+    "powertrip": {
+      "behavior": "dash",
+      "style": "zigzag",
+      "anim": "Walk",
+      "range": 230,
+      "dashSpeed": 640,
+      "dashTime": 0.4,
+      "trail": {
+        "fx": "Smoke_Black.None",
+        "fps": 24,
+        "scale": 0.8
+      },
+      "ghostTint": "#a070d0",
+      "hit": {
+        "fx": "Night_Slash_Hit.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "shake": 4,
+      "extra": {
+        "desc": "Shows off: +20 power for every stat boost it has.",
+        "descKo": "능력 상승을 과시한다: 오른 랭크마다 위력 +20."
+      }
+    },
+    "hardpress": {
+      "behavior": "melee",
+      "style": "slam",
+      "anim": "Attack",
+      "range": 78,
+      "lunge": 44,
+      "hop": 30,
+      "splash": 30,
+      "hit": {
+        "fx": "Metal_Claw.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "land": {
+        "fx": "Metal_Burst_Hit.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "shake": 6,
+      "extra": {
+        "desc": "Presses down with steel: the healthier the target, the stronger (up to 100).",
+        "descKo": "강철로 짓누른다: 상대의 HP가 많을수록 강하다 (최대 위력 100)."
+      }
+    },
+    "alluringvoice": {
+      "behavior": "projectile",
+      "style": "wave",
+      "anim": "SpAttack",
+      "range": 300,
+      "projectile": {
+        "fx": "Music_Notes.None",
+        "fps": 20,
+        "scale": 1.3,
+        "loop": true,
+        "speed": 270,
+        "radius": 16,
+        "life": 1.3,
+        "grow": 1.4
+      },
+      "hit": {
+        "fx": "Charm.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "hit2": {
+        "fx": "Sweet_Kiss_Angel.None",
+        "fps": 20,
+        "scale": 1.2
+      },
+      "extra": {
+        "desc": "Sound: an alluring voice. Confuses a target that has a raised stat.",
+        "descKo": "소리 기술: 매혹의 목소리. 능력이 올라가 있는 상대를 혼란에 빠뜨린다."
+      }
+    },
+    "temperflare": {
+      "behavior": "dash",
+      "style": "charge",
+      "anim": "Walk",
+      "range": 230,
+      "windup": 0.25,
+      "dashSpeed": 660,
+      "dashTime": 0.38,
+      "charge": {
+        "fx": "Rage.None",
+        "fps": 30,
+        "scale": 0.9
+      },
+      "over": {
+        "fx": "Flare_Blitz_Charge_Front.None",
+        "fps": 30,
+        "scale": 0.9,
+        "follow": true
+      },
+      "trail": {
+        "fx": "Ember.None",
+        "fps": 24,
+        "scale": 1.0
+      },
+      "impact": {
+        "fx": "Explosion.None",
+        "fps": 30,
+        "scale": 1.1
+      },
+      "ghostTint": "#f89048",
+      "shake": 6,
+      "hit": {
+        "fx": "Fire_Fang_Hit.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "extra": {
+        "desc": "A desperate charge: ×2 if its last attack was blocked or missed (within 4 s).",
+        "descKo": "자포자기 돌진: 4초 안에 공격이 막히거나 빗나갔다면 위력 2배."
+      }
+    },
+    "upperhand": {
+      "behavior": "dash",
+      "style": "blink",
+      "anim": "Attack",
+      "range": 220,
+      "blinkTime": 0.08,
+      "under": {
+        "fx": "Puff_White.None",
+        "fps": 30,
+        "scale": 1.0
+      },
+      "hit": {
+        "fx": "Sky_Uppercut.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "shake": 5,
+      "extra": {
+        "desc": "Only while the target is winding up an attack: strikes first and makes it flinch.",
+        "descKo": "상대가 공격을 준비하는 동안에만: 먼저 쳐서 풀죽게 한다."
+      }
+    },
+    "dragoncheer": {
+      "behavior": "self",
+      "anim": "Charge",
+      "range": 9999,
+      "time": 0.4,
+      "over": {
+        "fx": "Dragon_Dance.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "under": {
+        "fx": "Dragon_Dance_Circle.None",
+        "fps": 20,
+        "scale": 1.8
+      },
+      "extra": {
+        "desc": "In 2vs2: cheers its partner on — critical hits +1 (+2 for Dragon types).",
+        "descKo": "2vs2: 동료를 응원해 급소율 +1 (드래곤 타입이면 +2)."
+      }
+    },
+    "jumpkick": {
+      "behavior": "dash",
+      "style": "dive",
+      "anim": "Attack",
+      "range": 220,
+      "upTime": 0.18,
+      "hang": 0.2,
+      "downTime": 0.12,
+      "radius": 28,
+      "crash": 0.25,
+      "land": {
+        "fx": "Hit_Super_Effective.None",
+        "fps": 20,
+        "scale": 1.5
+      },
+      "ghostTint": "#e8b070",
+      "shake": 6,
+      "hit": {
+        "fx": "Hit_Neutral.None",
+        "fps": 20,
+        "scale": 1.3
+      },
+      "extra": {
+        "desc": "Jumps and kicks down onto the mark. If it misses, the user crashes (−25% HP).",
+        "descKo": "뛰어올라 표시된 곳을 찬다. 빗나가면 땅에 부딪혀 HP 25%를 잃는다."
+      }
+    },
+    "spark": {
+      "behavior": "dash",
+      "style": "straight",
+      "anim": "Walk",
+      "range": 230,
+      "dashSpeed": 680,
+      "dashTime": 0.34,
+      "over": {
+        "fx": "Spark.None",
+        "fps": 16,
+        "scale": 1.6,
+        "follow": true
+      },
+      "trail": {
+        "fx": "Spark.None",
+        "fps": 16,
+        "scale": 0.8
+      },
+      "ghostTint": "#f8e070",
+      "hit": {
+        "fx": "Discharge_Hit.None",
+        "fps": 30,
+        "scale": 1.3
+      },
+      "shake": 3,
+      "extra": {
+        "desc": "An electrified tackle. 30% paralysis.",
+        "descKo": "전기를 두르고 몸통박치기. 30% 마비."
+      }
     }
   },
   "status": {

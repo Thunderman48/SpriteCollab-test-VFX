@@ -1309,5 +1309,30 @@
     "ko": "리밋실드",
     "desc": "Above half HP its shell blocks status conditions; below half its core comes out — faster and stronger, but fragile.",
     "descKo": "HP가 절반 이상이면 상태 이상이 되지 않는다. 절반 아래면 코어가 드러나 빠르고 강해지지만 약해진다."
+  },
+  "windrider": {
+    "ko": "바람타기",
+    "desc": "Wind moves can't hurt it: they raise its Attack instead. Tailwind on its side also raises Attack.",
+    "descKo": "바람 기술을 받으면 데미지 없이 공격이 오른다. 같은 편에 순풍이 불어도 공격이 오른다."
+  },
+  "triage": {
+    "ko": "힐링시프트",
+    "desc": "Its healing moves (and draining attacks) wind up fast, like priority moves.",
+    "descKo": "회복 기술(과 흡수 공격)을 우선도 기술처럼 빠르게 쓴다."
+  },
+  "commander": {
+    "ko": "사령탑",
+    "desc": "In 2vs2 with a Dondozo partner, it hides inside its mouth: it can't be hit or act, and Dondozo's stats all rise +2 for as long as it stays. If Dondozo faints, it pops back out.",
+    "descKo": "2vs2에서 동료가 어써러셔면 입 속에 들어간다: 공격받지도 행동하지도 않고, 그동안 어써러셔의 모든 능력 +2. 어써러셔가 쓰러지면 다시 나온다."
+  },
+  "terashift": {
+    "ko": "테라체인지",
+    "desc": "On entry it shifts into its Terastal Form: stronger stats, and its ability becomes Tera Shell.",
+    "descKo": "등장하면 테라스탈폼으로 변해 능력치가 오르고 특성이 테라셸이 된다."
+  },
+  "terashell": {
+    "ko": "테라셸",
+    "desc": "At full HP, every attack it takes is not very effective.",
+    "descKo": "HP가 가득하면 모든 공격이 효과가 별로다."
   }
 }
