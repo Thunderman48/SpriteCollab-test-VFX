@@ -3300,9 +3300,9 @@
       "radius": 30,
       "crash": 0.5,
       "land": {
-        "fx": "Rock_Smash_Front.None",
+        "fx": "Mega_Background_Red.None",
         "fps": 20,
-        "scale": 1.8
+        "scale": 0.8
       },
       "ghostTint": "#f8a060",
       "shake": 7,
