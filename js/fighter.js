@@ -100,6 +100,11 @@ export class Fighter {
 
   /** Types right now (Roost removes Flying for a moment). */
   get types() {
+    if (this.reflectTypes) return this.reflectTypes;
+    const base = this.baseTypes;
+    return this.addType && !base.includes(this.addType) ? [...base, this.addType] : base; // Forest's Curse
+  }
+  get baseTypes() {
     if (ab(this, 'forecast')) {
       const ft = { sunnyday: 'Fire', raindance: 'Water', snowscape: 'Ice' }[weatherNow(this.game)];
       if (ft) return [ft];

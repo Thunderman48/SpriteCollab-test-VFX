@@ -124,7 +124,7 @@ class Game {
     const p = this.parties[slot];
     const cur = p && p.members[p.active];
     // Shadow Tag / Anchor Shot / Thousand Waves: can't switch out.
-    const held = cur && (cur.trapT > 0 || this.enemiesOf(cur).some((e) => FXE.ab(e, 'shadowtag') && !FXE.ab(cur, 'shadowtag')));
+    const held = cur && ((this.fightTime || 0) < (this.fairyLockUntil || 0) || cur.trapT > 0 || this.enemiesOf(cur).some((e) => FXE.ab(e, 'shadowtag') && !FXE.ab(cur, 'shadowtag')));
     return !!p && this.mode.party > 1 && this.state === 'fight' && p.switchCd <= 0 && this.benchOf(slot).length > 0 && !held;
   }
 
@@ -489,6 +489,7 @@ class Game {
     this.room = null;
     this.sides = [{}, {}];
     this.lastPledge = this.lastRound = this.lastFusion = this.lastFaint = null; // combos don't carry over between battles
+    this.fairyLockUntil = this.uproarUntil = 0;
     this.gravity = null;
     this.healWish = {};
   }

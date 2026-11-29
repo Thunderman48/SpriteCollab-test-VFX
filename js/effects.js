@@ -40,7 +40,8 @@ export function moveType(f, m) {
   // Weather Ball takes the weather's type; Aura Wheel turns Dark when Morpeko is hangry.
   if (m.id === 'weatherball') return { sunnyday: 'Fire', raindance: 'Water', sandstorm: 'Rock', snowscape: 'Ice' }[weatherNow(f.game)] || 'Normal';
   if (m.id === 'aurawheel' && f.hangry) return 'Dark';
-  if (m.id === 'terablast') return f.types[0]; // Tera Blast: the user's (Tera) type
+  if (m.id === 'terablast') return f.types[0];
+  if (m.id === 'terrainpulse') return { electric: 'Electric', grassy: 'Grass', misty: 'Fairy', psychic: 'Psychic' }[f.game?.terrain?.id] || 'Normal'; // Tera Blast: the user's (Tera) type
   if (m.id === 'revelationdance') return f.types[0];
   if (m.type === 'Normal' && ab(f, 'pixilate')) return 'Fairy';
   if (m.type === 'Normal' && ab(f, 'refrigerate')) return 'Ice';
@@ -340,6 +341,9 @@ export function tickFighter(game, f, dt) {
   f.helpT = Math.max(0, (f.helpT || 0) - dt);
   f.throatT = Math.max(0, (f.throatT || 0) - dt);
   f.loveT = Math.max(0, (f.loveT || 0) - dt);
+  f.tormentT = Math.max(0, (f.tormentT || 0) - dt);
+  f.imprisonT = Math.max(0, (f.imprisonT || 0) - dt);
+  f.scentT = Math.max(0, (f.scentT || 0) - dt);
   f.lockOnT = Math.max(0, (f.lockOnT || 0) - dt);
   f.minT = Math.max(0, (f.minT || 0) - dt);
   if (f.decoys > 0 && (f.decoyT -= dt) <= 0) f.decoys = 0;
@@ -774,7 +778,7 @@ export function beforeCast(game, f, target, id) {
 }
 
 /** Is the attacker allowed to land a hit through the defender's dodge? (No Guard) */
-export const noGuard = (att, def) => ab(att, 'noguard') || ab(def, 'noguard') || att?.lockOnT > 0; // Lock-On: sure to hit
+export const noGuard = (att, def) => ab(att, 'noguard') || ab(def, 'noguard') || att?.lockOnT > 0 || def?.scentT > 0; // Sweet Scent: can't dodge // Lock-On: sure to hit
 
 const SELF_BUFF = (m) => m.category === 'Status' && m.target === 'self' && m.boosts;
 // Healing skills (Moonlight / Synthesis heal by weather, so the data has no fixed fraction).
@@ -790,6 +794,8 @@ export function wantsMove(game, f, id, foe) {
   if (fx.behavior === 'hazard') return !!foe?.alive && (game.hazardCount?.(f, id) ?? 0) < (fx.max || 6) - 1;
   if (f.tauntT > 0 && m.category === 'Status') return false; // Taunt
   if (f.disabled?.id === id) return false; // Disable
+  if (f.tormentT > 0 && f.lastMove === id) return false; // Torment
+  if (game.enemiesOf(f).some((e) => e.imprisonT > 0 && e.moves.includes(id))) return false; // Imprison
   if (f.throatT > 0 && m.flags?.includes('sound')) return false; // Throat Chop
   if (fx.stance && !fx.stance.bide) return threatenedBy(game, f, fx.stance.cat);
   if (fx.behavior === 'self') {
@@ -812,6 +818,19 @@ export function wantsMove(game, f, id, foe) {
     if (id === 'mirrormove' || id === 'copycat') return !!foe?.lastMove && (game.fightTime || 0) - (foe.lastMoveAt || 0) < 2 && !!MOVEFX.moves[foe.lastMove] && !['mirrormove', 'copycat', 'transform', 'sketch'].includes(foe.lastMove) && f.distTo(foe) < (MOVEFX.moves[foe.lastMove].range || 200);
     if (id === 'conversion') return !f.colorType;
     if (id === 'endure') return f.hp < f.maxHp * 0.3 && threatened(game, f);
+    if (id === 'imprison') return !(f.imprisonT > 0) && !!foe && foe.moves.some((x) => x !== 'imprison' && f.moves.includes(x));
+    if (id === 'recycle') return !!f.item && f.itemSpent;
+    if (id === 'afteryou') return allies(game, f).some((o) => Object.values(o.cd).some((v) => v > 1.5));
+    if (id === 'acupressure') return ['atk', 'def', 'spa', 'spd', 'spe'].some((k) => stageOf(f, k) < 4);
+    if (id === 'takeheart') return !!f.status || stageOf(f, 'spa') < 3;
+    if (id === 'magneticflux') return [f, ...allies(game, f)].some((o) => (ab(o, 'plus') || ab(o, 'minus')) && stageOf(o, 'def') < 3);
+    if (id === 'lunarblessing') return [f, ...allies(game, f)].some((o) => o.hp < o.maxHp * 0.7 || o.status);
+    if (id === 'chillyreception') return w !== 'snowscape';
+    if (id === 'clangoroussoul') return f.hp > f.maxHp * 0.5 && stageOf(f, 'atk') < 3;
+    if (id === 'revivalblessing') return (game.parties?.[f.slot]?.members || []).some((o) => o !== f && o.ko);
+    if (id === 'courtchange') return game.objects.some((o) => o.hazard && !o.dead && o.owner?.team !== f.team) || Object.keys(game.sides?.[1 - f.team] || {}).length > Object.keys(game.sides?.[f.team] || {}).length;
+    if (id === 'fairylock') return (game.mode?.party || 1) > 1 && !!foe && foe.hp < foe.maxHp * 0.4 && (game.fightTime || 0) > (game.fairyLockUntil || 0);
+    if (id === 'teatime') return !!f.item && !f.itemSpent && !!f.mods.sitrus && f.hp < f.maxHp * 0.7;
     if (id === 'doubleteam') return !(f.decoys > 0);
     if (id === 'minimize') return !(f.minT > 0) && !game.enemiesOf(f).some((e) => e.moves.some((x) => STOMPS.includes(x)));
     if (id === 'quickguard') return game.enemiesOf(f).some((e) => e.cast && !e.cast.released && e.cast.move.category !== 'Status' && hasPriority(e, e.cast.move));
@@ -879,6 +898,13 @@ export function wantsMove(game, f, id, foe) {
     if (id === 'psychoshift') return !!f.status && !foe.status && !statusBlock(game, foe, f.status.id, f);
     if (id === 'spicyextract') return stageOf(foe, 'def') > -4 && foe.moves.every((x) => DB.moves[x]?.category !== 'Physical');
     if (id === 'teeterdance') return foe.confusedT <= 0 && f.distTo(foe) < 120;
+    if (id === 'torment') return !(foe.tormentT > 0);
+    if (id === 'block') return (game.mode?.party || 1) > 1 && !(foe.trapT > 0);
+    if (id === 'sweetscent') return foe.decoys > 0 || foe.minT > 0 || (f.distTo(foe) < 110 && !(foe.scentT > 0));
+    if (id === 'entrainment') return foe.ability !== f.ability && !UNSUPPRESSED.includes(foe.ability) && !UNSUPPRESSED.includes(f.ability) && (['truant', 'slowstart', 'defeatist', 'klutz', 'stall', 'simple'].includes(f.ability) || Math.random() < 0.1);
+    if (id === 'simplebeam') return foe.ability !== 'simple' && !UNSUPPRESSED.includes(foe.ability) && (Object.values(foe.boosts).some((b) => b.n < 0) || Math.random() < 0.15);
+    if (id === 'heartswap') return Object.values(foe.boosts).reduce((n, b) => n + b.n, 0) > Object.values(f.boosts).reduce((n, b) => n + b.n, 0) + 1;
+    if (id === 'forestscurse') return !foe.types.includes('Grass') && f.moves.some((x) => ['Fire', 'Ice', 'Flying', 'Poison', 'Bug'].includes(DB.moves[x]?.type) && DB.moves[x].category !== 'Status');
     if (id === 'attract') return !(foe.loveT > 0) && !ab(foe, 'oblivious');
     if (id === 'mimic') return !!foe.lastMove && !f.moves.includes(foe.lastMove) && !!MOVEFX.moves[foe.lastMove] && !['mimic', 'sketch', 'transform', 'struggle'].includes(foe.lastMove);
     if (id === 'powerswap') return stageOf(foe, 'atk') + stageOf(foe, 'spa') > stageOf(f, 'atk') + stageOf(f, 'spa') + 1;
@@ -1067,6 +1093,10 @@ function preHitInner(game, att, def, cast) {
       game.ui?.log(t('psychicProtected', { who: game.who(def) }));
       return true;
     }
+    if (m.id === 'brickbreak' && ['reflect', 'lightscreen', 'auroraveil'].some((k) => sideOn(game, def.team, k))) {
+      for (const k of ['reflect', 'lightscreen', 'auroraveil']) delete game.sides[def.team][k];
+      say(game, 'screensBroke', { team: def.team + 1 });
+    }
     if (m.category !== 'Status' && sideOn(game, def.team, 'quickguard') && hasPriority(att, m)) {
       say(game, 'guarded', { who: game.who(def) });
       return true;
@@ -1233,7 +1263,9 @@ export function damageMods(game, att, def, cast) {
   const typeless = m.id === 'struggle'; // Struggle has no type: it hits everything for neutral damage
   const eff = typeless ? 1 : effectiveness(type, scrappy ? def.types.filter((x) => x !== 'Ghost' && !(m.id === 'thousandarrows' && x === 'Flying')) : def.types);
   if (m.id === 'lastrespects') power = 50 + 50 * (game.parties?.[att.slot]?.members.filter((o) => o !== att && o.ko).length || 0);
-  if (STOMPS.includes(m.id) && def.minT > 0) power *= 2; // stomping a Minimized target
+  if (STOMPS.includes(m.id) && def.minT > 0) power *= 2;
+  if (m.id === 'terrainpulse' && terrainNow(game) && grounded(att)) power *= 2;
+  if ((m.id === 'rollout' || m.id === 'iceball') && att.curled) power *= 2; // after Defense Curl // stomping a Minimized target
   if (m.category === 'Special' && allies(game, att).some((o) => ab(o, 'battery'))) mul *= 1.3; // Battery
   if (m.id === 'brine' && def.hp <= def.maxHp / 2) power *= 2;
   if (m.id === 'assurance' && (game.fightTime || 0) - (def.lastHurtAt ?? -99) < 1.5) power *= 2;
@@ -1336,7 +1368,7 @@ export function damageMods(game, att, def, cast) {
     offStat, // Body Press attacks with Defense
     defStat, // Psyshock hits Defense
     // Tera Shell: at full HP, every hit is not very effective.
-    eff: defAb(att, def, 'terashell') && def.hp >= def.maxHp && eff > 0 && !typeless ? ((def.shellPop = true), 0.5) : scrappy || typeless ? eff : undefined,
+    eff: m.id === 'flyingpress' ? effectiveness('Fighting', def.types) * effectiveness('Flying', def.types) : defAb(att, def, 'terashell') && def.hp >= def.maxHp && eff > 0 && !typeless ? ((def.shellPop = true), 0.5) : scrappy || typeless ? eff : undefined,
     offFrom: m.id === 'foulplay' ? 'def' : null, // Foul Play uses the target's Attack
     // Seismic Toss: damage equal to the user's level. Ruination: 1/8 of the target's current HP.
     fixed: m.id === 'endeavor' ? Math.max(1, Math.ceil(def.hp - att.hp)) : m.id === 'dragonrage' ? 40 : OHKO.includes(m.id) ? Math.max(1, Math.ceil(def.hp)) : m.id === 'finalgambit' ? Math.max(1, Math.round(att.hp)) : m.id === 'seismictoss' || m.id === 'nightshade' ? LEVEL : m.id === 'ruination' || m.id === 'superfang' ? Math.max(1, Math.floor(def.hp / 8)) : m.id === 'comeuppance' ? Math.max(1, Math.round((att.lastHurtDmg || 0) * 1.5)) : 0,
@@ -1388,7 +1420,7 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
       def.chillT = Math.max(def.chillT, x.trap);
       say(game, 'trappedLog', { who: game.who(def) });
     }
-    if (m.id === 'thief' && dmg > 0 && (!att.item || att.itemSpent) && def.item && !def.itemSpent && !ab(def, 'stickyhold')) game.stealItem?.(att, def);
+    if ((m.id === 'thief' || m.id === 'covet') && dmg > 0 && (!att.item || att.itemSpent) && def.item && !def.itemSpent && !ab(def, 'stickyhold')) game.stealItem?.(att, def);
     if (m.id === 'burningjealousy' && Object.values(def.boosts).some((b) => b.n > 0)) inflict(game, def, 'brn', att);
     if (ab(att, 'toxicchain') && dmg > 0 && chance(30)) {
       ability(game, att);
@@ -1495,7 +1527,7 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
       ability(game, def);
       def.charged = true;
     }
-    if ((m.id === 'mudslap' || (m.id === 'leaftornado' && chance(50 * sg))) && def.alive) {
+    if ((m.id === 'mudslap' || (m.id === 'leaftornado' && chance(50 * sg)) || (m.id === 'nightdaze' && chance(40 * sg))) && def.alive) {
       def.inkT = 3; // can't aim well
       say(game, 'blinded', { who: game.who(def) });
     }
@@ -1712,6 +1744,39 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
         att._cantHurt = undefined;
         say(game, 'sketched', { who: game.who(att), move: DB.moves[id2].name });
       }
+    } else if (m.id === 'torment') {
+      ok = !(def.tormentT > 0);
+      if (ok) {
+        def.tormentT = 6;
+        say(game, 'tormented', { who: game.who(def) });
+      }
+    } else if (m.id === 'block') {
+      ok = true;
+      def.trapT = Math.max(def.trapT || 0, 8);
+      say(game, 'blocked', { who: game.who(def) });
+    } else if (m.id === 'sweetscent') {
+      ok = true;
+      def.decoys = 0;
+      def.minT = 0;
+      def.scentT = 4;
+      say(game, 'scented', { who: game.who(def) });
+    } else if (m.id === 'entrainment' || m.id === 'simplebeam') {
+      const to = m.id === 'simplebeam' ? 'simple' : att.ability;
+      ok = def.ability !== to && !UNSUPPRESSED.includes(def.ability) && !UNSUPPRESSED.includes(to) && def.ability !== 'truant';
+      if (ok) {
+        def.ability = to;
+        say(game, m.id === 'simplebeam' ? 'simpleBeamed' : 'entrained', { who: game.who(def) });
+      }
+    } else if (m.id === 'heartswap') {
+      ok = true;
+      [att.boosts, def.boosts] = [def.boosts, att.boosts];
+      say(game, 'powerSwapped', { who: game.who(att), foe: game.who(def) });
+    } else if (m.id === 'forestscurse') {
+      ok = !def.types.includes('Grass');
+      if (ok) {
+        def.addType = 'Grass';
+        say(game, 'grassAdded', { who: game.who(def) });
+      }
     } else if (m.id === 'attract') {
       ok = !(def.loveT > 0) && !ab(def, 'oblivious');
       if (ok) {
@@ -1880,6 +1945,8 @@ export function onMoveUsed(game, c, id) {
     const r = Math.random();
     c.presentPower = r < 0.4 ? 40 : r < 0.7 ? 80 : r < 0.8 ? 120 : 0; // 0 = it heals the target
   }
+  if (id === 'shockwave' || id === 'falsesurrender') c.lockOnT = Math.max(c.lockOnT || 0, 1); // can't be dodged
+  if (id === 'defensecurl') c.curled = true;
   if (id === 'uproar') {
     game.uproarUntil = (game.fightTime || 0) + 4;
     for (const f of game.fighters) if (f.alive && f.status?.id === 'slp') cureStatus(game, f);
@@ -1942,7 +2009,7 @@ export function onMoveUsed(game, c, id) {
     }
     if (c.lock) c.cd[id] = 0.9;
   }
-  if (m.selfSwitch) game.after(0.45, () => game.uturn?.(c), null);
+  if (m.selfSwitch && id !== 'revivalblessing') game.after(0.45, () => game.uturn?.(c), null);
   // Stance Change: attacking turns Aegislash into Blade Forme.
   if (ab(c, 'stancechange') && m.category !== 'Status') {
     if (!(c.bladeT > 0)) formChange(game, c, true);
@@ -2087,6 +2154,82 @@ export function selfMove(game, c, cast) {
   if (m.id === 'endure') {
     c.endureT = 0.8;
     return say(game, 'protectLog', { who: game.who(c) });
+  }
+  if (m.id === 'imprison') {
+    c.imprisonT = 10;
+    return say(game, 'imprisoned', { who: game.who(c) });
+  }
+  if (m.id === 'recycle') {
+    if (!c.item || !c.itemSpent) return float(game, c, t('failed'), '#c8c8c8');
+    c.itemSpent = false;
+    return say(game, 'recycled', { who: game.who(c), item: c.itemLabel() });
+  }
+  if (m.id === 'afteryou') {
+    const mate = allies(game, c).find((o) => !o.commanding);
+    if (!mate) return float(game, c, t('failed'), '#c8c8c8');
+    for (const k of Object.keys(mate.cd)) mate.cd[k] = Math.max(0, mate.cd[k] - 1.5);
+    mate.castGap = 0;
+    return say(game, 'afterYou', { who: game.who(c) });
+  }
+  if (m.id === 'acupressure') {
+    const opts = ['atk', 'def', 'spa', 'spd', 'spe'].filter((k) => stageOf(c, k) < 6);
+    if (!opts.length) return float(game, c, t('failed'), '#c8c8c8');
+    return boost(game, c, { [opts[Math.floor(Math.random() * opts.length)]]: 2 }, c);
+  }
+  if (m.id === 'takeheart') {
+    if (c.status) cureStatus(game, c);
+    return boost(game, c, { spa: 1, spd: 1 }, c);
+  }
+  if (m.id === 'magneticflux') {
+    const geared = [c, ...allies(game, c)].filter((o) => ab(o, 'plus') || ab(o, 'minus'));
+    if (!geared.length) return float(game, c, t('failed'), '#c8c8c8');
+    for (const f of geared) boost(game, f, { def: 1, spd: 1 }, c);
+    return;
+  }
+  if (m.id === 'lunarblessing') {
+    for (const f of [c, ...allies(game, c)]) {
+      healText(game, f, f.heal(f.maxHp * 0.25));
+      if (f.status) cureStatus(game, f);
+    }
+    return;
+  }
+  if (m.id === 'chillyreception') return setWeather(game, 'snowscape', c);
+  if (m.id === 'clangoroussoul') {
+    if (c.hp <= c.maxHp / 3) return float(game, c, t('failed'), '#c8c8c8');
+    const cost = Math.floor(c.maxHp / 3);
+    c.hp -= cost;
+    game.addEffect(new FloatText(String(cost), c.x + 6, c.y - 18, '#f8a858'));
+    return boost(game, c, { atk: 1, def: 1, spa: 1, spd: 1, spe: 1 }, c);
+  }
+  if (m.id === 'revivalblessing') {
+    // Brings a fainted teammate back (Trio).
+    const dead = (game.parties?.[c.slot]?.members || []).find((o) => o !== c && o.ko);
+    if (!dead) return float(game, c, t('failed'), '#c8c8c8');
+    dead.ko = false;
+    dead.koT = 0;
+    dead.hp = Math.round(dead.maxHp / 2);
+    dead.status = null;
+    dead.boosts = {};
+    dead.perishT = 0;
+    dead.sprite.play('Idle', { loop: true, restart: true });
+    return say(game, 'blessedRevive', { who: game.who(dead) });
+  }
+  if (m.id === 'courtchange') {
+    game.sides ||= [{}, {}];
+    [game.sides[0], game.sides[1]] = [game.sides[1], game.sides[0]];
+    for (const o of game.objects) if (o.hazard && !o.dead && o.owner) o.owner = game.fighters.find((f) => f.team !== o.owner.team) || o.owner;
+    return say(game, 'courtChanged', { who: game.who(c) });
+  }
+  if (m.id === 'fairylock') {
+    game.fairyLockUntil = (game.fightTime || 0) + 5;
+    return say(game, 'fairyLocked');
+  }
+  if (m.id === 'teatime') {
+    for (const f of game.fighters) if (f.alive && f.item && !f.itemSpent && f.mods?.sitrus) {
+      const h = f.heal(Math.round(f.maxHp * f.mods.sitrus * (ab(f, 'ripen') ? 2 : 1)));
+      f.useItem(t('sitrus', { who: game.who(f), item: f.itemLabel(), n: Math.round(h) }));
+    }
+    return say(game, 'teaTime');
   }
   if (m.id === 'doubleteam') {
     c.decoys = 2;
