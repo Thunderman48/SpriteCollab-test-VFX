@@ -13582,5 +13582,42 @@
     "flags": [
       "bullet"
     ]
+  },
+  "surgingstrikes": {
+    "id": "surgingstrikes",
+    "name": "Surging Strikes",
+    "type": "Water",
+    "category": "Physical",
+    "power": 25,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "Always results in a critical hit. Hits 3 times.",
+    "willCrit": true,
+    "multihit": 3,
+    "flags": [
+      "contact",
+      "punch"
+    ]
+  },
+  "bloodmoon": {
+    "id": "bloodmoon",
+    "name": "Blood Moon",
+    "type": "Normal",
+    "category": "Special",
+    "power": 140,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "Cannot be selected the turn after it's used.",
+    "flags": [
+      "cantusetwice"
+    ]
   }
 }

@@ -1115,6 +1115,51 @@ Artists for the files used here (from each folder's `credits.txt`, names from `c
 | Jellicent (#0593) | G〜 | mucrush, Emmuffin, Soulja |
 | Stunfisk (#0618) | Emmuffin | mucrush, Emboarger, G〜 |
 | Aromatisse (#0683) | baronessfaron, stressparticles | baronessfaron |
+| Slowbro-Mega (#0080/0002) | Soulja, Emmuffin | Emmuffin, Soulja |
+| Sharpedo-Mega (#0319/0001) | baronessfaron | Emmuffin, Soulja |
+| Scrafty-Mega (#0560/0001) | pi3.14, Soulja, Emmuffin | Emmuffin |
+| Hawlucha-Mega (#0701/0001) | Emmuffin, Soulja | Deeshura |
+| Sceptile-Mega (#0254/0001) | Emmuffin | 0palite, Soulja |
+| Chimecho-Mega (#0358/0001) | Emmuffin | Deeshura |
+| Eternatus-Eternamax (#0890/0001) | JFain, G〜 | G〜 |
+| Urshifu-Rapid-Strike (#0892/0001) | baronessfaron | Emmuffin, Top_Kec |
+| Ursaluna-Bloodmoon (#0901/0001) | Soulja | Top_Kec |
+| Ogerpon-Wellspring (#1017/0001) | baronessfaron | baronessfaron |
+| Ogerpon-Hearthflame (#1017/0002) | baronessfaron | baronessfaron |
+| Ogerpon-Cornerstone (#1017/0003) | baronessfaron | baronessfaron |
+| Rattata-Alola (#0019/0001) | NeroIntruder | Emmuffin |
+| Sandshrew-Alola (#0027/0001) | Top_Kec, baronessfaron | Emmuffin, baronessfaron |
+| Vulpix-Alola (#0037/0001) | NeroIntruder, baronessfaron | NeroIntruder, baronessfaron |
+| Diglett-Alola (#0050/0001) | Emboarger | NeroIntruder, Emboarger |
+| Meowth-Alola (#0052/0001) | ShyStarryRain | baronessfaron, PhillipsYoung |
+| Geodude-Alola (#0074/0001) | NeroIntruder | NeroIntruder |
+| Graveler-Alola (#0075/0001) | NeroIntruder | NeroIntruder |
+| Grimer-Alola (#0088/0001) | Emboarger | NeroIntruder |
+| Zigzagoon-Galar (#0263/0001) | JFain, Uni | DasK, Miju |
+| Darumaka-Galar (#0554/0001) | Uni | Emmuffin |
+| Ponyta-Galar (#0077/0001) | Jhony-Rex, ◥θ┴θ◤, baronessfaron | EzerArt, ◥θ┴θ◤, baronessfaron |
+| Slowpoke-Galar (#0079/0001) | FissionCube | Discord user 413387711152390145, Emmuffin |
+| Growlithe-Hisui (#0058/0001) | baronessfaron | Emmuffin, baronessfaron |
+| Voltorb-Hisui (#0100/0001) | Axcel | Emmuffin |
+| Zorua-Hisui (#0570/0001) | Ichor | Emboarger, baronessfaron |
+| Sliggoo-Hisui (#0705/0001) | Emmuffin | Emmuffin |
+| Silvally-Fighting (#0773/0001) | Top_Kec, Emboarger | Caitemis, Emmuffin |
+| Silvally-Flying (#0773/0002) | Top_Kec | Caitemis, Emmuffin |
+| Silvally-Poison (#0773/0003) | Top_Kec | Caitemis, Emmuffin |
+| Silvally-Ground (#0773/0004) | Top_Kec | Caitemis, Emmuffin |
+| Silvally-Rock (#0773/0005) | Top_Kec | Caitemis, Emmuffin |
+| Silvally-Bug (#0773/0006) | Top_Kec | Caitemis, Emmuffin |
+| Silvally-Ghost (#0773/0007) | Top_Kec | Caitemis, Emmuffin |
+| Silvally-Steel (#0773/0008) | Top_Kec | Caitemis, Emmuffin |
+| Silvally-Fire (#0773/0009) | Top_Kec | Caitemis, Emmuffin |
+| Silvally-Water (#0773/0010) | Top_Kec | Caitemis, Emmuffin |
+| Silvally-Grass (#0773/0011) | Top_Kec | Caitemis, Emmuffin |
+| Silvally-Electric (#0773/0012) | Top_Kec | Caitemis, Emmuffin |
+| Silvally-Psychic (#0773/0013) | Top_Kec | Caitemis, Emmuffin |
+| Silvally-Ice (#0773/0014) | Top_Kec | Caitemis, Emmuffin |
+| Silvally-Dragon (#0773/0015) | Top_Kec | Caitemis, Emmuffin |
+| Silvally-Dark (#0773/0016) | Top_Kec | Caitemis, Emmuffin |
+| Silvally-Fairy (#0773/0017) | Top_Kec | Caitemis, Emmuffin |
 
 ## Move effects (VFX) — [PMDCollab/RawAsset](https://github.com/PMDCollab/RawAsset)
 

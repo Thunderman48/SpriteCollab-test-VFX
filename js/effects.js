@@ -47,6 +47,8 @@ export function moveType(f, m) {
   if (m.id === 'terablast') return f.types[0];
   if (m.id === 'hiddenpower') return hiddenPowerType(f);
   if (m.id === 'judgment') return f.types[0]; // Arceus: its plate's type
+  if (m.id === 'multiattack' && /^silvally./.test(f.data?.key || '')) return f.types[0]; // Silvally: its Memory's type
+  if (m.id === 'ivycudgel') return { ogerponwellspring: 'Water', ogerponhearthflame: 'Fire', ogerponcornerstone: 'Rock' }[f.data?.key] || 'Grass'; // Ogerpon's mask
   if (m.id === 'technoblast') return { genesectdouse: 'Water', genesectshock: 'Electric', genesectburn: 'Fire', genesectchill: 'Ice' }[f.data?.key] || 'Normal'; // Genesect's Drive
   if (m.id === 'terrainpulse') return { electric: 'Electric', grassy: 'Grass', misty: 'Fairy', psychic: 'Psychic' }[f.game?.terrain?.id] || 'Normal'; // Tera Blast: the user's (Tera) type
   if (m.id === 'revelationdance') return f.types[0];
@@ -991,7 +993,7 @@ export function wantsMove(game, f, id, foe) {
   }
   // Damaging: never waste a move the target is immune to (or absorbs).
   const type = moveType(f, m);
-  const scrappy = ab(f, 'scrappy') && (type === 'Normal' || type === 'Fighting');
+  const scrappy = (ab(f, 'scrappy') || ab(f, 'mindseye')) && (type === 'Normal' || type === 'Fighting');
   const arrows = id === 'thousandarrows';
   if (effectiveness(type, scrappy || arrows ? foe.types.filter((x) => x !== (arrows ? 'Flying' : 'Ghost')) : foe.types) === 0) return false;
   if (!breaks(f) && immuneAbility(foe, type) && id !== 'thousandarrows') return false;
@@ -1246,7 +1248,7 @@ function preHitInner(game, att, def, cast) {
     return true;
   }
   if (m.category === 'Physical' && ab(att, 'hustle') && Math.random() < 0.2) return miss(game, att, def);
-  const sharpEyed = ab(att, 'keeneye') || ab(att, 'illuminate') || ab(att, 'compoundeyes') || victoryStar(game, att);
+  const sharpEyed = ab(att, 'keeneye') || ab(att, 'mindseye') || ab(att, 'illuminate') || ab(att, 'compoundeyes') || victoryStar(game, att);
   if (m.category !== 'Status' && !noGuard(att, def) && !sharpEyed) {
     if (defAb(att, def, 'snowcloak') && weatherNow(game) === 'snowscape' && Math.random() < 0.2) return miss(game, att, def);
     if (defAb(att, def, 'telepathy') && Math.random() < 0.1) return miss(game, att, def);
@@ -1336,7 +1338,7 @@ export function damageMods(game, att, def, cast) {
     power = r >= 4 ? 150 : r >= 3 ? 120 : r >= 2 ? 80 : r >= 1 ? 60 : 40;
   }
   // Type match after Scrappy (Normal / Fighting moves hit Ghosts) / Thousand Arrows (hits flying foes).
-  const scrappy = (ab(att, 'scrappy') && (type === 'Normal' || type === 'Fighting') && def.types.includes('Ghost')) || (m.id === 'thousandarrows' && def.types.includes('Flying'));
+  const scrappy = ((ab(att, 'scrappy') || ab(att, 'mindseye')) && (type === 'Normal' || type === 'Fighting') && def.types.includes('Ghost')) || (m.id === 'thousandarrows' && def.types.includes('Flying'));
   const typeless = m.id === 'struggle'; // Struggle has no type: it hits everything for neutral damage
   const eff = typeless ? 1 : effectiveness(type, scrappy ? def.types.filter((x) => x !== 'Ghost' && !(m.id === 'thousandarrows' && x === 'Flying')) : def.types);
   if (m.id === 'lastrespects') power = 50 + 50 * (game.parties?.[att.slot]?.members.filter((o) => o !== att && o.ko).length || 0);

@@ -1474,5 +1474,10 @@
     "ko": "재앙의그릇",
     "desc": "Every other Pokémon's special moves deal ×0.75.",
     "descKo": "다른 모든 포켓몬의 특수 기술 위력이 0.75배."
+  },
+  "mindseye": {
+    "ko": "마음의눈",
+    "desc": "Its Normal and Fighting moves hit Ghost types, and its attacks ignore evasion.",
+    "descKo": "노말·격투 기술이 고스트 타입에게 맞고, 공격이 회피를 무시한다."
   }
 }

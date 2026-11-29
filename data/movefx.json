@@ -19906,6 +19906,63 @@
         "desc": "Heats its beak during a long wind-up — anyone who touches it meanwhile is burned — then strikes.",
         "descKo": "긴 준비 동안 부리를 달군다 — 그동안 접촉한 상대는 화상 — 그리고 내리찍는다."
       }
+    },
+    "surgingstrikes": {
+      "behavior": "melee",
+      "style": "combo",
+      "anim": "Attack",
+      "range": 74,
+      "lunge": 44,
+      "hits": 3,
+      "perHit": true,
+      "hitGap": 0.1,
+      "hit": {
+        "fx": "Aqua_Tail_Splash.None",
+        "fps": 24,
+        "scale": 1.3
+      },
+      "hit2": {
+        "fx": "Hit_Super_Effective.None",
+        "fps": 20,
+        "scale": 1.0
+      },
+      "shake": 4,
+      "extra": {
+        "desc": "Three flowing water strikes — every one a critical hit.",
+        "descKo": "흐르는 물처럼 세 번 친다 — 모두 급소에 맞는다."
+      }
+    },
+    "bloodmoon": {
+      "behavior": "beam",
+      "anim": "SpAttack",
+      "chargeAnim": "Charge",
+      "range": 380,
+      "charge": {
+        "fx": "Moonlight_Moon.None",
+        "fps": 20,
+        "scale": 1.6,
+        "time": 0.4,
+        "at": "front"
+      },
+      "beam": {
+        "set": "Beam/Beam_Pink",
+        "length": 380,
+        "width": 2.2,
+        "time": 0.7,
+        "frameDriven": true
+      },
+      "hit": {
+        "fx": "Explosion.None",
+        "fps": 30,
+        "scale": 1.3
+      },
+      "tint": "rgba(200,0,30,0.3)",
+      "shake": 8,
+      "extra": {
+        "cdMul": 1.6,
+        "desc": "A deluge of blood-red moonlight. It needs a long rest before it can fire again.",
+        "descKo": "핏빛 달빛을 쏟아붓는다. 다시 쓰려면 오래 쉬어야 한다."
+      }
     }
   },
   "status": {
