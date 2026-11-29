@@ -6931,14 +6931,15 @@
         "dirRows": true
       },
       "hit": {
-        "fx": "Slash_Blue_RSE.None",
+        "fx": "Slash_RSE.None",
         "fps": 24,
-        "scale": 1.6
+        "scale": 1.5,
+        "tint": "#f0e0a0"
       },
       "hit2": {
-        "fx": "Aqua_Tail_Splash.None",
-        "fps": 24,
-        "scale": 1.2
+        "fx": "Mega_Background_Light_Blue.None",
+        "fps": 20,
+        "scale": 0.6
       },
       "shake": 3,
       "extra": {
@@ -10524,7 +10525,7 @@
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
         "scale": 1.4,
-        "tint": "#f8d830",
+        "tint": "#f8f8a0",
         "tintAmt": 0.7
       },
       "extra": {
@@ -10532,9 +10533,9 @@
         "descKo": "모든 전기를 담아 돌진한다. 사용 후 전기 타입이 사라진다."
       },
       "hit2": {
-        "fx": "Spark.None",
-        "fps": 20,
-        "scale": 1.6
+        "fx": "Charge_Beam_Particle.None",
+        "fps": 16,
+        "scale": 2.0
       }
     },
     "heatcrash": {
@@ -13019,9 +13020,10 @@
         "scale": 1.4
       },
       "hit": {
-        "fx": "Fire_Fang_Hit.None",
+        "fx": "Punishment_Whip.None",
         "fps": 24,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#f87830"
       },
       "hit2": {
         "fx": "Ember.None",
@@ -20214,10 +20216,10 @@
       },
       "shake": 6,
       "hit2": {
-        "fx": "Needle_Arm_Hit.None",
-        "fps": 16,
-        "scale": 1.3,
-        "tint": "#8ab028"
+        "fx": "Rock_Smash_Front.None",
+        "fps": 20,
+        "scale": 1.4,
+        "tint": "#b0c830"
       }
     },
     "stormthrow": {
