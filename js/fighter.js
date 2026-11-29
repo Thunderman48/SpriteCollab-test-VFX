@@ -193,6 +193,7 @@ export class Fighter {
     if (k === 'spe' && ab(this, 'slushrush') && w === 'snowscape') v *= 2;
     if (k === 'spe' && ab(this, 'surgesurfer') && terrainNow(this.game) === 'electric') v *= 2; // Surge Surfer
     if (k === 'atk' && ab(this, 'gorillatactics')) v *= 1.5; // Gorilla Tactics
+    if (ab(this, 'schooling') && this.hp >= this.maxHp / 4) v *= 1.6; // Schooling: a whole school of fish
     if (k === 'def' && ab(this, 'furcoat')) v *= 2; // Fur Coat
     if (k === 'def' && ab(this, 'grasspelt') && terrainNow(this.game) === 'grassy') v *= 1.5;
     if (k === 'spa' && ab(this, 'minus') && this.game.fighters?.some((o) => o !== this && !o.ko && o.team === this.team)) v *= 1.5;

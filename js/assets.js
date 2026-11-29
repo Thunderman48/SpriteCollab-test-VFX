@@ -117,15 +117,10 @@ export async function loadFighterArt(entry, manifest) {
   for (const [k, a] of Object.entries(animData.anims)) if (!have.has(a.file)) delete animData.anims[k];
   const files = [...new Set(Object.values(animData.anims).map((a) => a.file))];
   const load = (list) => Promise.all(list.map(async (file) => (sheets[file] = await loadImage(`assets/sprites/${id}/${file}-Anim.png`))));
-  // Only Idle at start (for the select screen); the rest when the Pokémon is picked.
-  await load(files.filter((f) => f === 'Idle'));
+  // Sheets load on first use (any SpriteAnimator of this Pokémon asks for them, see sprite.js), so a
+  // 1000+ Pokémon roster starts fast. Portraits are plain URLs: <img> tags fetch them when shown.
   const portraits = {};
-  await Promise.all(
-    (manifest.portraits[id] || []).map(async (p) => {
-      portraits[p] = `assets/portraits/${id}/${p}.png`;
-      await loadImage(portraits[p]);
-    }),
-  );
+  for (const p of manifest.portraits[id] || []) portraits[p] = `assets/portraits/${id}/${p}.png`;
   const art = { animData, sheets, portraits, full: false };
   art.loadRest = () => {
     art.pending ||= load(files.filter((f) => !sheets[f])).then(() => (art.full = true));

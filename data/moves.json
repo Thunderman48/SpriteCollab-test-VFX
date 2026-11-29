@@ -13536,5 +13536,51 @@
     "flags": [
       "sound"
     ]
+  },
+  "burningbulwark": {
+    "id": "burningbulwark",
+    "name": "Burning Bulwark",
+    "type": "Fire",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 10,
+    "priority": 4,
+    "target": "self",
+    "cooldown": 15,
+    "shortDesc": "Protects from damaging attacks. Contact: burn.",
+    "volatile": "burningbulwark"
+  },
+  "thunderclap": {
+    "id": "thunderclap",
+    "name": "Thunderclap",
+    "type": "Electric",
+    "category": "Special",
+    "power": 70,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 1,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "Usually goes first. Fails if target is not attacking."
+  },
+  "beakblast": {
+    "id": "beakblast",
+    "name": "Beak Blast",
+    "type": "Flying",
+    "category": "Physical",
+    "power": 100,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 15,
+    "priority": -3,
+    "target": "normal",
+    "cooldown": 3,
+    "shortDesc": "Burns on contact with the user before it moves.",
+    "flags": [
+      "bullet"
+    ]
   }
 }

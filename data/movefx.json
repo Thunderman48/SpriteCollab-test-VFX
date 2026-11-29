@@ -19838,6 +19838,74 @@
         "desc": "Sound: tells a secret. The target loses focus: Sp. Atk −1.",
         "descKo": "소리 기술: 비밀 이야기를 해서 상대의 특수공격 −1."
       }
+    },
+    "burningbulwark": {
+      "behavior": "self",
+      "anim": "Charge",
+      "range": 9999,
+      "time": 0.25,
+      "over": {
+        "fx": "Fire_Spin_Front.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "extra": {
+        "desc": "A fiery shield (priority): blocks every attack for 0.8 s and burns anyone who touches it.",
+        "descKo": "불꽃의 방패 (우선도): 0.8초 동안 모든 공격을 막고 접촉한 상대를 화상으로 만든다."
+      }
+    },
+    "thunderclap": {
+      "behavior": "beam",
+      "anim": "SpAttack",
+      "range": 300,
+      "beam": {
+        "set": "Beam/Lightning",
+        "length": 300,
+        "width": 1.4,
+        "time": 0.3,
+        "fps": 30,
+        "tile": true,
+        "growTime": 0.02
+      },
+      "hit": {
+        "fx": "Discharge_Hit.None",
+        "fps": 30,
+        "scale": 1.6
+      },
+      "shake": 5,
+      "extra": {
+        "desc": "Only while the target is winding up an attack: strikes first with a thunderclap.",
+        "descKo": "상대가 공격을 준비하는 동안에만: 먼저 천둥을 내리친다."
+      }
+    },
+    "beakblast": {
+      "behavior": "melee",
+      "style": "basic",
+      "anim": "Attack",
+      "chargeAnim": "Charge",
+      "range": 80,
+      "lunge": 50,
+      "focus": 0.9,
+      "charge": {
+        "fx": "Fire_Spin_Front.None",
+        "fps": 20,
+        "scale": 1.0
+      },
+      "hit": {
+        "fx": "Explosion.None",
+        "fps": 30,
+        "scale": 1.2
+      },
+      "hit2": {
+        "fx": "Hit_Super_Effective.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "shake": 7,
+      "extra": {
+        "desc": "Heats its beak during a long wind-up — anyone who touches it meanwhile is burned — then strikes.",
+        "descKo": "긴 준비 동안 부리를 달군다 — 그동안 접촉한 상대는 화상 — 그리고 내리찍는다."
+      }
     }
   },
   "status": {

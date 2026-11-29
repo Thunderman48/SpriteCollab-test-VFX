@@ -27,7 +27,7 @@ let hitMove = null;
 export const setHitMove = (m) => {
   hitMove = m;
 };
-const breaks = (att) => ab(att, 'moldbreaker') || ab(att, 'turboblaze') || ab(att, 'teravolt') || !!hitMove?.ignoreAbility;
+const breaks = (att) => (ab(att, 'myceliummight') && hitMove?.category === 'Status') || ab(att, 'moldbreaker') || ab(att, 'turboblaze') || ab(att, 'teravolt') || !!hitMove?.ignoreAbility;
 const HP_TYPES = ['Fighting', 'Flying', 'Poison', 'Ground', 'Rock', 'Bug', 'Ghost', 'Steel', 'Fire', 'Water', 'Grass', 'Electric', 'Psychic', 'Ice', 'Dragon', 'Dark'];
 /** Hidden Power: a type of its own, fixed for each species. */
 export const hiddenPowerType = (f) => HP_TYPES[[...(f.data?.key || '')].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7) % HP_TYPES.length];
@@ -35,7 +35,7 @@ const STOMPS = ['steamroller', 'stomp', 'bodyslam', 'heavyslam', 'heatcrash', 'd
 const AREA = ['burst', 'targetArea', 'delayed'];
 const PLEDGES = ['grasspledge', 'waterpledge', 'firepledge'];
 const PLEDGE_FIELD = { 'firepledge+grasspledge': ['seaoffire', 'foe', 'seaOfFire'], 'firepledge+waterpledge': ['rainbow', 'own', 'rainbow'], 'grasspledge+waterpledge': ['swamp', 'foe', 'swamp'] };
-const PROTECTS = ['protect', 'detect', 'spikyshield', 'kingsshield', 'banefulbunker', 'obstruct', 'silktrap'];
+const PROTECTS = ['burningbulwark', 'protect', 'detect', 'spikyshield', 'kingsshield', 'banefulbunker', 'obstruct', 'silktrap'];
 /** The defender's ability, unless the attacker ignores it. */
 const defAb = (att, def, id) => !breaks(att) && ab(def, id);
 /** A move's type for this user (Pixilate turns Normal moves into Fairy moves). */
@@ -1001,6 +1001,7 @@ export function wantsMove(game, f, id, foe) {
   if (id === 'steelbeam') return f.hp > f.maxHp * 0.55 || foe.hp < foe.maxHp * 0.3;
   if (id === 'synchronoise') return foe.types.some((x) => f.types.includes(x));
   if (id === 'wakeupslap') return foe.status?.id === 'slp' || Math.random() < 0.5;
+  if (id === 'thunderclap') return !!foe.cast && !foe.cast.released;
   if (id === 'upperhand') return !!foe.cast && !foe.cast.released;
   if (OHKO.includes(id)) return !(ab(foe, 'sturdy') && !breaks(f)) && !(id === 'sheercold' && foe.types.includes('Ice'));
   if (id === 'fakeout' || id === 'firstimpression') return (game.fightTime || 0) - (f.enteredAt || 0) < 4;
@@ -1097,7 +1098,7 @@ export function stanceAnswer(game, def, att, m, dmg) {
 // Abilities that make a Pokémon immune to a type (and what they do when hit by it).
 const IMMUNE = {
   waterabsorb: 'Water', flashfire: 'Fire', lightningrod: 'Electric', voltabsorb: 'Electric', sapsipper: 'Grass', levitate: 'Ground',
-  motordrive: 'Electric', dryskin: 'Water', stormdrain: 'Water', wellbakedbody: 'Fire', eelevate: 'Ground',
+  motordrive: 'Electric', dryskin: 'Water', stormdrain: 'Water', wellbakedbody: 'Fire', eelevate: 'Ground', eartheater: 'Ground',
 };
 const immuneAbility = (f, type) => IMMUNE[f?.ability] === type;
 
@@ -1131,6 +1132,7 @@ function preHitInner(game, att, def, cast) {
         if (def.protectKind === 'obstruct') boost(game, att, { def: -2 }, def);
         if (def.protectKind === 'silktrap') boost(game, att, { spe: -1 }, def);
         if (def.protectKind === 'banefulbunker') inflict(game, att, 'psn', def);
+        if (def.protectKind === 'burningbulwark') inflict(game, att, 'brn', def);
       }
       return true;
     }
@@ -1195,7 +1197,7 @@ function preHitInner(game, att, def, cast) {
       float(game, def, t('failed'), '#c8c8c8');
       return true;
     }
-    if (m.id === 'upperhand' && !(def.cast && !def.cast.released)) {
+    if ((m.id === 'upperhand' || m.id === 'thunderclap') && !(def.cast && !def.cast.released)) {
       float(game, def, t('failed'), '#c8c8c8');
       return true;
     }
@@ -1233,7 +1235,7 @@ function preHitInner(game, att, def, cast) {
   }
   if (m.category !== 'Status' && !breaks(att) && immuneAbility(def, moveType(att, m)) && m.id !== 'thousandarrows') {
     ability(game, def);
-    if (ab(def, 'waterabsorb') || ab(def, 'voltabsorb')) def.heal(def.maxHp * 0.25);
+    if (ab(def, 'waterabsorb') || ab(def, 'voltabsorb') || ab(def, 'eartheater')) def.heal(def.maxHp * 0.25);
     if (ab(def, 'flashfire') && !def.flashFire) def.flashFire = true;
     if (ab(def, 'lightningrod') || ab(def, 'stormdrain')) boost(game, def, { spa: 1 }, def);
     if (ab(def, 'sapsipper')) boost(game, def, { atk: 1 }, def);
@@ -1324,6 +1326,8 @@ export function damageMods(game, att, def, cast) {
   if ((m.id === 'hex' || m.id === 'infernalparade') && (def.status || ab(def, 'comatose'))) power *= 2;
   if (type !== m.type && m.type === 'Normal' && ab(att, 'galvanize')) mul *= 1.2;
   if (ab(att, 'normalize')) mul *= 1.2;
+  if (allies(game, att).some((o) => ab(o, 'powerspot'))) mul *= 1.3; // Power Spot
+  if (m.category === 'Special' && game.fighters.some((o) => o.alive && o !== att && ab(o, 'vesselofruin'))) mul *= 0.75; // Vessel of Ruin
   if (m.id === 'ragefist') power = Math.min(350, 50 + 50 * (att.timesHit || 0));
   // Gyro Ball: stronger the slower the user is. Electro Ball: stronger the faster it is.
   if (m.id === 'gyroball') power = Math.max(1, Math.min(150, Math.floor((25 * def.statVal('spe')) / att.statVal('spe')) + 1));
@@ -1679,6 +1683,13 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
       boost(game, def, { atk: 1 }, def);
     }
     // Emergency Exit: dropping below half HP, it flees (Trio switches it out).
+    if (ab(def, 'wimpout') && def.alive && def.hp < def.maxHp / 2 && def.hp + dmg >= def.maxHp / 2) {
+      ability(game, def);
+      if ((game.mode?.party || 1) > 1 && (game.benchOf?.(def.slot) || []).length) game.after(0.2, () => game.uturn?.(def), null);
+      else boost(game, def, { spe: 2 }, def);
+    }
+    // Beak Blast: touching the heated beak while it charges burns.
+    if (m.flags?.includes('contact') && def.cast?.id === 'beakblast' && !def.cast.released && att.alive && att !== def) inflict(game, att, 'brn', def);
     if (ab(def, 'emergencyexit') && def.alive && def.hp < def.maxHp / 2 && def.hp + dmg >= def.maxHp / 2) {
       ability(game, def);
       game.after(0.2, () => game.uturn?.(def), null);
@@ -2687,6 +2698,10 @@ export function onKnockOut(game, killer, move = null, victim = null) {
   if (ab(killer, 'grimneigh')) {
     ability(game, killer);
     boost(game, killer, { spa: 1 }, killer);
+  }
+  if (victim && ab(victim, 'innardsout') && killer?.alive && killer !== victim && victim.lastHurtDmg > 0) {
+    ability(game, victim);
+    game.recoil(killer, Math.round(victim.lastHurtDmg), 'innards', false);
   }
   if (ab(killer, 'beastboost') || ab(killer, 'eelevate')) {
     // Beast Boost: raises its highest stat.

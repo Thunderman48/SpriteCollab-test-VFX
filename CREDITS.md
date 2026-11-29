@@ -1065,6 +1065,56 @@ Artists for the files used here (from each folder's `credits.txt`, names from `c
 | Vanillish (#0583) | JFain | mucrush, Precascer, Emboarger, Emmuffin |
 | Karrablast (#0588) | Pink_no_tori, Pokejavi. | mucrush |
 | Ferroseed (#0597) | G〜, Emmuffin | mucrush, Fearless-Quit, G〜 |
+| Klink (#0599) | baronessfaron, stressparticles | mucrush, Emmuffin |
+| Klang (#0600) | baronessfaron | mucrush, Emmuffin |
+| Elgyem (#0605) | Limomon, Soulja | mucrush, Noo, Soulja |
+| Bunnelby (#0659) | pi3.14, baronessfaron | baronessfaron |
+| Pancham (#0674) | baronessfaron | Emmuffin |
+| Furfrou (#0676) | baronessfaron | Aviivix, deltaflare, ◥θ┴θ◤, NeonCityRain |
+| Honedge (#0679) | JFain, G〜, Emmuffin | namu, Caitemis, G〜, Emmuffin |
+| Doublade (#0680) | Emmuffin | baronessfaron |
+| Spritzee (#0682) | baronessfaron | baronessfaron, Caitemis |
+| Swirlix (#0684) | baronessfaron, mixy:3 | baronessfaron, mixy:3 |
+| Slurpuff (#0685) | mixy:3 | baronessfaron, mixy:3 |
+| Binacle (#0688) | Soulja | baronessfaron |
+| Helioptile (#0694) | Emmuffin, Leif | Noo |
+| Tyrunt (#0696) | NeroIntruder, baronessfaron, Tainted#3886 | NeroIntruder |
+| Amaura (#0698) | Emmuffin | Emmuffin |
+| Pumpkaboo (#0710) | baronessfaron | baronessfaron, G〜 |
+| Wishiwashi (#0746) | baronessfaron | chime |
+| Morelull (#0755) | baronessfaron | Emmuffin |
+| Stufful (#0759) | JFain | baronessfaron, G〜 |
+| Wimpod (#0767) | Soulja | Aviivix, Emboarger, Soulja |
+| Pyukumuku (#0771) | G〜, Soulja | Emmuffin, Soulja |
+| Type: Null (#0772) | Top_Kec | 0palite, Caitemis, baronessfaron |
+| Poipole (#0803) | Emboarger | XxWindpawxX, Emboarger |
+| Meltan (#0808) | FlowerSnek | Discord user 589906152708505648, dede6giu, dariosparks, G〜 |
+| Blipbug (#0824) | Soulja | Emmuffin |
+| Dottler (#0825) | Soulja | Emmuffin |
+| Nickit (#0827) | Top_Kec | Ddragon, Waffluffe, EzerArt, Top_Kec |
+| Gossifleur (#0829) | baronessfaron | Emmuffin, baronessfaron |
+| Wooloo (#0831) | Emmuffin, JFain | Emmuffin |
+| Yamper (#0835) | RelicCipher, baronessfaron, Emmuffin | RelicCipher |
+| Sizzlipede (#0850) | Soulja | Emmuffin |
+| Clobbopus (#0852) | Emmuffin, Uni | Emboarger, Emmuffin |
+| Nincada (#0290) | CHUNSOFT | CHUNSOFT, Caitemis |
+| Silcoon (#0266) | CHUNSOFT | CHUNSOFT, FlowerSnek |
+| Cascoon (#0268) | CHUNSOFT | CHUNSOFT |
+| Copperajah (#0879) | nataniel-sama, Emmuffin | EzerArt, Emboarger |
+| Stonjourner (#0874) | baronessfaron, Emmuffin | Emmuffin |
+| Orthworm (#0968) | Soulja, DavKriz, baronessfaron | TawnySoup, Soulja |
+| Tarountula (#0917) | G〜 | Emmuffin |
+| Toedscool (#0948) | pi3.14, Gelius | Okami |
+| Iron Treads (#0990) | G〜 | TawnySoup, Cocosquid. |
+| Ting-Lu (#1003) | G〜 | Emmuffin |
+| Gouging Fire (#1020) | G〜 | G〜 |
+| Raging Bolt (#1021) | Michael12, pi3.14, Caitemis | Emmuffin |
+| Toucannon (#0733) | G〜 | G〜 |
+| Sirfetch’d (#0865) | baronessfaron | baronessfaron |
+| Arctovish (#0883) | Soulja | Soulja |
+| Jellicent (#0593) | G〜 | mucrush, Emmuffin, Soulja |
+| Stunfisk (#0618) | Emmuffin | mucrush, Emboarger, G〜 |
+| Aromatisse (#0683) | baronessfaron, stressparticles | baronessfaron |
 
 ## Move effects (VFX) — [PMDCollab/RawAsset](https://github.com/PMDCollab/RawAsset)
 

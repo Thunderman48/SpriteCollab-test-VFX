@@ -36,6 +36,7 @@ function scratchCanvas(w, h) {
 export class SpriteAnimator {
   constructor(art) {
     this.art = art;
+    art.loadRest?.(); // fetch this Pokémon's sheets the first time it's shown
     this.name = null;
     this.anim = null;
     this.frame = 0;

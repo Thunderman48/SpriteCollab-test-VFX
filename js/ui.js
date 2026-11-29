@@ -20,7 +20,7 @@ const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const TYPE_ORDER = ['???', 'Bug', 'Dark', 'Dragon', 'Electric', 'Fairy', 'Fighting', 'Fire', 'Flying', 'Ghost', 'Grass', 'Ground', 'Ice', 'Normal', 'Poison', 'Psychic', 'Rock', 'Steel', 'Water'];
 const TABS = ['Stats', 'Skills', 'Equipment', 'Personality'];
 const OVERLAYS = ['settings', 'credits', 'info', 'editor', 'pause', 'result'];
-export const VERSION = 'v2.9';
+export const VERSION = 'v3.0';
 
 const KEYS = {
   up: ['ArrowUp', 'KeyW'],
@@ -311,7 +311,7 @@ export class UI {
       <div class="ed-left">
         <div class="cyan ed-label"></div>
         <div class="mon-grid">${this.roster
-          .map((k) => `<button class="nav mon-cell" type="button" data-species="${k}"><img src="${this.arts[k].portraits.Normal}" alt=""></button>`)
+          .map((k) => `<button class="nav mon-cell" type="button" data-species="${k}"><img src="${this.arts[k].portraits.Normal}" alt="" loading="lazy"></button>`)
           .join('')}</div>
       </div>
       <div class="ed-right">
