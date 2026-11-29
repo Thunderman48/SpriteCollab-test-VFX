@@ -66,6 +66,7 @@ const STR = {
     eerieSpelled: '{who}\'s {move} was weakened!', screensCleared: 'The barriers were cleared away!', 
     w_heavyrain: 'A heavy rain began to fall!', w_harshsun: 'The sunlight turned extremely harsh!', w_strongwinds: 'Mysterious strong winds are protecting Flying-type Pokémon!', w_end_heavyrain: 'The heavy rain has lifted!', w_end_harshsun: 'The harsh sunlight faded!', w_end_strongwinds: 'The mysterious strong winds have dissipated!', wn_heavyrain: 'Heavy Rain', wn_harshsun: 'Harsh Sun', wn_strongwinds: 'Strong Winds', weatherHolds: 'The weather didn\'t change!', fizzledRain: 'The Fire-type attack fizzled out in the heavy rain!', fizzledSun: 'The Water-type attack evaporated in the harsh sunlight!', 
     
+    
     hitTimes: 'Hit {n} times!', absorbedSpikes: '{who} soaked up the poison spikes!', rockHurt: 'Pointed stones dug into {who}!', spikesHurt: '{who} was hurt by the spikes!', hazardSet_spikes: 'Spikes were scattered around the foe!', hazardSet_toxicspikes: 'Poison spikes were scattered around the foe!', hazardSet_stealthrock: 'Pointed stones float in the air around the foe!', hazardSet_stickyweb: 'A sticky web spreads out around the foe!', hazardsGone: '{who} blew away the hazards!', zenMode: '{who} entered Zen Mode!', gasOut: 'Neutralizing gas filled the area!', heroForm: '{who} underwent a heroic transformation!', harvested: '{who} harvested its {item}!', stoleBoosts: '{who} stole {foe}\'s stat boosts!', boostsCleared: "{who}'s stat changes were removed!", mindBlown: "{who}'s head exploded!", seeded: '{who} was seeded!', salted: '{who} is being salted!', lostFocus: '{who} lost its focus and couldn\'t move!', 
     w_raindance: 'It started to rain!', w_snowscape: 'It started to snow!', w_end_snowscape: 'The snow stopped.', wn_snowscape: 'Snow', terrainGrassy: 'Grass grew to cover the battlefield!', terrainElectric: 'An electric current ran across the battlefield!', terrainEndElectric: 'The electricity disappeared.', wn_electric: 'Electric', brokeProtect: "It broke through {who}'s protection!", shieldBroken: 'Broken!', bellyDrum: '{who} cut its own HP and maximized its Attack!', bladeForme: '{who} changed to Blade Forme!', shieldForme: '{who} changed to Shield Forme!', frisked: '{who} frisked {foe} and found its {item}!', terrainEnd: 'The grass disappeared.', wn_grassy: 'Grassy', enduredHit: '{who} endured the hit!', snow_d: 'Ice types Def ×1.5; Blizzard strikes instantly', w_sunnyday: 'The sunlight turned harsh!', w_sandstorm: 'A sandstorm kicked up!',
     w_end_raindance: 'The rain stopped.', w_end_sunnyday: 'The sunlight faded.', w_end_sandstorm: 'The sandstorm subsided.',
@@ -144,6 +145,7 @@ const STR = {
     focusing: '{who}{eun} 정신을 집중하고 있다!', raging: '{who}의 분노가 끓어오른다!', lifted: '{who}{eun} 공중으로 떠올랐다!', coated: '{who}{eun} 매직코트로 몸을 감쌌다!', embargoed: '{who}{eun} 도구를 쓸 수 없게 되었다!', nightmared: '{who}{eun} 악몽을 꾸기 시작했다!', mudSport: '전기의 위력이 약해졌다!', waterSport: '불꽃의 위력이 약해졌다!', magnitudeLog: '매그니튜드 {n}!', celebrateLog: '축하해요!', typeReflected: '{who}{eun} {foe}와(과) 같은 타입이 되었다!', side_craftyshield: '팀 {team}을(를) 트릭가드가 지킨다!', sideEnd_craftyshield: '', wn_craftyshield: '트릭가드', 
     eerieSpelled: '{who}의 {move} 기술이 약해졌다!', screensCleared: '벽이 모두 사라졌다!', 
     w_heavyrain: '강한 비가 내리기 시작했다!', w_harshsun: '햇살이 아주 강해졌다!', w_strongwinds: '수수께끼의 난기류가 비행 포켓몬을 지킨다!', w_end_heavyrain: '강한 비가 그쳤다!', w_end_harshsun: '아주 강한 햇살이 약해졌다!', w_end_strongwinds: '수수께끼의 난기류가 사라졌다!', wn_heavyrain: '강한 비', wn_harshsun: '아주 강한 햇살', wn_strongwinds: '난기류', weatherHolds: '날씨가 바뀌지 않았다!', fizzledRain: '강한 비 때문에 불꽃 공격이 사라졌다!', fizzledSun: '아주 강한 햇살 때문에 물 공격이 증발했다!', 
+    
     
     hitTimes: '{n}번 맞았다!', absorbedSpikes: '{who}{eun} 독압정을 흡수했다!', rockHurt: '{who}에게 뾰족한 바위가 박혔다!', spikesHurt: '{who}{eun} 압정을 밟았다!', hazardSet_spikes: '상대 주변에 압정이 뿌려졌다!', hazardSet_toxicspikes: '상대 주변에 독압정이 뿌려졌다!', hazardSet_stealthrock: '상대 주변에 뾰족한 바위가 떠올랐다!', hazardSet_stickyweb: '상대 주변에 끈적끈적네트가 펼쳐졌다!', hazardsGone: '{who}{eun} 압정과 바위를 날려 버렸다!', zenMode: '{who}{eun} 달마모드가 되었다!', gasOut: '주위가 화학변화가스로 가득 찼다!', heroForm: '{who}{eun} 마이티폼으로 변신했다!', harvested: '{who}{eun} 다시 {item}을(를) 손에 넣었다!', stoleBoosts: '{who}{eun} {foe}의 능력 상승을 빼앗았다!', boostsCleared: '{who}의 능력 변화가 원래대로 돌아갔다!', mindBlown: '{who}의 머리가 폭발했다!', seeded: '{who}에게 씨앗을 심었다!', salted: '{who}{eun} 소금에 절여지고 있다!', lostFocus: '{who}{eun} 집중이 흐트러져 기술을 쓸 수 없었다!', 
     w_raindance: '비가 내리기 시작했다!', w_snowscape: '눈이 내리기 시작했다!', w_end_snowscape: '눈이 그쳤다.', wn_snowscape: '설경', terrainGrassy: '발밑에 풀이 무성해졌다!', terrainElectric: '발밑에 전기가 흐르기 시작했다!', terrainEndElectric: '발밑의 전기가 사라졌다.', wn_electric: '일렉트릭필드', brokeProtect: '{who}의 방어를 깨뜨렸다!', shieldBroken: '깨졌다!', bellyDrum: '{who}{eun} 체력을 깎아서 공격을 최대로 올렸다!', bladeForme: '{who}{eun} 블레이드폼으로 바뀌었다!', shieldForme: '{who}{eun} 실드폼으로 바뀌었다!', frisked: '{who}의 통찰: {foe}의 도구는 {item}!', terrainEnd: '풀이 사라졌다.', wn_grassy: '그래스필드', enduredHit: '{who}{eun} 공격을 버텼다!', snow_d: '얼음 타입 방어 ×1.5, 눈보라가 바로 떨어진다', w_sunnyday: '햇살이 강해졌다!', w_sandstorm: '모래바람이 불기 시작했다!',
@@ -329,6 +331,15 @@ const MON_KO = {
   arceusfighting: '아르세우스(격투)', arceusfire: '아르세우스(불꽃)', arceusflying: '아르세우스(비행)', arceusghost: '아르세우스(고스트)', arceusgrass: '아르세우스(풀)', arceusground: '아르세우스(땅)',
   arceusice: '아르세우스(얼음)', arceuspoison: '아르세우스(독)', arceuspsychic: '아르세우스(에스퍼)', arceusrock: '아르세우스(바위)', arceussteel: '아르세우스(강철)', arceuswater: '아르세우스(물)',
   arceusfairy: '아르세우스(페어리)', genesectdouse: '게노세크트(아쿠아카세트)', genesectshock: '게노세크트(번개카세트)', genesectburn: '게노세크트(블레이즈카세트)', genesectchill: '게노세크트(프리즈카세트)',
+  caterpie: '캐터피', metapod: '단데기', weedle: '뿔충이', kakuna: '딱충이', pidgey: '구구', pidgeotto: '피죤',
+  rattata: '꼬렛', spearow: '깨비참', nidoranf: '니드런♀', nidorina: '니드리나', nidoranm: '니드런♂', nidorino: '니드리노',
+  zubat: '주뱃', golbat: '골뱃', paras: '파라스', parasect: '파라섹트', abra: '캐이시', kadabra: '윤겔라',
+  machop: '알통몬', machoke: '근육몬', ponyta: '포니타', farfetchd: '파오리', krabby: '크랩', cubone: '탕구리',
+  lickitung: '내루미', tangela: '덩쿠리', goldeen: '콘치', seaking: '왕콘치', staryu: '별가사리', omanyte: '암나이트',
+  omastar: '암스타', kabuto: '투구', ledyba: '레디바', ledian: '레디안', togepi: '토게피', togetic: '토게틱',
+  natu: '네이티', remoraid: '총어', smoochum: '뽀뽀라', zigzagoon: '지그제구리', linoone: '직구리', wurmple: '개무소',
+  taillow: '테일로', swellow: '스왈로', whismur: '소곤룡', loudred: '노공룡', skitty: '에나비', delcatty: '델케티',
+  aron: '가보리', lairon: '갱도라',
   scyther: '스라크', starmie: '아쿠스타', aerodactyl: '프테라', clefable: '픽시', slowbro: '야도란', zapdos: '썬더',
   moltres: '파이어', articuno: '프리져', feraligatr: '장크로다일', houndoom: '헬가', kingdra: '킹드라', skarmory: '무장조',
   suicune: '스이쿤', crobat: '크로뱃', breloom: '버섯모', aggron: '보스로라', flygon: '플라이곤', latios: '라티오스',
@@ -475,6 +486,7 @@ const MOVE_KO = {
   fierywrath: '불타는분노', infernalparade: '인페르널퍼레이드', ceaselessedge: '비검천중파', bittermalice: '원망', shelter: '셸터', triplearrows: '3연화살',
   freezeshock: '프리즈볼트', iceburn: '콜드플레어', lightofruin: '파멸의빛',
 
+  switcheroo: '바꿔치기', confide: '비밀이야기',
   aerialace: '제비반환', drillpeck: '회전부리', steelwing: '강철날개', heatwave: '열풍', hurricane: '폭풍', discharge: '방전',
   freezedry: '프리즈드라이', blizzard: '눈보라', snowscape: '설경', slackoff: '태만함', crosspoison: '크로스포이즌', bulletseed: '기관총',
   spore: '버섯포자', headsmash: '양날박치기', lusterpurge: '러스터퍼지', wildcharge: '와일드볼트', iceshard: '얼음뭉치', iciclecrash: '고드름떨구기',

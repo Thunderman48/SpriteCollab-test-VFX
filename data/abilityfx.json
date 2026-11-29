@@ -1429,5 +1429,10 @@
     "ko": "브레인포스",
     "desc": "Super-effective hits deal ×1.25.",
     "descKo": "효과가 굉장한 공격의 위력이 1.25배."
+  },
+  "normalize": {
+    "ko": "노말스킨",
+    "desc": "All its moves become Normal type and ×1.2.",
+    "descKo": "모든 기술이 노말 타입이 되고 위력 1.2배."
   }
 }

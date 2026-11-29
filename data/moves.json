@@ -13502,5 +13502,39 @@
     "cooldown": 9,
     "shortDesc": "Has 1/2 recoil.",
     "recoil": 0.5
+  },
+  "switcheroo": {
+    "id": "switcheroo",
+    "name": "Switcheroo",
+    "type": "Dark",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": false,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 15,
+    "shortDesc": "User switches its held item with the target's."
+  },
+  "confide": {
+    "id": "confide",
+    "name": "Confide",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "alwaysHits": true,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 7.5,
+    "shortDesc": "Lowers the target's Sp. Atk by 1.",
+    "boosts": {
+      "spa": -1
+    },
+    "flags": [
+      "sound"
+    ]
   }
 }

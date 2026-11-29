@@ -965,6 +965,56 @@ Artists for the files used here (from each folder's `credits.txt`, names from `c
 | Genesect-Shock (#0649/0002) | Emboarger | chime |
 | Genesect-Burn (#0649/0003) | Emboarger | chime |
 | Genesect-Chill (#0649/0004) | Emboarger | chime |
+| Caterpie (#0010) | CHUNSOFT | CHUNSOFT, Frostdrop1, baronessfaron |
+| Metapod (#0011) | CHUNSOFT | CHUNSOFT, Emboarger, baronessfaron, Blanky |
+| Weedle (#0013) | CHUNSOFT | CHUNSOFT, Novie |
+| Kakuna (#0014) | CHUNSOFT | CHUNSOFT, Caitemis |
+| Pidgey (#0016) | CHUNSOFT, JFain | CHUNSOFT, JFain |
+| Pidgeotto (#0017) | CHUNSOFT | CHUNSOFT, Tainted#3886 |
+| Rattata (#0019) | CHUNSOFT | CHUNSOFT, Frostdrop1 |
+| Spearow (#0021) | CHUNSOFT | CHUNSOFT, Blanky, Cloudy |
+| Nidoran-F (#0029) | CHUNSOFT | CHUNSOFT, JFain, Fearless-Quit |
+| Nidorina (#0030) | CHUNSOFT | CHUNSOFT, TawnySoup |
+| Nidoran-M (#0032) | CHUNSOFT | CHUNSOFT, JFain |
+| Nidorino (#0033) | CHUNSOFT | CHUNSOFT, JustAGunk |
+| Zubat (#0041) | CHUNSOFT | CHUNSOFT, fledermaus |
+| Golbat (#0042) | CHUNSOFT | CHUNSOFT, JFain |
+| Paras (#0046) | CHUNSOFT | CHUNSOFT, jackolanternjackalope, G〜, bwappi |
+| Parasect (#0047) | CHUNSOFT | CHUNSOFT |
+| Abra (#0063) | CHUNSOFT, Emmuffin | CHUNSOFT, JFain, cosmosully |
+| Kadabra (#0064) | CHUNSOFT | CHUNSOFT, 0palite, baronessfaron |
+| Machop (#0066) | CHUNSOFT, Emboarger | CHUNSOFT, Felis-Licht, Morei |
+| Machoke (#0067) | CHUNSOFT | CHUNSOFT, JFain |
+| Ponyta (#0077) | CHUNSOFT, JFain | CHUNSOFT, deltaflare, baronessfaron |
+| Farfetch’d (#0083) | CHUNSOFT | CHUNSOFT, Noo |
+| Krabby (#0098) | CHUNSOFT | CHUNSOFT, Discord user 967585139485999154 |
+| Cubone (#0104) | CHUNSOFT, Emmuffin, Sceptile, Some_Shinx | CHUNSOFT, Felis-Licht, Morei, Emmuffin |
+| Lickitung (#0108) | CHUNSOFT | CHUNSOFT, Shitpost_Sunkern |
+| Tangela (#0114) | CHUNSOFT | CHUNSOFT, JFain, Morei |
+| Goldeen (#0118) | CHUNSOFT | CHUNSOFT, baronessfaron |
+| Seaking (#0119) | CHUNSOFT | CHUNSOFT |
+| Staryu (#0120) | CHUNSOFT | CHUNSOFT, JustAGunk |
+| Omanyte (#0138) | CHUNSOFT | CHUNSOFT, Frostdrop1 |
+| Omastar (#0139) | CHUNSOFT | CHUNSOFT |
+| Kabuto (#0140) | CHUNSOFT, anomalocaris | CHUNSOFT, Frostdrop1, G〜 |
+| Ledyba (#0165) | CHUNSOFT, JFain | CHUNSOFT, JFain |
+| Ledian (#0166) | CHUNSOFT | CHUNSOFT, JFain |
+| Togepi (#0175) | CHUNSOFT | CHUNSOFT, JFain, baronessfaron |
+| Togetic (#0176) | CHUNSOFT, Emmuffin, XModxGodX | CHUNSOFT, Emmuffin |
+| Natu (#0177) | CHUNSOFT, Hanbei | CHUNSOFT, JFain |
+| Remoraid (#0223) | CHUNSOFT | CHUNSOFT, JFain, Caitemis |
+| Smoochum (#0238) | CHUNSOFT, baronessfaron | CHUNSOFT, Gust |
+| Zigzagoon (#0263) | CHUNSOFT, Caitemis, Emmuffin | CHUNSOFT, DasK, G〜 |
+| Linoone (#0264) | CHUNSOFT | CHUNSOFT |
+| Wurmple (#0265) | CHUNSOFT | CHUNSOFT, Novie |
+| Taillow (#0276) | CHUNSOFT | CHUNSOFT, Top_Kec |
+| Swellow (#0277) | CHUNSOFT, Emmuffin | CHUNSOFT, Caitemis |
+| Whismur (#0293) | CHUNSOFT | CHUNSOFT, Blanky |
+| Loudred (#0294) | CHUNSOFT | CHUNSOFT, Gust |
+| Skitty (#0300) | CHUNSOFT | CHUNSOFT |
+| Delcatty (#0301) | CHUNSOFT, Ginnie | CHUNSOFT, 0palite, baronessfaron |
+| Aron (#0304) | CHUNSOFT, Emboarger | CHUNSOFT, Discord user 589906152708505648, Morei |
+| Lairon (#0305) | CHUNSOFT | CHUNSOFT, baronessfaron, Magu |
 
 ## Move effects (VFX) — [PMDCollab/RawAsset](https://github.com/PMDCollab/RawAsset)
 

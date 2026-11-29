@@ -19792,6 +19792,52 @@
         "desc": "The light of the eternal flower. Recoil 1/2 of the damage.",
         "descKo": "영원의 꽃의 빛. 데미지의 1/2 반동."
       }
+    },
+    "switcheroo": {
+      "behavior": "projectile",
+      "anim": "Shoot",
+      "range": 260,
+      "projectile": {
+        "fx": "Switcheroo.None",
+        "fps": 20,
+        "scale": 1.3,
+        "loop": true,
+        "speed": 280,
+        "radius": 14,
+        "life": 1.3
+      },
+      "hit": {
+        "fx": "Switcheroo.None",
+        "fps": 20,
+        "scale": 1.6
+      },
+      "extra": {
+        "desc": "Swaps held items with the target in a flash.",
+        "descKo": "눈 깜짝할 새에 상대와 지닌 물건을 바꾼다."
+      }
+    },
+    "confide": {
+      "behavior": "projectile",
+      "anim": "Shoot",
+      "range": 200,
+      "projectile": {
+        "fx": "Music_Notes.None",
+        "fps": 20,
+        "scale": 1.0,
+        "loop": true,
+        "speed": 260,
+        "radius": 14,
+        "life": 0.9
+      },
+      "hit": {
+        "fx": "Charm.None",
+        "fps": 20,
+        "scale": 1.0
+      },
+      "extra": {
+        "desc": "Sound: tells a secret. The target loses focus: Sp. Atk −1.",
+        "descKo": "소리 기술: 비밀 이야기를 해서 상대의 특수공격 −1."
+      }
     }
   },
   "status": {

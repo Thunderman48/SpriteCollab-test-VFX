@@ -40,6 +40,7 @@ const PROTECTS = ['protect', 'detect', 'spikyshield', 'kingsshield', 'banefulbun
 const defAb = (att, def, id) => !breaks(att) && ab(def, id);
 /** A move's type for this user (Pixilate turns Normal moves into Fairy moves). */
 export function moveType(f, m) {
+  if (ab(f, 'normalize') && m.category !== 'Status' && m.id !== 'struggle') return 'Normal'; // Normalize
   // Weather Ball takes the weather's type; Aura Wheel turns Dark when Morpeko is hangry.
   if (m.id === 'weatherball') return { sunnyday: 'Fire', raindance: 'Water', sandstorm: 'Rock', snowscape: 'Ice' }[weatherNow(f.game)] || 'Normal';
   if (m.id === 'aurawheel' && f.hangry) return 'Dark';
@@ -938,7 +939,7 @@ export function wantsMove(game, f, id, foe) {
     if (m.volatile === 'octolock') return !foe.octo;
     if (m.volatile === 'gastroacid') return !(foe.gastroT > 0) && !UNSUPPRESSED.includes(foe.ability);
     if (id === 'painsplit') return f.hp / f.maxHp < foe.hp / foe.maxHp - 0.2;
-    if (id === 'trick') return !!(f.item && !f.itemSpent) !== !!(foe.item && !foe.itemSpent) || Math.random() < 0.1;
+    if (id === 'trick' || id === 'switcheroo') return !!(f.item && !f.itemSpent) !== !!(foe.item && !foe.itemSpent) || Math.random() < 0.1;
     if (id === 'topsyturvy') return Object.values(foe.boosts).reduce((n, b) => n + b.n, 0) >= 2;
     if (id === 'psychup') return Object.values(foe.boosts).reduce((n, b) => n + b.n, 0) >= 2;
     if (id === 'skillswap') return !UNSUPPRESSED.includes(foe.ability) && Math.random() < 0.3;
@@ -1322,6 +1323,7 @@ export function damageMods(game, att, def, cast) {
   if (m.id === 'acrobatics' && (!att.item || att.itemSpent)) power *= 2;
   if ((m.id === 'hex' || m.id === 'infernalparade') && (def.status || ab(def, 'comatose'))) power *= 2;
   if (type !== m.type && m.type === 'Normal' && ab(att, 'galvanize')) mul *= 1.2;
+  if (ab(att, 'normalize')) mul *= 1.2;
   if (m.id === 'ragefist') power = Math.min(350, 50 + 50 * (att.timesHit || 0));
   // Gyro Ball: stronger the slower the user is. Electro Ball: stronger the faster it is.
   if (m.id === 'gyroball') power = Math.max(1, Math.min(150, Math.floor((25 * def.statVal('spe')) / att.statVal('spe')) + 1));
@@ -1812,7 +1814,7 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
         def.hp = Math.max(1, Math.round(def.maxHp * k));
         say(game, 'painSplit');
       }
-    } else if (m.id === 'trick') {
+    } else if (m.id === 'trick' || m.id === 'switcheroo') {
       ok = (att.item && !att.itemSpent) || (def.item && !def.itemSpent);
       if (ok && !ab(def, 'stickyhold')) {
         game.swapItems?.(att, def);
