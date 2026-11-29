@@ -7439,9 +7439,9 @@
         "cat": "Physical",
         "time": 1.0,
         "fx": {
-          "fx": "Rage.None",
-          "fps": 30,
-          "scale": 1.0
+          "fx": "Stat_Red_Ring.None",
+          "fps": 16,
+          "scale": 2.0
         }
       },
       "hit": {
