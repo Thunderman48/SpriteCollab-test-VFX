@@ -13447,5 +13447,60 @@
       }
     ],
     "critRatio": 2
+  },
+  "freezeshock": {
+    "id": "freezeshock",
+    "name": "Freeze Shock",
+    "type": "Ice",
+    "category": "Physical",
+    "power": 140,
+    "accuracy": 90,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "Charges turn 1. Hits turn 2. 30% paralyze.",
+    "secondary": [
+      {
+        "chance": 30,
+        "status": "par"
+      }
+    ]
+  },
+  "iceburn": {
+    "id": "iceburn",
+    "name": "Ice Burn",
+    "type": "Ice",
+    "category": "Special",
+    "power": 140,
+    "accuracy": 90,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "Charges turn 1. Hits turn 2. 30% burn.",
+    "secondary": [
+      {
+        "chance": 30,
+        "status": "brn"
+      }
+    ]
+  },
+  "lightofruin": {
+    "id": "lightofruin",
+    "name": "Light of Ruin",
+    "type": "Fairy",
+    "category": "Special",
+    "power": 140,
+    "accuracy": 90,
+    "alwaysHits": false,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "cooldown": 9,
+    "shortDesc": "Has 1/2 recoil.",
+    "recoil": 0.5
   }
 }

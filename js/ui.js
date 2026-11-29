@@ -20,7 +20,7 @@ const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const TYPE_ORDER = ['???', 'Bug', 'Dark', 'Dragon', 'Electric', 'Fairy', 'Fighting', 'Fire', 'Flying', 'Ghost', 'Grass', 'Ground', 'Ice', 'Normal', 'Poison', 'Psychic', 'Rock', 'Steel', 'Water'];
 const TABS = ['Stats', 'Skills', 'Equipment', 'Personality'];
 const OVERLAYS = ['settings', 'credits', 'info', 'editor', 'pause', 'result'];
-export const VERSION = 'v2.5';
+export const VERSION = 'v2.6';
 
 const KEYS = {
   up: ['ArrowUp', 'KeyW'],
@@ -918,7 +918,7 @@ export class UI {
     const w = weatherNow(g);
     const tr = g.terrain;
     const parts = [];
-    if (w) parts.push(`${t('wn_' + w)} <span class="dim">${Math.ceil(g.weather.t)}</span>`);
+    if (w) parts.push(g.weather.primal ? `${t('wn_' + g.weather.primal)}` : `${t('wn_' + w)} <span class="dim">${Math.ceil(g.weather.t)}</span>`);
     if (tr) parts.push(`<span class="green">${t('wn_' + tr.id)}</span> <span class="dim">${Math.ceil(tr.t)}</span>`);
     if (g.room) parts.push(`<span class="purple">${t('wn_' + g.room.id)}</span> <span class="dim">${Math.ceil(g.room.t)}</span>`);
     (g.sides || []).forEach((side, team) => {

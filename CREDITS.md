@@ -863,6 +863,61 @@ Artists for the files used here (from each folder's `credits.txt`, names from `c
 | Rotom-Frost (#0479/0003) | Soulja | Fable |
 | Rotom-Fan (#0479/0004) | Emmuffin | Fable |
 | Rotom-Mow (#0479/0005) | JFain | Fable |
+| Charizard-Mega-X (#0006/0001) | Kevin0itachi, G〜, Kevin | Emboarger, Soulja |
+| Alakazam-Mega (#0065/0001) | Michael12, baronessfaron | baronessfaron |
+| Gengar-Mega (#0094/0001) | Michael12, Emboarger, baronessfaron | Sugi, G〜 |
+| Kangaskhan-Mega (#0115/0001) | Deeshura | unknown |
+| Aerodactyl-Mega (#0142/0001) | Caitemis | baronessfaron |
+| Mewtwo-Mega-Y (#0150/0002) | JFain | baronessfaron |
+| Steelix-Mega (#0208/0001) | baronessfaron | Ichor |
+| Houndoom-Mega (#0229/0001) | Top_Kec | Top_Kec |
+| Tyranitar-Mega (#0248/0001) | JFain | Sugi |
+| Gardevoir-Mega (#0282/0001) | baronessfaron | baronessfaron |
+| Sableye-Mega (#0302/0001) | Emmuffin | Ichor, NOLASMOR |
+| Mawile-Mega (#0303/0001) | baronessfaron | baronessfaron |
+| Medicham-Mega (#0308/0001) | JFain | Emmuffin |
+| Manectric-Mega (#0310/0001) | Top_Kec | chime, baronessfaron |
+| Camerupt-Mega (#0323/0001) | Caitemis | baronessfaron |
+| Altaria-Mega (#0334/0001) | Emmuffin | Ichor, Emmuffin, ◥θ┴θ◤ |
+| Banette-Mega (#0354/0001) | baronessfaron | chime, baronessfaron |
+| Absol-Mega (#0359/0001) | Emboarger | Caitemis, Emmuffin |
+| Glalie-Mega (#0362/0001) | baronessfaron | Emmuffin |
+| Latias-Mega (#0380/0001) | Emmuffin | Top_Kec |
+| Latios-Mega (#0381/0001) | Emmuffin | Top_Kec |
+| Rayquaza-Mega (#0384/0001) | Top_Kec | Top_Kec |
+| Lopunny-Mega (#0428/0001) | JFain | baronessfaron |
+| Lucario-Mega (#0448/0001) | baronessfaron | Caitemis |
+| Gallade-Mega (#0475/0001) | JFain | Emmuffin |
+| Diancie-Mega (#0719/0001) | baronessfaron | Ichor, baronessfaron |
+| Skarmory-Mega (#0227/0001) | Johanne2 | Sonikku_A |
+| Darkrai-Mega (#0491/0002) | Johanne2 | Deeshura |
+| Excadrill-Mega (#0530/0001) | pi3.14, Soulja, DeltaL | G〜 |
+| Eelektross-Mega (#0604/0001) | Top_Kec | Emmuffin |
+| Floette-Mega (#0670/0006) | pi3.14, DeltaL | Emmuffin |
+| Dragalge-Mega (#0691/0001) | pi3.14, Soulja, DeltaL | Emmuffin |
+| Zygarde-Mega (#0718/0005) | pi3.14, DeltaL | G〜 |
+| Drampa-Mega (#0780/0001) | pi3.14, Soulja, DeltaL | Emmuffin |
+| Zeraora-Mega (#0807/0001) | pi3.14, DeltaL | Emmuffin |
+| Kyogre-Primal (#0382/0001) | baronessfaron | Keldaan, baronessfaron |
+| Groudon-Primal (#0383/0001) | baronessfaron | Emmuffin |
+| Deoxys-Attack (#0386/0001) | CHUNSOFT | CHUNSOFT, Discord user 523152081805115403, Noo |
+| Deoxys-Defense (#0386/0002) | CHUNSOFT | CHUNSOFT, Discord user 523152081805115403, Noo |
+| Deoxys-Speed (#0386/0003) | CHUNSOFT | CHUNSOFT, Discord user 523152081805115403, Noo |
+| Dialga-Origin (#0483/0001) | baronessfaron | CamusZekeSirius, Emmuffin |
+| Palkia-Origin (#0484/0001) | baronessfaron | CamusZekeSirius, Emmuffin |
+| Giratina-Origin (#0487/0001) | CHUNSOFT | CHUNSOFT, CamusZekeSirius, baronessfaron |
+| Shaymin-Sky (#0492/0001) | CHUNSOFT, Emmuffin, XModxGodX | CHUNSOFT, Emmuffin, Soulja |
+| Landorus-Therian (#0645/0001) | pi3.14, baronessfaron | Morei, G〜 |
+| Enamorus-Therian (#0905/0001) | baronessfaron | G〜, baronessfaron |
+| Kyurem-Black (#0646/0001) | Top_Kec | CamusZekeSirius, mucrush |
+| Kyurem-White (#0646/0002) | Top_Kec | CamusZekeSirius, mucrush |
+| Floette-Eternal (#0670/0005) | Emmuffin | Morei, ◥θ┴θ◤ |
+| Hoopa-Unbound (#0720/0001) | Emboarger | Morei, A_Lettuce, G〜 |
+| Necrozma-Ultra (#0800/0003) | baronessfaron | 0palite, baronessfaron |
+| Zygarde-Complete (#0718/0002) | baronessfaron | Top_Kec |
+| Zygarde-10% (#0718/0001) | baronessfaron, NikolaP | baronessfaron |
+| Zacian-Crowned (#0888/0001) | Jhony-Rex, baronessfaron | Emmuffin |
+| Zamazenta-Crowned (#0889/0001) | FerMrack, DeltaL | G〜 |
 
 ## Move effects (VFX) — [PMDCollab/RawAsset](https://github.com/PMDCollab/RawAsset)
 

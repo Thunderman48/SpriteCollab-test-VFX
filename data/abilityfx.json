@@ -1394,5 +1394,40 @@
     "ko": "무아지경",
     "desc": "Attack ×1.5, but its moves recharge 25% slower.",
     "descKo": "공격이 1.5배가 되지만 기술의 재사용 시간이 25% 늘어난다."
+  },
+  "parentalbond": {
+    "ko": "부자유친",
+    "desc": "Its child attacks too: every damaging move hits a second time for 1/4 damage.",
+    "descKo": "새끼도 함께 공격한다: 공격 기술이 한 번 더 1/4의 위력으로 맞는다."
+  },
+  "deltastream": {
+    "ko": "델타스트림",
+    "desc": "While it's on the field, mysterious strong winds blow: Flying types have no weaknesses, and other weather can't take over.",
+    "descKo": "필드에 있는 동안 수수께끼의 난기류가 분다: 비행 타입의 약점이 사라지고 다른 날씨가 될 수 없다."
+  },
+  "primordialsea": {
+    "ko": "시작의바다",
+    "desc": "While it's on the field, heavy rain falls: Fire attacks fizzle out, and other weather can't take over.",
+    "descKo": "필드에 있는 동안 강한 비가 내린다: 불꽃 공격이 사라지고 다른 날씨가 될 수 없다."
+  },
+  "desolateland": {
+    "ko": "끝의대지",
+    "desc": "While it's on the field, the sunlight is extremely harsh: Water attacks evaporate, and other weather can't take over.",
+    "descKo": "필드에 있는 동안 아주 강한 햇살이 내리쬔다: 물 공격이 증발하고 다른 날씨가 될 수 없다."
+  },
+  "piercingdrill": {
+    "ko": "피어싱드릴",
+    "desc": "Its contact moves drill through Protect (dealing 1/4 damage).",
+    "descKo": "접촉 기술이 방어를 뚫는다 (데미지는 1/4)."
+  },
+  "eelevate": {
+    "ko": "일렉부양",
+    "desc": "Floats on electricity: immune to Ground moves; knocking out a foe raises its best stat.",
+    "descKo": "전기로 떠올라 땅 기술을 받지 않고, 상대를 쓰러뜨리면 가장 높은 능력이 오른다."
+  },
+  "neuroforce": {
+    "ko": "브레인포스",
+    "desc": "Super-effective hits deal ×1.25.",
+    "descKo": "효과가 굉장한 공격의 위력이 1.25배."
   }
 }

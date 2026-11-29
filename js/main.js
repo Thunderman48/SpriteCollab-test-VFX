@@ -185,11 +185,17 @@ class Game {
 
   applyHit(att, def, cast, opts = {}) {
     FXE.setHitMove(cast.move);
+    let dmg;
     try {
-      return this.landHit(att, def, cast, opts);
+      dmg = this.landHit(att, def, cast, opts);
     } finally {
       FXE.setHitMove(null);
     }
+    // Parental Bond: the child strikes again for 1/4 damage.
+    if (dmg > 0 && !opts.pb && FXE.ab(att, 'parentalbond') && cast.move.category !== 'Status') {
+      this.after(0.15, () => def.alive && att.alive && this.applyHit(att, def, cast, { ...opts, factor: (opts.factor ?? 1) * 0.25, pb: true, noFx: true }), null);
+    }
+    return dmg;
   }
 
   landHit(att, def, cast, { angle = 0, factor = 1, at = null, noFx = false, kbMul = null } = {}) {

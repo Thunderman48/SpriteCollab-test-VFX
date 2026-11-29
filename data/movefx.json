@@ -19679,6 +19679,119 @@
         "desc": "Three arrows. High critical-hit ratio; 50%: Defense −1; 30% flinch.",
         "descKo": "화살 세 발. 급소에 맞기 쉽고, 50% 방어 −1, 30% 풀죽음."
       }
+    },
+    "freezeshock": {
+      "behavior": "dash",
+      "style": "charge",
+      "anim": "Walk",
+      "range": 260,
+      "windup": 0.8,
+      "dashSpeed": 720,
+      "dashTime": 0.42,
+      "charge": {
+        "fx": "Ice_Shard_Hit_Sparkle.None",
+        "fps": 30,
+        "scale": 1.6
+      },
+      "over": {
+        "fx": "Spark.None",
+        "fps": 16,
+        "scale": 2.0,
+        "follow": true
+      },
+      "trail": {
+        "fx": "Ice_Pieces.None",
+        "fps": 20,
+        "scale": 1.0
+      },
+      "impact": {
+        "fx": "Ice_Shard_Hit.None",
+        "fps": 24,
+        "scale": 2.2
+      },
+      "ghostTint": "#c0e8f8",
+      "shake": 9,
+      "hit": {
+        "fx": "Discharge_Hit.None",
+        "fps": 30,
+        "scale": 1.6
+      },
+      "extra": {
+        "desc": "Charges up frozen electricity, then rams. 30% paralysis.",
+        "descKo": "얼어붙은 전기를 모은 뒤 돌진한다. 30% 마비."
+      }
+    },
+    "iceburn": {
+      "behavior": "beam",
+      "anim": "SpAttack",
+      "chargeAnim": "Charge",
+      "range": 380,
+      "charge": {
+        "fx": "Ice_Shard_Hit_Sparkle.None",
+        "fps": 30,
+        "scale": 1.8,
+        "time": 0.8,
+        "at": "front"
+      },
+      "beam": {
+        "set": "Beam/Column_Blue",
+        "length": 380,
+        "width": 2.2,
+        "time": 0.7,
+        "frameDriven": true
+      },
+      "hit": {
+        "fx": "Fire_Spin_Front.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "hit2": {
+        "fx": "Ice_Shard_Hit.None",
+        "fps": 24,
+        "scale": 2.0
+      },
+      "tint": "rgba(200,230,255,0.25)",
+      "shake": 9,
+      "extra": {
+        "desc": "Charges, then fires a freezing wind that burns. 30% burn.",
+        "descKo": "힘을 모은 뒤 불태우는 냉기를 쏜다. 30% 화상."
+      }
+    },
+    "lightofruin": {
+      "behavior": "beam",
+      "anim": "SpAttack",
+      "chargeAnim": "Charge",
+      "range": 380,
+      "charge": {
+        "fx": "Flash_Cannon_Sparkle_Gather.None",
+        "fps": 30,
+        "scale": 1.6,
+        "time": 0.5,
+        "at": "front"
+      },
+      "beam": {
+        "set": "Beam/Beam_Pink",
+        "length": 380,
+        "width": 2.0,
+        "time": 0.7,
+        "frameDriven": true
+      },
+      "hit": {
+        "fx": "Captivate_Sparkles.None",
+        "fps": 20,
+        "scale": 1.8
+      },
+      "hit2": {
+        "fx": "Explosion.None",
+        "fps": 30,
+        "scale": 1.0
+      },
+      "tint": "rgba(255,200,240,0.25)",
+      "shake": 8,
+      "extra": {
+        "desc": "The light of the eternal flower. Recoil 1/2 of the damage.",
+        "descKo": "영원의 꽃의 빛. 데미지의 1/2 반동."
+      }
     }
   },
   "status": {

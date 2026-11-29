@@ -61,7 +61,7 @@ export const hasPriority = (f, m) =>
   (m.id === 'grassyglide' && f.game?.terrain?.id === 'grassy') || (ab(f, 'triage') && (TRIAGE.includes(m.id) || !!m.heal || !!m.drain)) || (!!f.quickDrawRoll && m.category !== 'Status') || (ab(f, 'galewings') && m.type === 'Flying' && f.hp >= f.maxHp) || (ab(f, 'prankster') && m.category === 'Status');
 const TRIAGE = ['floralhealing', 'healpulse', 'wish', 'lifedew', 'junglehealing', 'synthesis', 'moonlight', 'morningsun', 'roost', 'recover', 'softboiled', 'milkdrink', 'shoreup', 'rest'];
 /** Grounded (not flying / Levitate): affected by terrain. */
-const grounded = (f) => f.smackT > 0 || f.game?.gravity?.t > 0 || (!(f.magnetT > 0) && !f.data.flying && !ab(f, 'levitate'));
+const grounded = (f) => f.smackT > 0 || f.game?.gravity?.t > 0 || (!(f.magnetT > 0) && !f.data.flying && !ab(f, 'levitate') && !ab(f, 'eelevate'));
 export const isGrounded = grounded;
 /** Arena Trap (grounded foes) / Magnet Pull (Steel foes): their dodge recharges slower. */
 export const trapped = (game, f) =>
@@ -102,7 +102,10 @@ export function weatherNow(game) {
   return game.weather.id;
 }
 
+/** Primal weather (Primordial Sea / Desolate Land / Delta Stream) holds while its Pokémon is on the field. */
+const primalHolds = (game) => !!game.weather?.primal && !!game.weather.by?.alive && game.fighters.includes(game.weather.by);
 export function setWeather(game, id, by) {
+  if (primalHolds(game)) return say(game, 'weatherHolds');
   game.weather = { id, t: WEATHER_TIME };
   say(game, 'w_' + id);
   game.sfx?.('charge');
@@ -298,6 +301,10 @@ export function tickGame(game, dt) {
       if (f) game.addEffect(new Effect(MOVEFX.status.tailwind, f.x - 20 + Math.random() * 40, f.y - 10 + Math.random() * 16, { layer: 'over', alpha: 0.6 }));
     }
   }
+  if (game.weather?.primal && !primalHolds(game)) {
+    say(game, 'w_end_' + game.weather.primal);
+    game.weather = null;
+  }
   if (game.weather && (game.weather.t -= dt) <= 0) {
     say(game, 'w_end_' + game.weather.id);
     game.weather = null;
@@ -308,9 +315,9 @@ export function tickGame(game, dt) {
   game.weatherFxT = (game.weatherFxT || 0) - dt;
   if (game.weatherFxT <= 0) {
     const b = game.bounds;
-    const def = MOVEFX.status[{ raindance: 'rain', sunnyday: 'sun', sandstorm: 'sand', snowscape: 'snow' }[w]];
+    const def = MOVEFX.status[{ raindance: 'rain', sunnyday: 'sun', sandstorm: 'sand', snowscape: 'snow', strongwinds: 'tailwind' }[w]];
     const n = w === 'sunnyday' ? 1 : 3;
-    for (let i = 0; i < n; i++) {
+    for (let i = 0; i < (def ? n : 0); i++) {
       const x = b.x0 + Math.random() * (b.x1 - b.x0);
       const y = w === 'sunnyday' ? 20 + Math.random() * 20 : b.y0 + Math.random() * (b.y1 - b.y0);
       game.addEffect(new Effect(def, x, y, { layer: 'over', alpha: w === 'sunnyday' ? 0.8 : 0.7 }));
@@ -327,7 +334,7 @@ export function weatherTint(game) {
   if (!w && terrainNow(game) === 'psychic') return 'rgba(230,110,230,0.12)';
   if (!w && terrainNow(game) === 'misty') return 'rgba(255,190,235,0.14)';
   if (!w && trickRoom(game)) return 'rgba(170,90,255,0.12)';
-  return { raindance: 'rgba(40,70,140,0.18)', sunnyday: 'rgba(255,190,60,0.13)', sandstorm: 'rgba(170,130,60,0.2)', snowscape: 'rgba(220,235,255,0.2)' }[w] || null;
+  return { strongwinds: 'rgba(200,220,240,0.12)', raindance: 'rgba(40,70,140,0.18)', sunnyday: 'rgba(255,190,60,0.13)', sandstorm: 'rgba(170,130,60,0.2)', snowscape: 'rgba(220,235,255,0.2)' }[w] || null;
 }
 
 export function tickFighter(game, f, dt) {
@@ -590,6 +597,12 @@ export function onEntry(game, f) {
   const foes = game.enemiesOf(f);
   f.enteredAt = game.fightTime || 0; // Fake Out works only right after entering
   f.usedMoves = new Set(); // Last Resort counts again
+  const primal = ab(f, 'primordialsea') ? ['raindance', 'heavyrain'] : ab(f, 'desolateland') ? ['sunnyday', 'harshsun'] : ab(f, 'deltastream') ? ['strongwinds', 'strongwinds'] : null;
+  if (primal) {
+    ability(game, f);
+    game.weather = { id: primal[0], t: 999, primal: primal[1], by: f };
+    say(game, 'w_' + primal[1]);
+  }
   if (ab(f, 'curiousmedicine')) for (const o of allies(game, f)) if (Object.keys(o.boosts).length) {
     ability(game, f);
     o.boosts = {};
@@ -1081,7 +1094,7 @@ export function stanceAnswer(game, def, att, m, dmg) {
 // Abilities that make a Pokémon immune to a type (and what they do when hit by it).
 const IMMUNE = {
   waterabsorb: 'Water', flashfire: 'Fire', lightningrod: 'Electric', voltabsorb: 'Electric', sapsipper: 'Grass', levitate: 'Ground',
-  motordrive: 'Electric', dryskin: 'Water', stormdrain: 'Water', wellbakedbody: 'Fire',
+  motordrive: 'Electric', dryskin: 'Water', stormdrain: 'Water', wellbakedbody: 'Fire', eelevate: 'Ground',
 };
 const immuneAbility = (f, type) => IMMUNE[f?.ability] === type;
 
@@ -1099,7 +1112,7 @@ export function preHit(game, att, def, cast) {
 function preHitInner(game, att, def, cast) {
   const m = cast.move;
   const x = MOVEFX.moves[m.id]?.extra || {};
-  const throughProtect = ab(att, 'infiltrator') || m.noProtect || (ab(att, 'unseenfist') && m.flags?.includes('contact'));
+  const throughProtect = ab(att, 'infiltrator') || m.noProtect || ((ab(att, 'unseenfist') || ab(att, 'piercingdrill')) && m.flags?.includes('contact'));
   if (def.protectT > 0 && !throughProtect) {
     if (x.breakProtect) {
       // Raging Bull smashes through.
@@ -1144,6 +1157,14 @@ function preHitInner(game, att, def, cast) {
     }
     if (m.id === 'synchronoise' && !def.types.some((x) => att.types.includes(x))) return nope();
     if (def.teleT > 0 && m.category !== 'Status' && moveType(att, m) === 'Ground') return nope(); // lifted by Telekinesis
+    if (m.category !== 'Status' && game.weather?.primal === 'heavyrain' && moveType(att, m) === 'Fire') {
+      say(game, 'fizzledRain');
+      return true;
+    }
+    if (m.category !== 'Status' && game.weather?.primal === 'harshsun' && moveType(att, m) === 'Water') {
+      say(game, 'fizzledSun');
+      return true;
+    }
     if (m.category !== 'Status' && sideOn(game, def.team, 'quickguard') && hasPriority(att, m)) {
       say(game, 'guarded', { who: game.who(def) });
       return true;
@@ -1407,6 +1428,8 @@ export function damageMods(game, att, def, cast) {
   // Friend Guard: its partner takes less damage.
   if (allies(game, def).some((o) => ab(o, 'friendguard'))) mul *= 0.75;
   if (eff > 0 && eff < 1 && ab(att, 'tintedlens')) mul *= 2;
+  if (eff > 1 && ab(att, 'neuroforce')) mul *= 1.25; // Neuroforce
+  if (def.protectT > 0 && ab(att, 'piercingdrill') && m.flags?.includes('contact')) mul *= 0.25; // drilled through Protect
   if (eff > 1 && (defAb(att, def, 'solidrock') || defAb(att, def, 'filter') || ab(def, 'prismarmor'))) mul *= 0.75;
   if (type === 'Electric' && ab(att, 'transistor')) mul *= 1.3;
   if (m.flags?.includes('pulse') && ab(att, 'megalauncher')) mul *= 1.5;
@@ -1431,7 +1454,8 @@ export function damageMods(game, att, def, cast) {
     offStat, // Body Press attacks with Defense
     defStat, // Psyshock hits Defense
     // Tera Shell: at full HP, every hit is not very effective.
-    eff: m.id === 'flyingpress' ? effectiveness('Fighting', def.types) * effectiveness('Flying', def.types) : defAb(att, def, 'terashell') && def.hp >= def.maxHp && eff > 0 && !typeless ? ((def.shellPop = true), 0.5) : scrappy || typeless ? eff : undefined,
+    // Delta Stream: strong winds take away the Flying type's weaknesses.
+    eff: weatherNow(game) === 'strongwinds' && def.types.includes('Flying') && effectiveness(type, ['Flying']) > 1 ? effectiveness(type, def.types) / 2 : m.id === 'flyingpress' ? effectiveness('Fighting', def.types) * effectiveness('Flying', def.types) : defAb(att, def, 'terashell') && def.hp >= def.maxHp && eff > 0 && !typeless ? ((def.shellPop = true), 0.5) : scrappy || typeless ? eff : undefined,
     offFrom: m.id === 'foulplay' ? 'def' : null, // Foul Play uses the target's Attack
     // Seismic Toss: damage equal to the user's level. Ruination: 1/8 of the target's current HP.
     fixed: m.id === 'sonicboom' ? 20 : m.id === 'psywave' ? Math.round(LEVEL * (0.5 + Math.random())) : m.id === 'naturesmadness' ? Math.max(1, Math.floor(def.hp / 2)) : m.id === 'endeavor' ? Math.max(1, Math.ceil(def.hp - att.hp)) : m.id === 'dragonrage' ? 40 : OHKO.includes(m.id) ? Math.max(1, Math.ceil(def.hp)) : m.id === 'finalgambit' ? Math.max(1, Math.round(att.hp)) : m.id === 'seismictoss' || m.id === 'nightshade' ? LEVEL : m.id === 'ruination' || m.id === 'superfang' ? Math.max(1, Math.floor(def.hp / 8)) : m.id === 'comeuppance' ? Math.max(1, Math.round((att.lastHurtDmg || 0) * 1.5)) : 0,
@@ -2660,7 +2684,7 @@ export function onKnockOut(game, killer, move = null, victim = null) {
     ability(game, killer);
     boost(game, killer, { spa: 1 }, killer);
   }
-  if (ab(killer, 'beastboost')) {
+  if (ab(killer, 'beastboost') || ab(killer, 'eelevate')) {
     // Beast Boost: raises its highest stat.
     const best = ['atk', 'def', 'spa', 'spd', 'spe'].reduce((b, k) => (killer.stats[k] > killer.stats[b] ? k : b), 'atk');
     ability(game, killer);
