@@ -49,7 +49,9 @@
       },
       "hit": {
         "fx": "Hit_Neutral.None",
-        "fps": 20
+        "fps": 20,
+        "tint": "#a8c0f8",
+        "tintAmt": 0.7
       },
       "hit2": {
         "fx": "Air_Slash_Particle.Flip",
@@ -231,7 +233,9 @@
       },
       "hit2": {
         "fx": "Hit_Super_Effective.None",
-        "fps": 20
+        "fps": 20,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Homes in on the target.",
@@ -318,7 +322,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.6,
+        "tint": "#8060f0",
+        "tintAmt": 0.7
       },
       "shake": 6,
       "style": "ram",
@@ -326,7 +332,9 @@
       "impact": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.8
+        "scale": 1.8,
+        "tint": "#8060f0",
+        "tintAmt": 0.7
       },
       "extra": {
         "kbMul": 2.4,
@@ -410,7 +418,9 @@
       },
       "hit2": {
         "fx": "Hit_Neutral.None",
-        "fps": 20
+        "fps": 20,
+        "tint": "#8060c0",
+        "tintAmt": 0.7
       }
     },
     "shadowball": {
@@ -803,7 +813,9 @@
       "hit": {
         "fx": "Hit_Neutral.None",
         "fps": 20,
-        "scale": 1
+        "scale": 1,
+        "tint": "#70d048",
+        "tintAmt": 0.7
       },
       "hit2": {
         "fx": "Leaf_Storm_Hit.None",
@@ -1085,7 +1097,9 @@
       "hit2": {
         "fx": "Hit_Neutral.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "shake": 3,
       "style": "uppercut",
@@ -1501,7 +1515,9 @@
       "hit2": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1
+        "scale": 1,
+        "tint": "#8060f0",
+        "tintAmt": 0.7
       },
       "shake": 4,
       "style": "combo"
@@ -1633,7 +1649,9 @@
       "hit2": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "shake": 5,
       "style": "slam",
@@ -1747,7 +1765,9 @@
       "hit2": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1
+        "scale": 1,
+        "tint": "#b8c0d0",
+        "tintAmt": 0.7
       },
       "shake": 4
     },
@@ -2042,6 +2062,12 @@
         "fx": "Swords_Dance.None",
         "fps": 20,
         "scale": 1.4
+      },
+      "under": {
+        "fx": "Wave_Circle_White.Dir5",
+        "fps": 16,
+        "scale": 2.0,
+        "tint": "#c8d8f8"
       }
     },
     "dragondance": {
@@ -2170,6 +2196,11 @@
         "fx": "Focus_Energy.None",
         "fps": 20,
         "scale": 1.4
+      },
+      "under": {
+        "fx": "Circle_Yellow_Out.None",
+        "fps": 16,
+        "scale": 1.8
       }
     },
     "willowisp": {
@@ -2617,7 +2648,9 @@
       "hit2": {
         "fx": "Hit_Neutral.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#806868",
+        "tintAmt": 0.7
       },
       "shake": 3,
       "extra": {
@@ -2681,7 +2714,9 @@
       "hit2": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "shake": 7,
       "style": "slam",
@@ -2874,7 +2909,9 @@
       "hit": {
         "fx": "Hit_Neutral.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#b0c830",
+        "tintAmt": 0.7
       },
       "extra": {
         "pierce": true,
@@ -3064,7 +3101,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#8060f0",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Two homing darts, 50 power each.",
@@ -3392,7 +3431,9 @@
       "hit": {
         "fx": "Hit_Neutral.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#70d048",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Leaps and smashes down with a shockwave. 33% recoil.",
@@ -4042,6 +4083,12 @@
         "fx": "Moonlight_Sparkles.None",
         "fps": 20,
         "scale": 1.3
+      },
+      "under": {
+        "fx": "Puff_Pink.None",
+        "fps": 16,
+        "scale": 1.0,
+        "alpha": 0.7
       }
     },
     "behemothblade": {
@@ -4069,7 +4116,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.8
+        "scale": 1.8,
+        "tint": "#b8c0d0",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "A giant sword cut that rushes through every foe in line.",
@@ -4157,7 +4206,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.8
+        "scale": 1.8,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "extra": {
         "kbMul": 2.6,
@@ -4306,7 +4357,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.6,
+        "tint": "#b8c0d0",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Bounds over in heavy hops and lands on the target. Stronger the heavier the user is than the target.",
@@ -4558,7 +4611,9 @@
       "hit": {
         "fx": "Hit_Neutral.None",
         "fps": 24,
-        "scale": 1.3
+        "scale": 1.3,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "land": {
         "fx": "Puff_Brown.None",
@@ -4622,7 +4677,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.6,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "land": {
         "fx": "Hammer_Arm_Smoke.None",
@@ -4673,7 +4730,9 @@
       "hit2": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#f8a8d8",
+        "tintAmt": 0.7
       },
       "shake": 3
     },
@@ -5229,7 +5288,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#8060f0",
+        "tintAmt": 0.7
       },
       "shake": 4,
       "extra": {
@@ -5429,6 +5490,11 @@
       "extra": {
         "desc": "Drums its belly: loses half its HP to max out Attack (+6).",
         "descKo": "배를 두드려 HP 절반을 깎고 공격을 최대(+6)로 올린다."
+      },
+      "under": {
+        "fx": "Circle_Uproar_Red_Out.None",
+        "fps": 20,
+        "scale": 1.6
       }
     },
     "geomancy": {
@@ -6599,7 +6665,9 @@
       "hit2": {
         "fx": "Hit_Neutral.None",
         "fps": 24,
-        "scale": 1.0
+        "scale": 1.0,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Three spinning kicks, each stronger than the last (×1, ×2, ×3). A miss ends it.",
@@ -6627,7 +6695,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.6,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "shake": 8,
       "extra": {
@@ -6692,7 +6762,9 @@
       "hit2": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#70d048",
+        "tintAmt": 0.7
       },
       "shake": 7,
       "extra": {
@@ -6719,7 +6791,9 @@
       "hit2": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.6,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "shake": 9,
       "extra": {
@@ -6748,7 +6822,9 @@
       "hit2": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#806868",
+        "tintAmt": 0.7
       },
       "shake": 6,
       "extra": {
@@ -6948,7 +7024,9 @@
       "hit": {
         "fx": "Hit_Neutral.None",
         "fps": 24,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#d0a858",
+        "tintAmt": 0.7
       },
       "shake": 5,
       "extra": {
@@ -6983,7 +7061,9 @@
       "hit": {
         "fx": "Hit_Neutral.None",
         "fps": 24,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#c8b070",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Curls up and rolls into the target up to 4 times, doubling its power each time. A miss stops it.",
@@ -7070,7 +7150,9 @@
       "hit2": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#b0c830",
+        "tintAmt": 0.7
       },
       "shake": 4,
       "extra": {
@@ -7178,7 +7260,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.6,
+        "tint": "#8060f0",
+        "tintAmt": 0.7
       },
       "shake": 7,
       "extra": {
@@ -7219,7 +7303,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.6,
+        "tint": "#d0a858",
+        "tintAmt": 0.7
       },
       "shake": 9,
       "extra": {
@@ -7347,7 +7433,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.6,
+        "tint": "#b8c0d0",
+        "tintAmt": 0.7
       },
       "extra": {
         "kbMul": 2.4,
@@ -8213,7 +8301,9 @@
       "hit": {
         "fx": "Hit_Neutral.None",
         "fps": 24,
-        "scale": 1.0
+        "scale": 1.0,
+        "tint": "#8060f0",
+        "tintAmt": 0.7
       },
       "extra": {
         "afterBoost": {
@@ -8821,7 +8911,9 @@
       "hit2": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#8060f0",
+        "tintAmt": 0.7
       },
       "shake": 6,
       "extra": {
@@ -8998,7 +9090,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#d0a858",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Gallops over in quick strides and tramples the target.",
@@ -9038,7 +9132,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#b0c830",
+        "tintAmt": 0.7
       },
       "hit2": {
         "fx": "Needle_Arm_Hit.None",
@@ -9224,7 +9320,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.6,
+        "tint": "#a8c0f8",
+        "tintAmt": 0.7
       },
       "ghostTint": "#70f070",
       "shake": 8,
@@ -9263,7 +9361,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#f8d830",
+        "tintAmt": 0.7
       },
       "ghostTint": "#f8f070",
       "shake": 7,
@@ -9401,6 +9501,11 @@
       "extra": {
         "desc": "Waggles a finger: a random attacking skill comes out.",
         "descKo": "손가락을 흔들면 무작위 공격 기술이 나온다."
+      },
+      "under": {
+        "fx": "Music_Notes.None",
+        "fps": 20,
+        "scale": 1.4
       }
     },
     "substitute": {
@@ -9497,6 +9602,11 @@
       "extra": {
         "desc": "A soothing scent cures the status conditions of its whole team.",
         "descKo": "향기로 팀 전체의 상태 이상을 고친다."
+      },
+      "under": {
+        "fx": "Wave_Circle_Green.Dir5",
+        "fps": 16,
+        "scale": 2.2
       }
     },
     "healbell": {
@@ -9608,6 +9718,11 @@
       "extra": {
         "desc": "A veil of water heals 2% HP every second for 15 s.",
         "descKo": "물의 베일이 15초 동안 매초 HP 2% 회복."
+      },
+      "under": {
+        "fx": "Bubbles_Blue.None",
+        "fps": 20,
+        "scale": 1.8
       }
     },
     "ingrain": {
@@ -9659,6 +9774,12 @@
       "extra": {
         "desc": "Swaps its Attack and Defense. Using it again swaps them back.",
         "descKo": "공격과 방어를 바꾼다. 다시 쓰면 원래대로."
+      },
+      "under": {
+        "fx": "Me_First_Rings.None",
+        "fps": 20,
+        "scale": 1.4,
+        "tint": "#f8b048"
       }
     },
     "teleport": {
@@ -9729,6 +9850,13 @@
       "extra": {
         "desc": "Blocks every attack for 0.8 s; foes that touch it get Speed −1.",
         "descKo": "0.8초 동안 모든 공격을 막는다. 접촉한 상대는 스피드 −1."
+      },
+      "under": {
+        "fx": "Protect.None",
+        "fps": 24,
+        "scale": 1.2,
+        "alpha": 0.35,
+        "tint": "#f0f0f0"
       }
     },
     "partingshot": {
@@ -10365,7 +10493,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#f8d830",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Charges in with all its electricity — afterwards it's no longer Electric type.",
@@ -10406,7 +10536,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#f88038",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Bounds over in burning hops and lands on the target. Stronger the heavier the user is than the target.",
@@ -10441,7 +10573,9 @@
       "hit2": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "shake": 7,
       "extra": {
@@ -10459,7 +10593,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "hit2": {
         "fx": "Force_Palm_Hit.None",
@@ -10573,6 +10709,11 @@
         "fx": "Rock_Polish.None",
         "fps": 20,
         "scale": 1.4
+      },
+      "under": {
+        "fx": "Rock_Pieces.None",
+        "fps": 20,
+        "scale": 1.2
       }
     },
     "coil": {
@@ -10584,6 +10725,12 @@
         "fx": "Wrap_White_Front.None",
         "fps": 20,
         "scale": 1.4
+      },
+      "under": {
+        "fx": "Wrap_Green_Back.None",
+        "fps": 20,
+        "scale": 1.6,
+        "tint": "#b070d0"
       }
     },
     "growth": {
@@ -10650,6 +10797,12 @@
         "fx": "Cotton_Spore.None",
         "fps": 20,
         "scale": 1.6
+      },
+      "under": {
+        "fx": "Puff_White.None",
+        "fps": 16,
+        "scale": 1.4,
+        "alpha": 0.8
       }
     },
     "amnesia": {
@@ -10661,6 +10814,11 @@
         "fx": "Emote_Question.None",
         "fps": 20,
         "scale": 1.4
+      },
+      "under": {
+        "fx": "Circle_Small_Blue_In.None",
+        "fps": 16,
+        "scale": 2.0
       }
     },
     "coaching": {
@@ -10912,7 +11070,9 @@
       "hit": {
         "fx": "Hit_Neutral.None",
         "fps": 24,
-        "scale": 1.3
+        "scale": 1.3,
+        "tint": "#a8c0f8",
+        "tintAmt": 0.7
       },
       "shake": 4,
       "extra": {
@@ -10949,7 +11109,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.3
+        "scale": 1.3,
+        "tint": "#a8c0f8",
+        "tintAmt": 0.7
       },
       "shake": 5,
       "extra": {
@@ -11018,7 +11180,9 @@
       "hit": {
         "fx": "Hit_Neutral.None",
         "fps": 24,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#f870b0",
+        "tintAmt": 0.7
       },
       "shake": 3,
       "extra": {
@@ -11219,7 +11383,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#806868",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Throws its held item at the target (80 power). The item is gone afterwards.",
@@ -11658,6 +11824,11 @@
       "extra": {
         "desc": "Stockpiles power (up to 3): Defense and Sp. Def +1 each time. Spit Up and Swallow use it.",
         "descKo": "힘을 비축한다 (최대 3번): 방어·특수방어 +1. 토해내기·꿀꺽이 이것을 쓴다."
+      },
+      "under": {
+        "fx": "Wave_Circle_Yellow.Dir5",
+        "fps": 16,
+        "scale": 1.8
       }
     },
     "swallow": {
@@ -11673,6 +11844,11 @@
       "extra": {
         "desc": "Swallows the stockpile: heals 25% / 50% / 100% HP for 1 / 2 / 3 stocks.",
         "descKo": "비축한 힘을 삼킨다: 1/2/3번이면 HP 25%/50%/100% 회복."
+      },
+      "under": {
+        "fx": "Swallow_Yellow.None",
+        "fps": 20,
+        "scale": 1.4
       }
     },
     "batonpass": {
@@ -11708,6 +11884,11 @@
       "extra": {
         "desc": "Copies the skill the foe just used and uses it right back.",
         "descKo": "상대가 방금 쓴 기술을 그대로 따라 한다."
+      },
+      "under": {
+        "fx": "Copycat_Back.None",
+        "fps": 20,
+        "scale": 1.4
       }
     },
     "copycat": {
@@ -12329,7 +12510,9 @@
       "hit": {
         "fx": "Hit_Neutral.None",
         "fps": 24,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#f88038",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Rolls in wrapped in fire, twice. 10% burn; thaws the user.",
@@ -12363,7 +12546,9 @@
       "hit": {
         "fx": "Hit_Neutral.None",
         "fps": 24,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#98e0f8",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Curls into a ball of ice and rolls in up to 4 times, doubling each hit. A miss stops it.",
@@ -12406,7 +12591,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.6,
+        "tint": "#a8c0f8",
+        "tintAmt": 0.7
       },
       "ghostTint": "#f8f0a0",
       "shake": 8,
@@ -12505,13 +12692,20 @@
       "range": 9999,
       "time": 0.4,
       "over": {
-        "fx": "Rage.None",
-        "fps": 30,
-        "scale": 1.0
+        "fx": "Mega_Background_Red.None",
+        "fps": 20,
+        "scale": 0.8,
+        "alpha": 0.8
       },
       "extra": {
         "desc": "Sheds its own body: loses half its HP for Attack, Sp. Atk and Speed +2.",
         "descKo": "자신의 몸을 깎아 HP 절반을 쓰고 공격·특수공격·스피드 +2."
+      },
+      "under": {
+        "fx": "Puff_Red.None",
+        "fps": 20,
+        "scale": 1.2,
+        "alpha": 0.8
       }
     },
     "stuffcheeks": {
@@ -12547,6 +12741,11 @@
       "extra": {
         "desc": "In 2vs2: decorates its partner — Attack and Sp. Atk +2.",
         "descKo": "2vs2: 동료를 장식해 공격·특수공격 +2."
+      },
+      "under": {
+        "fx": "Captivate_Sparkles.None",
+        "fps": 20,
+        "scale": 1.6
       }
     },
     "shedtail": {
@@ -12762,7 +12961,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#f870b0",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Charges behind a psychic shield. Defense +1.",
@@ -13651,7 +13852,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#f8d830",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "A thunderbolt-wrapped charge. ×2 if Fusion Flare was used in the last 3 s.",
@@ -13739,7 +13942,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.3
+        "scale": 1.3,
+        "tint": "#d0a858",
+        "tintAmt": 0.7
       },
       "land": {
         "fx": "Earthquake_Ranger.None",
@@ -13809,7 +14014,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.6,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Risks it all: deals damage equal to its remaining HP, then faints.",
@@ -13872,6 +14079,11 @@
       "extra": {
         "desc": "In 2vs2: its partner's next attack (within 4 s) is ×1.5.",
         "descKo": "2vs2: 동료의 다음 공격(4초 안)의 위력이 1.5배."
+      },
+      "under": {
+        "fx": "Circle_Small_Yellow_Out.None",
+        "fps": 16,
+        "scale": 2.2
       }
     },
     "metalburst": {
@@ -14036,7 +14248,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#8060f0",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Charges in. With a commanding Tatsugiri inside, Attack +1.",
@@ -14233,7 +14447,9 @@
       "hit2": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.3
+        "scale": 1.3,
+        "tint": "#70d048",
+        "tintAmt": 0.7
       },
       "tint": "rgba(255,250,180,0.2)",
       "shake": 7,
@@ -14951,6 +15167,11 @@
       "extra": {
         "desc": "Flops and splashes around. Nothing happens at all.",
         "descKo": "펄떡펄떡 튀어 오른다. 아무 일도 일어나지 않는다."
+      },
+      "under": {
+        "fx": "Bubbles_Blue.None",
+        "fps": 20,
+        "scale": 1.4
       }
     },
     "flail": {
@@ -15164,7 +15385,9 @@
       "hit": {
         "fx": "Hit_Neutral.None",
         "fps": 24,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#a8c0f8",
+        "tintAmt": 0.7
       },
       "hit2": {
         "fx": "Fury_Attack.Dir8",
@@ -15181,7 +15404,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.1
+        "scale": 1.1,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "style": "twin",
       "hitGap": 0.16,
@@ -15274,6 +15499,11 @@
       "extra": {
         "desc": "Pulls into its shell: Defense +1.",
         "descKo": "껍질에 숨어 방어 +1."
+      },
+      "under": {
+        "fx": "Wave_Circle_Blue.Dir5",
+        "fps": 16,
+        "scale": 1.8
       }
     },
     "mudslap": {
@@ -15564,7 +15794,9 @@
       "hit": {
         "fx": "Hit_Neutral.None",
         "fps": 20,
-        "scale": 1.3
+        "scale": 1.3,
+        "tint": "#8060c0",
+        "tintAmt": 0.7
       },
       "hit2": {
         "fx": "Smoke_Purple.None",
@@ -15658,6 +15890,11 @@
       "extra": {
         "desc": "Sharpens its claws: Attack +1.",
         "descKo": "손톱을 갈아 공격 +1."
+      },
+      "under": {
+        "fx": "Rock_Polish_Cuts_Dark.None",
+        "fps": 24,
+        "scale": 1.2
       }
     },
     "smokescreen": {
@@ -15719,7 +15956,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#f8d830",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Electrified charge. Recoil 1/3 of the damage; 10% paralysis.",
@@ -16378,7 +16617,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.3
+        "scale": 1.3,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "style": "trip",
       "land": {
@@ -17547,7 +17788,9 @@
       "hit": {
         "fx": "Hit_Neutral.None",
         "fps": 24,
-        "scale": 1.0
+        "scale": 1.0,
+        "tint": "#b060d0",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "A toxic stinger. 30% poison.",
@@ -17858,7 +18101,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.5
+        "scale": 1.5,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "style": "axe",
       "hop": 30,
@@ -18013,6 +18258,12 @@
       "extra": {
         "desc": "Curls up: Defense +1, and its next Rollout / Ice Ball is ×2.",
         "descKo": "몸을 웅크려 방어 +1. 다음 구르기·아이스볼의 위력 2배."
+      },
+      "under": {
+        "fx": "Wave_Circle_White.Dir5",
+        "fps": 16,
+        "scale": 1.6,
+        "tint": "#f0d8a0"
       }
     },
     "covet": {
@@ -18171,7 +18422,9 @@
       "hit2": {
         "fx": "Hit_Neutral.None",
         "fps": 20,
-        "scale": 1.1
+        "scale": 1.1,
+        "tint": "#8060f0",
+        "tintAmt": 0.7
       },
       "shake": 4,
       "extra": {
@@ -18220,6 +18473,11 @@
       "extra": {
         "desc": "In 2vs2: lets its partner go first — the partner's skills recharge 1.5 s right away.",
         "descKo": "2vs2: 동료에게 순서를 양보해 동료의 기술이 바로 1.5초 충전된다."
+      },
+      "under": {
+        "fx": "Circle_Small_Pink_Out.None",
+        "fps": 16,
+        "scale": 2.0
       }
     },
     "entrainment": {
@@ -18297,6 +18555,12 @@
       "extra": {
         "desc": "Presses a pressure point: one random stat +2.",
         "descKo": "지압으로 무작위 능력 하나가 +2."
+      },
+      "under": {
+        "fx": "Print_Hand.None",
+        "fps": 16,
+        "scale": 1.8,
+        "tint": "#f8a0c0"
       }
     },
     "simplebeam": {
@@ -18463,7 +18727,9 @@
       "hit": {
         "fx": "Hit_Neutral.None",
         "fps": 20,
-        "scale": 1.3
+        "scale": 1.3,
+        "tint": "#b060d0",
+        "tintAmt": 0.7
       },
       "style": "trip",
       "land": {
@@ -18730,7 +18996,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 2.0
+        "scale": 2.0,
+        "tint": "#f870b0",
+        "tintAmt": 0.7
       },
       "hit2": {
         "fx": "Captivate_Sparkles.None",
@@ -18778,6 +19046,11 @@
       "extra": {
         "desc": "Tells a chilling joke: snow for 20 s, then it switches out (Trio).",
         "descKo": "썰렁한 농담: 20초 동안 눈이 내리고, 교체한다 (트리오)."
+      },
+      "under": {
+        "fx": "Icy_Wind_Particle.None",
+        "fps": 20,
+        "scale": 1.6
       }
     },
     "clangoroussoul": {
@@ -19166,6 +19439,12 @@
       "extra": {
         "desc": "Concentrates: its next attack (within 4 s) is a critical hit.",
         "descKo": "정신을 집중해 다음 공격(4초 안)이 반드시 급소에 맞는다."
+      },
+      "under": {
+        "fx": "Circle_Small_Blue_In.None",
+        "fps": 16,
+        "scale": 2.2,
+        "tint": "#f86060"
       }
     },
     "rage": {
@@ -19872,7 +20151,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.3
+        "scale": 1.3,
+        "tint": "#b0c830",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Rolls over the target. 30% flinch; ×2 against a Minimized target.",
@@ -19887,7 +20168,9 @@
       "impact": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.6,
+        "tint": "#b0c830",
+        "tintAmt": 0.7
       },
       "shake": 6,
       "hit2": {
@@ -19905,7 +20188,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.6,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "style": "throw",
       "shake": 5,
@@ -19984,7 +20269,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.3
+        "scale": 1.3,
+        "tint": "#8060f0",
+        "tintAmt": 0.7
       },
       "shake": 5,
       "extra": {
@@ -20204,11 +20491,16 @@
       "over": {
         "fx": "Lucky_Chant_Star_Yellow.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 2.0
       },
       "extra": {
         "desc": "Congratulations! It celebrates. Nothing else happens.",
         "descKo": "축하해요! 축하한다. 그 밖에는 아무 일도 없다."
+      },
+      "under": {
+        "fx": "Flatter_Confetti.None",
+        "fps": 20,
+        "scale": 2.6
       }
     },
     "tearfullook": {
@@ -20254,6 +20546,11 @@
       "extra": {
         "desc": "In 2vs2: a fragrant mist raises its partner's Sp. Def +1.",
         "descKo": "2vs2: 향기로운 안개로 동료의 특수방어 +1."
+      },
+      "under": {
+        "fx": "Wave_Circle_Pink.Dir5",
+        "fps": 16,
+        "scale": 2.2
       }
     },
     "powdersnow": {
@@ -20559,7 +20856,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "A lightning-fast kick: Defense −1.",
@@ -20739,7 +21038,9 @@
       "hit": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#e05040",
+        "tintAmt": 0.7
       },
       "extra": {
         "desc": "Three arrows. High critical-hit ratio; 50%: Defense −1; 30% flinch.",
@@ -20979,7 +21280,9 @@
       "hit2": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#a8c0f8",
+        "tintAmt": 0.7
       },
       "shake": 7,
       "extra": {
@@ -21004,7 +21307,9 @@
       "hit2": {
         "fx": "Hit_Super_Effective.None",
         "fps": 20,
-        "scale": 1.0
+        "scale": 1.0,
+        "tint": "#58a8f8",
+        "tintAmt": 0.7
       },
       "shake": 4,
       "extra": {
