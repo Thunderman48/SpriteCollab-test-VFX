@@ -535,9 +535,9 @@
       "anim": "Attack",
       "range": 320,
       "muzzle": {
-        "fx": "Psycho_Cut.None",
-        "fps": 40,
-        "scale": 1.4
+        "fx": "Psycho_Cut_Cut.None",
+        "fps": 24,
+        "scale": 1.6
       },
       "projectile": {
         "fx": "Psycho_Cut_Shot.Dir8",
@@ -552,14 +552,19 @@
         "life": 1.2
       },
       "hit": {
-        "fx": "Psycho_Cut_Hole.None",
-        "fps": 36,
-        "scale": 1.4
+        "fx": "Psycho_Cut_Cut.None",
+        "fps": 24,
+        "scale": 1.8
       },
       "extra": {
         "pierce": true,
         "desc": "The blade pierces through every foe in line.",
         "descKo": "칼날이 직선상의 모든 상대를 관통한다."
+      },
+      "hit2": {
+        "fx": "Psycho_Shift_Hit.None",
+        "fps": 30,
+        "scale": 1.0
       }
     },
     "psychic": {
@@ -3101,7 +3106,7 @@
       "projectile": {
         "fx": "Dragon_Pulse_Ball.None",
         "fps": 20,
-        "scale": 1.1,
+        "scale": 1.6500000000000001,
         "loop": true,
         "speed": 330,
         "radius": 12,
@@ -9064,16 +9069,15 @@
       "reach": 52,
       "arc": 1.3,
       "arcFx": {
-        "fx": "Psycho_Cut.None",
+        "fx": "Slash_RSE.None",
         "fps": 24,
-        "scale": 1.4,
-        "tint": "#f070c8",
-        "alpha": 0.85
+        "scale": 1.6,
+        "tint": "#f070c8"
       },
       "hit": {
         "fx": "Psycho_Cut_Cut.None",
         "fps": 24,
-        "scale": 1.4
+        "scale": 1.6
       },
       "hit2": {
         "fx": "Psycho_Shift_Hit.None",
@@ -11249,9 +11253,10 @@
       "glide": 0.2,
       "swoopTime": 0.24,
       "trail": {
-        "fx": "Psycho_Cut_Hole.None",
-        "fps": 24,
-        "scale": 0.8
+        "fx": "Wave_Circle_Pink.Dir5",
+        "fps": 20,
+        "scale": 0.6,
+        "alpha": 0.7
       },
       "impact": {
         "fx": "Psycho_Shift_Hit.None",
@@ -13048,9 +13053,10 @@
         "alpha": 0.6
       },
       "trail": {
-        "fx": "Psycho_Cut_Hole.None",
-        "fps": 24,
-        "scale": 0.7
+        "fx": "Wave_Circle_Pink.Dir5",
+        "fps": 20,
+        "scale": 0.6,
+        "alpha": 0.7
       },
       "impact": {
         "fx": "Psycho_Shift_Hit.None",
