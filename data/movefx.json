@@ -4305,6 +4305,25 @@
       "extra": {
         "desc": "A very fast, long-range shot. High critical-hit ratio.",
         "descKo": "아주 빠르고 멀리 가는 저격. 급소에 맞기 쉽다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(0,15,40,0.45)",
+          "time": 0.9,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "target",
+            "fx": {
+              "fx": "Lock_On.None",
+              "fps": 20,
+              "scale": 1.4
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "hurricane": {
@@ -4755,6 +4774,39 @@
       "extra": {
         "desc": "A song of bubbles around the user (sound).",
         "descKo": "주위로 퍼지는 물거품 노래 (소리 기술)."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(0,20,40,0.4)",
+          "time": 1.4,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Music_Notes.None",
+              "fps": 20,
+              "scale": 1.2,
+              "tint": "#80c8f8"
+            },
+            "n": 5,
+            "r": 40,
+            "every": 0.06
+          },
+          {
+            "t": 0.3,
+            "at": "field",
+            "fx": {
+              "fx": "Bubble_Pop_Blue.None",
+              "fps": 20,
+              "scale": 1.4
+            },
+            "n": 6,
+            "every": 0.06
+          }
+        ]
       }
     },
     "snowscape": {
@@ -5655,7 +5707,26 @@
         "tint": "#f8a8d8",
         "tintAmt": 0.7
       },
-      "shake": 3
+      "shake": 3,
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,0,30,0.4)",
+          "time": 1.0,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.3,
+            "at": "target",
+            "fx": {
+              "fx": "Mega_Background_White.None",
+              "fps": 20,
+              "scale": 0.8,
+              "tint": "#f8a0d8"
+            }
+          }
+        ]
+      }
     },
     "liquidation": {
       "behavior": "melee",
@@ -6949,6 +7020,20 @@
       "extra": {
         "desc": "Lobs a salt crystal where the target stands: salt eats at it for 8 s (twice as fast on Water and Steel types).",
         "descKo": "상대가 있는 곳에 소금 덩어리를 던진다: 8초 동안 소금이 몸을 갉아먹는다 (물·강철 타입은 2배)."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Sand_Tomb_Sand_White.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "armorcannon": {
@@ -9194,6 +9279,20 @@
       "extra": {
         "desc": "Priority: a jet-propelled punch that keeps speeding up.",
         "descKo": "선제공격: 물을 분사하며 점점 빨라지는 펀치."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Hydro_Pump_RSE.Dir1",
+              "fps": 16,
+              "scale": 1.4
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "glaiverush": {
@@ -10521,6 +10620,22 @@
       "extra": {
         "desc": "The whole family attacks: 1-10 hits in a row, each 90% likely to follow the last (Skill Link: always 10).",
         "descKo": "가족 모두가 공격한다: 1~10번 연속 공격 (스킬링크: 항상 10번)."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.2,
+            "at": "ring",
+            "fx": {
+              "fx": "Scratch.Dir1",
+              "fps": 24,
+              "scale": 1.0
+            },
+            "n": 6,
+            "r": 24,
+            "every": 0.08
+          }
+        ]
       }
     },
     "rockblast": {
@@ -10825,6 +10940,28 @@
         "pierce": true,
         "desc": "A stream of scalding steam. In sun it's ×1.5 instead of weakened.",
         "descKo": "뜨거운 증기를 뿜는다. 쾌청이면 약해지지 않고 1.5배."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,30,20,0.35)",
+          "time": 1.0,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Smoke_White.None",
+              "fps": 20,
+              "scale": 0.9,
+              "alpha": 0.6
+            },
+            "n": 4,
+            "r": 34,
+            "every": 0.05
+          }
+        ]
       }
     },
     "fleurcannon": {
@@ -11041,6 +11178,47 @@
         "noChargeRain": true,
         "desc": "Charges electricity (Sp. Atk +1), then fires a bolt. In rain it fires with no charge.",
         "descKo": "전기를 모은 뒤 (특수공격 +1) 번개를 쏜다. 비가 오면 바로 쏜다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(10,15,40,0.5)",
+          "time": 1.6,
+          "fade": 0.2
+        },
+        "flash": [
+          {
+            "t": 0.9,
+            "color": "rgba(200,230,255,0.45)",
+            "time": 0.2
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Charge_Up.None",
+              "fps": 20,
+              "scale": 1.6,
+              "tint": "#80c8ff"
+            },
+            "follow": true,
+            "layer": "under"
+          },
+          {
+            "t": 0.1,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Spark.None",
+              "fps": 20,
+              "scale": 1.2,
+              "tint": "#a0d8ff"
+            },
+            "n": 5,
+            "r": 36,
+            "every": 0.08
+          }
+        ]
       }
     },
     "precipiceblades": {
@@ -11511,6 +11689,32 @@
       "extra": {
         "desc": "Two heavy blows with its hex-nut arms, left then right. 30% flinch.",
         "descKo": "육각 너트 팔로 왼쪽, 오른쪽 두 번 강타한다. 30% 풀죽음."
+      },
+      "cinema": {
+        "shake": [
+          {
+            "t": 0.3,
+            "amt": 8,
+            "time": 0.3
+          },
+          {
+            "t": 0.55,
+            "amt": 8,
+            "time": 0.3
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Metal_Burst_Charge.None",
+              "fps": 24,
+              "scale": 1.2
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "dragontail": {
@@ -11668,6 +11872,26 @@
       "extra": {
         "desc": "A slash with a blade of psychic light. ×1.5 in Electric Terrain.",
         "descKo": "빛의 칼로 벤다. 일렉트릭필드에서 1.5배."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,0,30,0.4)",
+          "time": 0.9,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Psycho_Cut_Cut.None",
+              "fps": 24,
+              "scale": 1.4,
+              "tint": "#80f0a0"
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "fishiousrend": {
@@ -11691,6 +11915,20 @@
         "firstStrike": true,
         "desc": "Bites with its gills. ×2 if the target hasn't attacked in the last 2 s.",
         "descKo": "아가미로 문다. 상대가 2초 동안 공격하지 않았다면 위력 2배."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Aqua_Ring.None",
+              "fps": 20,
+              "scale": 1.0
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "tailslap": {
@@ -11858,6 +12096,22 @@
         "firstStrike": true,
         "desc": "Stabs with an electrified beak. ×2 if the target hasn't attacked in the last 2 s.",
         "descKo": "전기를 띤 부리로 찌른다. 상대가 2초 동안 공격하지 않았다면 위력 2배."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Charge_Up.None",
+              "fps": 20,
+              "scale": 1.2,
+              "tint": "#f8e040"
+            },
+            "follow": true,
+            "layer": "under"
+          }
+        ]
       }
     },
     "smartstrike": {
@@ -11944,6 +12198,22 @@
       "extra": {
         "desc": "Spins through the target, poisoning it, and blows away the foe's hazards.",
         "descKo": "회전하며 상대를 독에 걸리게 하고, 상대가 깔아 둔 압정과 바위를 날려 버린다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.1,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Poison_Trap_Spike.None",
+              "fps": 20,
+              "scale": 0.8
+            },
+            "n": 6,
+            "r": 40,
+            "every": 0.04
+          }
+        ]
       }
     },
     "dragonascent": {
@@ -13234,6 +13504,20 @@
       "extra": {
         "desc": "Rolls in on a wheel of energy. Speed +1. Hunger Switch: Electric, then Dark, every other use.",
         "descKo": "에너지 바퀴를 굴려 돌진한다. 스피드 +1. 꼬르륵스위치: 쓸 때마다 전기 ↔ 악 타입."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Charge_Beam_Start.None",
+              "fps": 24,
+              "scale": 1.0
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "doubleshock": {
@@ -15617,6 +15901,24 @@
       "extra": {
         "desc": "A fiery spice: the target's Attack +2 but its Defense −2.",
         "descKo": "매운 추출물: 상대의 공격 +2, 대신 방어 −2."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,5,0,0.35)",
+          "time": 1.0,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.3,
+            "at": "target",
+            "fx": {
+              "fx": "Flare_Blitz_Hit_Back.None",
+              "fps": 24,
+              "scale": 1.0
+            }
+          }
+        ]
       }
     },
     "teeterdance": {
@@ -15746,6 +16048,22 @@
       "extra": {
         "desc": "Dives underground and bursts up under the target three times in a row.",
         "descKo": "땅속으로 들어가 상대 밑에서 연속으로 3번 튀어나온다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.35,
+            "at": "ring",
+            "fx": {
+              "fx": "Water_Spout_Splash.None",
+              "fps": 24,
+              "scale": 0.9
+            },
+            "n": 3,
+            "r": 22,
+            "every": 0.1
+          }
+        ]
       }
     },
     "psyshieldbash": {
@@ -15948,6 +16266,21 @@
       "extra": {
         "desc": "Lobs a bomb of sticky syrup: the target's Speed drops every second for 3 s.",
         "descKo": "끈적한 시럽 폭탄을 던진다: 3초 동안 매초 상대의 스피드가 떨어진다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Bubble_Clump_Green.None",
+              "fps": 20,
+              "scale": 1.2,
+              "tint": "#e0a040"
+            },
+            "oy": -20
+          }
+        ]
       }
     },
     "appleacid": {
@@ -15978,6 +16311,20 @@
       "extra": {
         "desc": "A tart apple of acid. Sp. Def −1.",
         "descKo": "신맛 나는 사과 산. 특수방어 −1."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Acid_Green.None",
+              "fps": 20,
+              "scale": 1.0
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "gravapple": {
@@ -16011,6 +16358,33 @@
       "extra": {
         "desc": "Drops a giant apple from above. Defense −1; ×1.5 under Gravity.",
         "descKo": "위에서 거대한 사과를 떨어뜨린다. 방어 −1. 중력 상태에서 1.5배."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,10,0,0.35)",
+          "time": 1.2,
+          "fade": 0.2
+        },
+        "shake": [
+          {
+            "t": 0.7,
+            "amt": 7,
+            "time": 0.3
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.7,
+            "at": "target",
+            "fx": {
+              "fx": "Wave_Circle_White.Dir5",
+              "fps": 18,
+              "scale": 2.0,
+              "tint": "#f08060"
+            },
+            "layer": "under"
+          }
+        ]
       }
     },
     "matchagotcha": {
@@ -17317,6 +17691,26 @@
         "fx": "Dragon_Pulse_Particle_Red.Dir2",
         "fps": 16,
         "scale": 1.2
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(0,15,40,0.4)",
+          "time": 1.0,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Emote_Exclaim.None",
+              "fps": 16,
+              "scale": 1.8
+            },
+            "oy": -34,
+            "follow": true
+          }
+        ]
       }
     },
     "toxicthread": {

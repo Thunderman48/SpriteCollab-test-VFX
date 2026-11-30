@@ -703,7 +703,8 @@ class Game {
       ctx.fillStyle = wt;
       ctx.fillRect(-10, -10, W + 20, H + 20);
     }
-    for (const t of this.backdrops) {
+    // At most the two latest backdrops, so overlapping signature moves in 2v2 / Trio don't black the arena out.
+    for (const t of this.backdrops.slice(-2)) {
       // Fades in and out over `fade` seconds, holds in between.
       ctx.save();
       ctx.globalAlpha = Math.max(0, Math.min(1, t.t / t.fade, (t.time - t.t) / t.fade));
