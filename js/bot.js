@@ -53,10 +53,18 @@ export class Bot {
 
     // Moves only fire while standing still: stop when one is ready (or while attacking).
     const ready = (me.lock ? [me.lock.id] : me.moves).find((id) => me.cd[id] <= 0 && wantsMove(g, me, id, foe)) || me.wantsStruggle(foe);
-    if (me.cast || ready || me.stunned) {
+    // Skills only charge while moving: if a "ready" move keeps failing to start (Taunt, Disable...),
+    // don't stand there forever — walk on for a moment.
+    this.stillT = me.cast ? 0 : this.stillT || 0;
+    this.walkT = Math.max(0, (this.walkT || 0) - dt);
+    if ((me.cast || ready || me.stunned) && this.walkT <= 0) {
       x = 0;
       y = 0;
-    }
+      if (!me.cast && !me.stunned && (this.stillT += dt) > 0.8) {
+        this.stillT = 0;
+        this.walkT = 0.5;
+      }
+    } else if (!me.cast) this.stillT = 0;
 
     // Dodge incoming projectiles / standing in a warning circle / point-blank dashes.
     let danger = null;

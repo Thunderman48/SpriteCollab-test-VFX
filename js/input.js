@@ -153,7 +153,7 @@ export class Input {
   setHumans(slots, teams, canSwitch) {
     this.humans = slots;
     const quad = slots.length > 2;
-    document.body.dataset.touchLayout = quad ? 'quad' : 'half';
+    document.body.dataset.touchLayout = quad ? 'quad' : slots.length === 1 ? 'single' : 'half';
     this.btns.forEach((b, i) => {
       const k = slots.indexOf(i);
       const on = k >= 0;
