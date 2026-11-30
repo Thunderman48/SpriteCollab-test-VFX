@@ -1,7 +1,7 @@
 // Screens in the PMD: Origins style: title menu, settings, team setup (versus screen with a mode
 // dropdown), Pokémon editor, fight HUD (2-4 players), message log, pause/result menus, credits.
 // Everything works with mouse/touch, keyboard (arrows/WASD + Enter, Esc = back) or a gamepad.
-import { DB, statsFor, HP_SCALE, effectiveness } from './combat.js';
+import { DB, statsFor, HP_SCALE, effectiveness, PACES, PACE_ORDER, setPace } from './combat.js';
 import { moveEffectText } from './movetext.js';
 import { SpriteAnimator } from './sprite.js';
 import { MOVEFX } from './moves.js';
@@ -20,7 +20,7 @@ const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const TYPE_ORDER = ['???', 'Bug', 'Dark', 'Dragon', 'Electric', 'Fairy', 'Fighting', 'Fire', 'Flying', 'Ghost', 'Grass', 'Ground', 'Ice', 'Normal', 'Poison', 'Psychic', 'Rock', 'Steel', 'Water'];
 const TABS = ['Stats', 'Skills', 'Equipment', 'Personality'];
 const OVERLAYS = ['settings', 'credits', 'info', 'editor', 'pause', 'result'];
-export const VERSION = 'v3.10';
+export const VERSION = 'v3.11';
 
 const KEYS = {
   up: ['ArrowUp', 'KeyW'],
@@ -176,6 +176,7 @@ export class UI {
     enforceRules(this.setup); // never show an illegal team (legendary limit, All Legendary, Mirror)
     const mode = MODES[this.setup.mode];
     const rule = RULES[this.setup.rule];
+    const pace = setPace(this.setup.pace); // the editor's arena HP follows the chosen pace
     const root = $('#setup');
     const panel = (slot) => {
       const team = teamOf(this.setup.mode, slot);
@@ -219,13 +220,15 @@ export class UI {
         <div class="topbar-title yellow">${t('teamSetup')}</div>
         <div class="mode-dd ${this.ddOpen ? 'open' : ''}">
           <button class="win nav mode-btn" type="button" aria-haspopup="listbox" aria-expanded="${this.ddOpen}">
-            ${t('m_' + mode.id)} <span class="dim">·</span> ${t('rule_' + rule.id)} <i class="dd-arrow"></i>
+            ${t('m_' + mode.id)} <span class="dim">·</span> ${t('rule_' + rule.id)}${pace === 'dogfight' ? ` <span class="dim">·</span> <span class="yellow">${t('pace_dogfight')}</span>` : ''} <i class="dd-arrow"></i>
           </button>
           <div class="win solid dd-list" role="listbox">
             <div class="cyan dd-head">${t('gameMode')}</div>
             <ul class="menu">${MODE_ORDER.map((id) => `<li class="nav ${id === mode.id ? 'sel' : ''}" data-mode="${id}" role="option">${t('m_' + id)} <span class="dim">${MODES[id].short}</span></li>`).join('')}</ul>
             <div class="cyan dd-head">${t('rules')}</div>
             <ul class="menu">${RULE_ORDER.map((id) => `<li class="nav ${id === rule.id ? 'sel' : ''}" data-rule="${id}" role="option">${t('rule_' + id)}</li>`).join('')}</ul>
+            <div class="cyan dd-head">${t('pace')}</div>
+            <ul class="menu">${PACE_ORDER.map((id) => `<li class="nav ${id === pace ? 'sel' : ''}" data-pace="${id}" role="option">${t('pace_' + id)} <span class="dim">${t('pace_' + id + '_d')}</span></li>`).join('')}</ul>
           </div>
         </div>
       </div>
@@ -246,6 +249,7 @@ export class UI {
       li.addEventListener('click', () => {
         if (li.dataset.mode) this.setup.mode = li.dataset.mode;
         if (li.dataset.rule) this.setup.rule = li.dataset.rule;
+        if (li.dataset.pace) this.setup.pace = li.dataset.pace;
         this.game.sfx('go');
         this.ddOpen = false;
         this.renderSetup();

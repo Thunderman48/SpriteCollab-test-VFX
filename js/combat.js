@@ -1,9 +1,24 @@
 // Stats + damage, loosely following the main-series formulas at level 50.
 
 export const LEVEL = 50;
-export const HP_SCALE = 2; // HP is the main-series value doubled (damage uses the original formula)
-export const HEAL_MUL = 0.5; // every heal restores half as much as in the main series
-export const HP_FX = 0.5; // every max-HP-based effect (chip damage, hazards, HP costs, Super Fang...) is half as strong
+// Battle pace. Normal: HP is the main-series value ×2 (damage keeps the original formula), heals and every
+// max-HP-based effect (chip damage, hazards, HP costs, Super Fang...) are halved. Dogfight doubles that again:
+// HP ×4, heals and HP-based effects ×¼. These are live bindings: setPace() switches them for the next battle.
+export const PACES = {
+  normal: { id: 'normal', hp: 2, heal: 0.5, fx: 0.5 },
+  dogfight: { id: 'dogfight', hp: 4, heal: 0.25, fx: 0.25 },
+};
+export const PACE_ORDER = ['normal', 'dogfight'];
+export let HP_SCALE = 2;
+export let HEAL_MUL = 0.5;
+export let HP_FX = 0.5;
+export function setPace(id) {
+  const p = PACES[id] || PACES.normal;
+  HP_SCALE = p.hp;
+  HEAL_MUL = p.heal;
+  HP_FX = p.fx;
+  return p.id;
+}
 export const DB = { pokedex: {}, moves: {}, typechart: {}, natures: {}, abilities: {} };
 
 /** Nature multiplier for a stat (×1.1 raised, ×0.9 lowered). */

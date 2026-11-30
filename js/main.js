@@ -1,6 +1,6 @@
 // Pokémon Clash — boot, game loop, arena rendering, battles (Showdown / Trio / 2vs2), hits.
 import { loadJSON, loadImage, loadFighterArt, loadParticle, loadBeam } from './assets.js';
-import { DB, computeDamage, HP_FX } from './combat.js';
+import { DB, computeDamage, HP_FX, setPace } from './combat.js';
 import * as FXE from './effects.js';
 import { defaultBuild, loadTeam, saveTeam } from './builds.js';
 import { Fighter } from './fighter.js';
@@ -475,6 +475,7 @@ class Game {
     }
     this.mode = mode;
     this.rule = setup.rule || 'standard';
+    this.pace = setPace(setup.pace); // Normal / Dogfight: HP, heal and HP-effect scales for this battle
     this.lastSetup = JSON.parse(JSON.stringify(setup));
     this.objects = [];
     this.timers = [];
