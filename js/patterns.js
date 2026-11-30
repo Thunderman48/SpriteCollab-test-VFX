@@ -61,7 +61,7 @@ export const PROJ = {
     const pd = cast.def.projectile;
     // Population Bomb: up to 10 hits, each one 90% likely to follow the last.
     const mh = cast.move.multihit;
-    let n = typeof mh === 'number' ? mh : FXE.ab(c, 'skilllink') ? pd.max || 5 : [2, 2, 2, 3, 3, 3, 4, 5][Math.floor(Math.random() * 8)]; // Twineedle: always 2
+    let n = c.ash === true && cast.move.id === 'watershuriken' ? 3 : typeof mh === 'number' ? mh : FXE.ab(c, 'skilllink') ? pd.max || 5 : [2, 2, 2, 3, 3, 3, 4, 5][Math.floor(Math.random() * 8)]; // Twineedle: always 2
     if (pd.chain && !FXE.ab(c, 'skilllink')) for (n = 1; n < pd.max && Math.random() < pd.chain; n++);
     if (!mh) n = pd.max || 3; // a single move split into shots (Ember, Air Cutter): always the full set
     const hits = { n: 0 };

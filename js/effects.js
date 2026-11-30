@@ -2,7 +2,7 @@
 // weather, move side effects (secondary chances, drain, recoil...) and abilities.
 // Data: data/moves.json (original effects from @pkmn/dex), data/movefx.json `extra`
 // (this game's extra properties) and data/abilityfx.json (ability texts).
-import { DB, effectiveness, LEVEL, HP_FX } from './combat.js';
+import { DB, effectiveness, LEVEL, HP_FX, STAGE_DIV, statsFor } from './combat.js';
 import { MOVEFX } from './moves.js';
 import { Effect, FloatText } from './vfx.js';
 import { t } from './i18n.js';
@@ -94,7 +94,8 @@ function setSide(game, c, id) {
 /** Trick Room: for 10 s slower Pokémon move and recharge faster. Using it again ends it. */
 export const trickRoom = (game) => game.room?.id === 'trickroom';
 // Stat stages at half strength: +1 = ×1.25 (games ×1.5), +6 = ×2.5; −1 = ×0.8, −6 = ×0.4.
-export const stageMul = (n) => (n >= 0 ? (4 + n) / 4 : 4 / (4 - n));
+// Dogfight halves them again (STAGE_DIV 8): +1 = ×1.125, +6 = ×1.75.
+export const stageMul = (n) => (n >= 0 ? (STAGE_DIV + n) / STAGE_DIV : STAGE_DIV / (STAGE_DIV - n));
 const chance = (pct) => Math.random() * 100 < pct;
 const say = (game, key, vars) => game.ui?.log(t(key, vars));
 const float = (game, f, text, color, big = false) => game.addEffect(new FloatText(text, f.x + (Math.random() - 0.5) * 8, f.y - 30, color, big));
@@ -1283,7 +1284,7 @@ export function damageMods(game, att, def, cast) {
   const m = cast.move;
   const x = MOVEFX.moves[m.id]?.extra || {};
   let mul = 1;
-  let power = m.power;
+  let power = m.id === 'watershuriken' && att.ash === true ? 20 : m.power; // Ash-Greninja's Water Shuriken
   const type = moveType(att, m);
   const pinch = att.hp <= att.maxHp / 3;
   const PINCH = { blaze: 'Fire', overgrow: 'Grass', torrent: 'Water', swarm: 'Bug' };
@@ -2748,8 +2749,60 @@ export function onKnockOut(game, killer, move = null, victim = null) {
   }
   if (ab(killer, 'battlebond')) {
     ability(game, killer);
-    boost(game, killer, { atk: 1, spa: 1, spe: 1 }, killer);
+    // Greninja: the Bond Phenomenon turns it into Ash-Greninja (Gen 7). Anyone else: Atk / Sp. Atk / Speed +1 (Gen 9).
+    if (killer.data.key === 'greninja') {
+      if (!killer.ash) bondPhenomenon(game, killer);
+    } else boost(game, killer, { atk: 1, spa: 1, spe: 1 }, killer);
   }
+}
+
+/**
+ * Bond Phenomenon (anime) / Battle Bond (Sun & Moon): a turbulent veil of water swallows Greninja, then bursts —
+ * it comes out as Ash-Greninja, with Ash's colours and a huge Water Shuriken on its back.
+ * Ash-Greninja's base stats (72/145/67/153/71/132); its Water Shuriken always hits 3 times at 20 power.
+ */
+const ASH_BASE = { hp: 72, atk: 145, def: 67, spa: 153, spd: 71, spe: 132 };
+function bondPhenomenon(game, f) {
+  f.ash = 'forming';
+  f.invuln = Math.max(f.invuln, 1.1); // the water veil shields it while it changes
+  f.castGap = Math.max(f.castGap || 0, 1.2);
+  game.backdrop?.('rgba(0,25,70,0.55)', 1.9);
+  game.sfx?.('charge');
+  const fx = (def, opts = {}) => game.addEffect(new Effect(def, f.x, f.y, { follow: f, ...opts }));
+  fx({ fx: 'Wave_Circle_Blue.Dir5', fps: 16, scale: 2.6 }, { layer: 'under' });
+  fx({ fx: 'Aqua_Ring.None', fps: 20, scale: 2.0 }, { layer: 'under', loop: true, life: 1.0 });
+  // The veil: columns of water spiral up around it.
+  for (let k = 0; k < 6; k++) {
+    game.after(k * 0.13, () => {
+      if (f.ko) return;
+      const a = (k / 6) * Math.PI * 2;
+      fx({ fx: 'Water_Spout_Up.None', fps: 20, scale: 1.1 }, { ox: Math.cos(a) * 16, oy: Math.sin(a) * 9 - 6 });
+    }, null);
+  }
+  game.after(0.15, () => !f.ko && fx({ fx: 'Water_Column_Ranger.None', fps: 16, scale: 1.3, anchor: 'bottom', anchorPad: 6 }, { loop: true, life: 0.75, oy: 4 }), null);
+  game.after(0.9, () => {
+    if (f.ko) return;
+    // The veil bursts.
+    game.tint('rgba(150,210,255,0.6)', 0.35);
+    game.shake(6, 0.3);
+    fx({ fx: 'Water_Spout_Splash.None', fps: 24, scale: 2.2 });
+    fx({ fx: 'Wave_Circle_Blue.Dir5', fps: 18, scale: 3.0 }, { layer: 'under' });
+    game.addEffect(new Effect({ fx: 'Mega_Background_Light_Blue.None', fps: 20, scale: 1.1 }, f.x, f.y - 16));
+    f.ash = true;
+    const scale = game.rule === 'balanced' ? 600 / 640 : 1; // Balanced: same 600 total as the other non-legendaries
+    const base = Object.fromEntries(Object.entries(ASH_BASE).map(([k, v]) => [k, Math.round(v * scale)]));
+    const hp = f.rawStats.hp; // HP stays (same max HP as before the change)
+    const ash = statsFor(base, f.member);
+    for (const k of ['atk', 'def', 'spa', 'spd', 'spe']) f.stats[k] += ash[k] - f.rawStats[k]; // keep item mods
+    f.rawStats = { ...ash, hp };
+    f.refreshSpeed?.();
+    const was = game.who(f);
+    f.formName = t('ashGreninja');
+    f.art = { ...f.art, portraits: { Normal: 'assets/portraits/0658/0001/Normal.png' } };
+    game.ui?.buildHUD?.();
+    say(game, 'bondPhenomenon', { who: was });
+    game.addEffect(new FloatText(t('ashGreninja'), f.x, f.y - 44, '#58c8f8'));
+  }, null);
 }
 
 /** Burning ground left by Fire Blast. */

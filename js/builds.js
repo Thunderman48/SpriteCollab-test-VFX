@@ -85,7 +85,7 @@ export function loadTeam() {
   const s = read(KEY_TEAM);
   if (!s || !Array.isArray(s.players) || s.players.length !== 4) return null;
   for (const p of s.players) {
-    if (!Array.isArray(p.party) || p.party.length !== 3 || p.party.some((m) => !DB.pokedex[m?.species])) return null;
+    if (!Array.isArray(p.party) || p.party.length < 1 || p.party.length > 6 || p.party.some((m) => !DB.pokedex[m?.species])) return null;
     p.party = p.party.map((m) => sanitize(m));
     p.human = !!p.human;
   }

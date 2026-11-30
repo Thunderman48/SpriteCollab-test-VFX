@@ -10,8 +10,14 @@ export const MODES = {
     desc: 'Parties of three. When one faints the next is sent out. You can switch.' },
   duo: { id: 'duo', name: '2vs2 Showdown', short: '2 vs 2', slots: 4, party: 1, teams: [[0, 2], [1, 3]], suddenDeath: 100,
     desc: 'Four players in two teams. Knock out both opponents.' },
+  // Full battles: six Pokémon a side. 1vs1 with parties of six, or 2vs2 where each partner brings three.
+  six: { id: 'six', name: 'Full Battle', short: '6 vs 6', slots: 2, party: 6, teams: [[0], [1]], suddenDeath: 420,
+    desc: 'Parties of six, one on the field at a time. You can switch.' },
+  sixduo: { id: 'sixduo', name: 'Full 2vs2', short: '6 vs 6 · 2 vs 2', slots: 4, party: 3, teams: [[0, 2], [1, 3]], suddenDeath: 320,
+    desc: 'Two partners per team, three Pokémon each: six a side, two on the field.' },
 };
-export const MODE_ORDER = ['showdown', 'trio', 'duo'];
+export const MODE_ORDER = ['showdown', 'trio', 'duo', 'six', 'sixduo'];
+export const MAX_PARTY = 6; // every player keeps six members; a mode uses the first `party` of them
 
 export const PLAYER_COUNT = 4;
 export const TEAM_NAMES = ['Blue team', 'Pink team'];
@@ -24,11 +30,22 @@ export function makeMember(species, item = null) {
 }
 
 const DEFAULT_PARTIES = [
-  ['rayquaza', 'lucario', 'charizard'],
-  ['mewtwo', 'garchomp', 'blastoise'],
-  ['pikachu', 'gardevoir', 'tyranitar'],
-  ['gengar', 'metagross', 'dragonite'],
+  ['rayquaza', 'lucario', 'charizard', 'greninja', 'scizor', 'togekiss'],
+  ['mewtwo', 'garchomp', 'blastoise', 'venusaur', 'gyarados', 'alakazam'],
+  ['pikachu', 'gardevoir', 'tyranitar', 'infernape', 'milotic', 'salamence'],
+  ['gengar', 'metagross', 'dragonite', 'umbreon', 'heracross', 'arcanine'],
 ];
+
+/** Older saved teams had three members each: top them up to six (with default members not already there). */
+export function padParties(setup) {
+  setup.players.forEach((p, i) => {
+    for (const s of DEFAULT_PARTIES[i]) {
+      if (p.party.length >= MAX_PARTY) break;
+      if (!p.party.some((m) => m.species === s)) p.party.push(makeMember(s));
+    }
+  });
+  return setup;
+}
 
 export function defaultSetup() {
   return {
@@ -95,7 +112,7 @@ export function randomParty(setup, slot, items = []) {
   let legendLeft = rule.limitLegend ? (others.some((e) => isLegendary(e.m.species)) ? 0 : 1) : 99;
   const party = [];
   const all = Object.keys(DB.pokedex);
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < MAX_PARTY; i++) {
     let pool = rule.onlyLegend ? legendaries() : all.filter((k) => legendLeft > 0 || !isLegendary(k));
     const fresh = pool.filter((k) => !party.some((m) => m.species === k));
     if (fresh.length) pool = fresh;

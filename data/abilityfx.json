@@ -22,8 +22,8 @@
   },
   "battlebond": {
     "ko": "유대변화",
-    "desc": "After knocking out a foe: Attack, Sp. Atk and Speed +1.",
-    "descKo": "상대를 쓰러뜨리면 공격·특수공격·스피드가 1랭크 오른다."
+    "desc": "Greninja: after knocking out a foe it bonds with its Trainer and becomes Ash-Greninja (huge stats; Water Shuriken: 20 power, always 3 hits). Others: Attack, Sp. Atk and Speed +1.",
+    "descKo": "개굴닌자: 상대를 쓰러뜨리면 트레이너와의 유대로 지우개굴닌자가 된다 (능력치 대폭 상승, 물수리검 위력 20·항상 3회). 그 외: 공격·특수공격·스피드가 1랭크 오른다."
   },
   "blaze": {
     "ko": "맹화",

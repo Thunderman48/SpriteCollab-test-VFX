@@ -916,7 +916,7 @@ export class UI {
       return `<div class="win p${p.team + 1} hud-p ${right ? 'right' : ''} ${compact ? 'compact' : ''}" data-slot="${p.slot}">
         <span class="frame p${p.team + 1}"><img class="hud-portrait" src="${f.art.portraits.Normal}" alt=""></span>
         <div class="hud-main">
-          <div class="hud-name"><span class="c-p${p.slot + 1}">${compact ? `P${p.slot + 1} ` : ''}${mon(f.data.key)}</span>${compact ? '' : ' <span class="dim">Lv.50</span>'}${f.item ? ` <span class="hud-item" title="${esc(itemName(f.item))}">${itemIcon(f.item)}</span>` : ''}${minis}</div>
+          <div class="hud-name"><span class="c-p${p.slot + 1}">${compact ? `P${p.slot + 1} ` : ''}${f.formName || mon(f.data.key)}</span>${compact ? '' : ' <span class="dim">Lv.50</span>'}${f.item ? ` <span class="hud-item" title="${esc(itemName(f.item))}">${itemIcon(f.item)}</span>` : ''}${minis}</div>
           <div class="hp-line"><span class="cyan">HP</span><span class="hp-text"></span><span class="hp-bar"><i></i></span></div>
           <div class="hud-fx"></div>
           <div class="cds">

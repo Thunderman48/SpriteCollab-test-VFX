@@ -5,7 +5,7 @@ import * as FXE from './effects.js';
 import { defaultBuild, loadTeam, saveTeam } from './builds.js';
 import { Fighter } from './fighter.js';
 import { SpriteAnimator } from './sprite.js';
-import { MODES, defaultSetup, makeMember, partyFor, teamOf, battleSetup } from './modes.js';
+import { MODES, defaultSetup, makeMember, partyFor, teamOf, battleSetup, padParties } from './modes.js';
 import { ITEMS } from './items.js';
 import { MOVEFX, cancelCast, startCast } from './moves.js';
 import { equip } from './items.js';
@@ -97,7 +97,7 @@ class Game {
 
   who(f) {
     const tag = this.parties.length > 2 ? `P${f.slot + 1} ` : '';
-    return `<span class="c-p${f.slot + 1}">${tag}${monName(f.data.key, f.data.name)}</span>`;
+    return `<span class="c-p${f.slot + 1}">${tag}${f.formName || monName(f.data.key, f.data.name)}</span>`;
   }
 
   // ---------- teams ----------
@@ -908,7 +908,7 @@ async function boot() {
     game.input.setLabels(t('dodge'), t('switch'));
     if (game.input.touchMode) document.body.classList.add('touch');
     game.input.onKey((code) => game.onKey(code));
-    game.setup = loadTeam() || defaultSetup(); // the last team is remembered
+    game.setup = padParties(loadTeam() || defaultSetup()); // the last team is remembered (3-member teams get topped up)
     game.saveTeam = () => saveTeam(game.setup);
     game.makeDecor();
     game.ui = new UI(game, keys, game.arts);
