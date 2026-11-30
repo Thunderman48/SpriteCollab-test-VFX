@@ -1005,11 +1005,16 @@
       "hit": {
         "fx": "Metal_Claw.None",
         "fps": 30,
-        "scale": 1.3
+        "scale": 1.7
       },
       "style": "sweep",
       "reach": 46,
-      "arc": 1.3
+      "arc": 1.3,
+      "hit2": {
+        "fx": "Metal_Burst_Hit.None",
+        "fps": 20,
+        "scale": 0.8
+      }
     },
     "roaroftime": {
       "behavior": "burst",
@@ -6843,14 +6848,14 @@
       "hit": {
         "fx": "Sucker_Punch_Hit.None",
         "fps": 24,
-        "scale": 1.6
+        "scale": 2.0,
+        "tint": "#a060c0"
       },
       "hit2": {
-        "fx": "Hit_Super_Effective.None",
+        "fx": "Mega_Background_Red.None",
         "fps": 20,
-        "scale": 1.4,
-        "tint": "#806868",
-        "tintAmt": 0.7
+        "scale": 0.6,
+        "tint": "#504060"
       },
       "shake": 6,
       "extra": {
@@ -7644,7 +7649,7 @@
       "range": 9999,
       "time": 0.4,
       "over": {
-        "fx": "Destiny_Bond.None",
+        "fx": "Grudge_Front.None",
         "fps": 20,
         "scale": 1.4
       },
@@ -12457,11 +12462,17 @@
       "hit": {
         "fx": "Slash_RSE.None",
         "fps": 24,
-        "scale": 1.3
+        "scale": 1.5,
+        "tint": "#e8f070"
       },
       "extra": {
         "desc": "Its power doubles each time it's used again within 3 s (40 → 80 → 160).",
         "descKo": "3초 안에 다시 쓰면 위력이 2배씩 커진다 (40 → 80 → 160)."
+      },
+      "hit2": {
+        "fx": "Fury_Cutter.None",
+        "fps": 20,
+        "scale": 1.6
       }
     },
     "dynamicpunch": {
