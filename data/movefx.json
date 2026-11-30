@@ -5582,11 +5582,10 @@
       "range": 9999,
       "time": 0.2,
       "over": {
-        "fx": "Protect.None",
+        "fx": "Protect_Yellow.None",
         "fps": 24,
         "scale": 1.25,
-        "alpha": 0.5,
-        "tint": "#f0d060"
+        "alpha": 0.5
       },
       "extra": {
         "desc": "Blocks every attack for 0.8 s; foes that touch it get Attack −1.",
@@ -5937,7 +5936,8 @@
           "fps": 20,
           "scale": 0.8,
           "every": 0.07,
-          "jitter": 10
+          "jitter": 10,
+          "tint": "#90e070"
         },
         "tint": "#90e070"
       },
@@ -17290,10 +17290,10 @@
       "range": 9999,
       "time": 0.1,
       "over": {
-        "fx": "Protect.None",
+        "fx": "Protect_Blue.None",
         "fps": 24,
         "scale": 2.0,
-        "tint": "#78c8f8"
+        "alpha": 0.5
       },
       "under": {
         "fx": "Wave_Circle_White.Dir5",
@@ -19643,12 +19643,14 @@
       "range": 9999,
       "time": 0.1,
       "over": {
-        "fx": "Safeguard_Ring_Front.None",
+        "fx": "Mirror_Shot_Glow.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.2,
+        "alpha": 0.6,
+        "tint": "#90f0c0"
       },
       "under": {
-        "fx": "Safeguard_Ring_Back.None",
+        "fx": "Screen_Sparkle_RSE.None",
         "fps": 20,
         "scale": 1.6
       },
@@ -19969,10 +19971,10 @@
       "range": 9999,
       "time": 0.4,
       "over": {
-        "fx": "Protect.None",
+        "fx": "Protect_Blue.None",
         "fps": 24,
         "scale": 1.4,
-        "tint": "#a8e8f8"
+        "alpha": 0.5
       },
       "under": {
         "fx": "Stat_Blue_Ring.None",
@@ -20550,11 +20552,10 @@
       "range": 9999,
       "time": 0.1,
       "over": {
-        "fx": "Protect.None",
+        "fx": "Protect_Pink.None",
         "fps": 24,
         "scale": 1.25,
-        "alpha": 0.5,
-        "tint": "#f898d8"
+        "alpha": 0.5
       },
       "under": {
         "fx": "Wave_Circle_Pink.Dir5",
@@ -21643,11 +21644,10 @@
       "tint": "#78c848"
     },
     "kingsshield": {
-      "fx": "Protect.None",
+      "fx": "Protect_Yellow.None",
       "fps": 24,
       "scale": 1.25,
-      "alpha": 0.5,
-      "tint": "#f0d060"
+      "alpha": 0.5
     },
     "electric": {
       "fx": "Spark.None",
@@ -21715,11 +21715,10 @@
       "scale": 0.6
     },
     "detect": {
-      "fx": "Protect.None",
+      "fx": "Protect_Yellow.None",
       "fps": 24,
       "scale": 1.25,
-      "alpha": 0.5,
-      "tint": "#f8e878"
+      "alpha": 0.5
     },
     "burningbulwark": {
       "fx": "Protect.None",
@@ -21729,11 +21728,10 @@
       "tint": "#f87830"
     },
     "craftyshield": {
-      "fx": "Protect.None",
+      "fx": "Protect_Pink.None",
       "fps": 24,
       "scale": 1.25,
-      "alpha": 0.5,
-      "tint": "#f898d8"
+      "alpha": 0.5
     }
   }
 }
