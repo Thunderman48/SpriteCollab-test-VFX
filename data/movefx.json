@@ -4092,9 +4092,14 @@
       "time": 0.7,
       "over": {
         "fx": "Hail.None",
-        "fps": 20,
-        "scale": 1.4,
-        "oy": -20
+        "fps": 16,
+        "scale": 1.6
+      },
+      "under": {
+        "fx": "Wave_Circle_White.Dir5",
+        "fps": 16,
+        "scale": 2.4,
+        "tint": "#d8f0ff"
       }
     },
     "slackoff": {
@@ -4596,9 +4601,9 @@
         "scale": 1.4
       },
       "hit2": {
-        "fx": "Rage.None",
-        "fps": 30,
-        "scale": 1
+        "fx": "Emote_Angry.None",
+        "fps": 12,
+        "scale": 1.6
       },
       "shake": 4,
       "extra": {
@@ -9877,13 +9882,18 @@
       "over": {
         "fx": "Protect.None",
         "fps": 24,
-        "scale": 1.25,
-        "alpha": 0.55,
-        "tint": "#585868"
+        "scale": 1.2,
+        "alpha": 0.4,
+        "tint": "#c8c0e8"
       },
       "extra": {
         "desc": "Blocks every attack for 0.8 s; foes that touch it get Defense −2.",
         "descKo": "0.8초 동안 모든 공격을 막는다. 접촉한 상대는 방어 −2."
+      },
+      "under": {
+        "fx": "Wave_Circle_Purple.Dir5",
+        "fps": 16,
+        "scale": 1.8
       }
     },
     "silktrap": {
@@ -10949,9 +10959,9 @@
         "scale": 1.5
       },
       "hit2": {
-        "fx": "Rage.None",
-        "fps": 30,
-        "scale": 0.8
+        "fx": "Mega_Background_Red.None",
+        "fps": 20,
+        "scale": 0.6
       },
       "extra": {
         "desc": "×2 power while the user has a status condition (a burn doesn't weaken it).",
@@ -12060,9 +12070,9 @@
       "range": 9999,
       "time": 0.1,
       "over": {
-        "fx": "Rage.None",
-        "fps": 30,
-        "scale": 1.0
+        "fx": "Stat_Red_Ring.None",
+        "fps": 16,
+        "scale": 2.0
       },
       "stance": {
         "bide": true,
@@ -14079,9 +14089,10 @@
       "dashSpeed": 700,
       "dashTime": 0.4,
       "charge": {
-        "fx": "Rage.None",
-        "fps": 30,
-        "scale": 1.0
+        "fx": "Mega_Background_Red.None",
+        "fps": 20,
+        "scale": 0.8,
+        "alpha": 0.85
       },
       "trail": {
         "fx": "Puff_Red.None",
@@ -16174,9 +16185,9 @@
       "dashSpeed": 640,
       "dashTime": 0.4,
       "charge": {
-        "fx": "Rage.None",
-        "fps": 30,
-        "scale": 0.9
+        "fx": "Stat_Red_Line.Dir1",
+        "fps": 20,
+        "scale": 1.6
       },
       "trail": {
         "fx": "Puff_White.None",
@@ -19570,9 +19581,9 @@
       "range": 70,
       "lunge": 38,
       "hit": {
-        "fx": "Rage.None",
-        "fps": 30,
-        "scale": 1.2
+        "fx": "Mega_Background_Red.None",
+        "fps": 20,
+        "scale": 0.6
       },
       "style": "combo",
       "hits": 2,
@@ -19580,6 +19591,11 @@
       "extra": {
         "desc": "Attacks in a rage: for 3 s, every hit it takes raises its Attack.",
         "descKo": "분노하며 공격한다: 3초 동안 공격받을 때마다 공격이 오른다."
+      },
+      "hit2": {
+        "fx": "Emote_Angry.None",
+        "fps": 12,
+        "scale": 1.6
       }
     },
     "telekinesis": {
@@ -21647,9 +21663,9 @@
     "obstruct": {
       "fx": "Protect.None",
       "fps": 24,
-      "scale": 1.25,
-      "alpha": 0.55,
-      "tint": "#585868"
+      "scale": 1.2,
+      "alpha": 0.4,
+      "tint": "#c8c0e8"
     },
     "silktrap": {
       "fx": "String_Shot_Web.None",
