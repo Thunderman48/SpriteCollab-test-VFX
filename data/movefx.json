@@ -20945,7 +20945,8 @@
       "hit2": {
         "fx": "Clamp.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.3,
+        "tint": "#c070e0"
       }
     },
     "eeriespell": {
