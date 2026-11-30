@@ -2049,19 +2049,19 @@
       "projectile": {
         "fx": "Ancient_Power_Back.None",
         "fps": 12,
-        "scale": 2.0,
+        "scale": 2.6,
         "loop": true,
         "speed": 260,
-        "radius": 12,
+        "radius": 14,
         "count": 3,
         "spread": 0.3,
         "life": 1.5,
         "tint": "#c8b088"
       },
       "hit": {
-        "fx": "Rock_Pieces.None",
+        "fx": "Rock_Smash.None",
         "fps": 20,
-        "scale": 2
+        "scale": 1.6
       }
     },
     "swordsdance": {
@@ -3163,7 +3163,7 @@
       "slash": {
         "fx": "Air_Slash_Slash.None",
         "fps": 30,
-        "scale": 1.6
+        "scale": 2.0
       },
       "ghostTint": "#e0f0ff",
       "hit": {
@@ -3175,6 +3175,11 @@
         "unblockable": true,
         "desc": "A blur of a slash through the target: can't be dodged.",
         "descKo": "눈에 보이지 않는 베기로 꿰뚫는다: 회피할 수 없다."
+      },
+      "hit2": {
+        "fx": "Mega_Background_Light_Blue.None",
+        "fps": 20,
+        "scale": 0.5
       }
     },
     "drillpeck": {
@@ -5305,12 +5310,14 @@
       "under": {
         "fx": "Circle_Uproar_Red_Out.None",
         "fps": 20,
-        "scale": 2.8
+        "scale": 2.8,
+        "tint": "#9070f0"
       },
       "ring": {
         "fx": "Metal_Sound_Wave.Dir5",
         "fps": 20,
-        "scale": 1.2,
+        "scale": 1.3,
+        "tint": "#b090f8",
         "n": 6,
         "r": 85
       },
@@ -7334,7 +7341,8 @@
       "impact": {
         "fx": "Earth_Power_Eruption.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#c89858"
       },
       "ghostTint": "#c09060",
       "hit": {
@@ -8671,7 +8679,8 @@
       "spike": {
         "fx": "Earth_Power_Eruption.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 1.6,
+        "tint": "#c89858"
       },
       "crack": {
         "fx": "Rock_Pieces.None",
@@ -8700,9 +8709,10 @@
       "gap": 0.07,
       "width": 32,
       "spike": {
-        "fx": "Hammer_Arm_Smoke.None",
+        "fx": "Earth_Power_Eruption.None",
         "fps": 20,
-        "scale": 1.3
+        "scale": 1.2,
+        "tint": "#c89858"
       },
       "crack": {
         "fx": "Rock_Pieces.None",
@@ -8719,6 +8729,11 @@
         "trap": 4,
         "desc": "A wave runs along the ground to the target; it can't switch out or move fast for 4 s.",
         "descKo": "땅의 물결이 상대까지 달려간다. 4초 동안 교체할 수 없고 느려진다."
+      },
+      "hit2": {
+        "fx": "Puff_Brown.None",
+        "fps": 20,
+        "scale": 1.2
       }
     },
     "fierydance": {
@@ -8914,7 +8929,8 @@
       "hit": {
         "fx": "Earth_Power_Eruption.None",
         "fps": 20,
-        "scale": 1.2
+        "scale": 1.2,
+        "tint": "#c89858"
       },
       "shake": 4,
       "extra": {
