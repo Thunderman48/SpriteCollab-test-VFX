@@ -343,13 +343,16 @@ const BEHAVIORS = {
         const pd = d.projectile;
         if (d.style && PROJ[d.style]) PROJ[d.style](game, c, t, cast, a, p);
         else if (pd.stream) {
-          // A rapid stream of small shots (Flamethrower); each carries a share of the damage.
-          for (let k = 0; k < pd.stream; k++) {
+          // A rapid stream of small shots (Flamethrower); each carries a share of the damage (the cast's budget caps
+          // the total at one original hit). Bullet Seed: each seed is one of its 2-5 original hits.
+          const mh = cast.move.multihit;
+          const shots = Array.isArray(mh) ? (ab(c, 'skilllink') ? mh[1] : [2, 2, 2, 3, 3, 3, 4, 5][Math.floor(Math.random() * 8)]) : mh || pd.stream;
+          for (let k = 0; k < shots; k++) {
             game.after(k * (pd.streamGap || 0.07), () => {
               if (c.ko) return;
               const q = frontOf(c, a);
               const proj = new Projectile(game, c, t, cast, a + (Math.random() - 0.5) * (pd.spread || 0), q.x, q.y);
-              proj.factor = 1.6 / pd.stream;
+              proj.factor = mh ? 1 : 1.6 / pd.stream;
               game.addObject(proj);
             }, null);
           }

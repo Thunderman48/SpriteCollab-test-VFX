@@ -6767,7 +6767,7 @@
         "fps": 24,
         "scale": 1.8
       },
-      "damageFactor": 0.4,
+      "damageFactor": 0.5,
       "shake": 4,
       "extra": {
         "desc": "A shower of gold coins over a wide area. Sp. Atk −1.",
@@ -8539,7 +8539,7 @@
         "fps": 24,
         "scale": 1.6
       },
-      "damageFactor": 0.4,
+      "damageFactor": 0.5,
       "shake": 5,
       "extra": {
         "desc": "A storm of lightning strikes all around the target. 20% paralysis.",
@@ -11905,7 +11905,7 @@
       "count": 7,
       "scatter": 75,
       "radius": 26,
-      "damageFactor": 0.35,
+      "damageFactor": 0.5,
       "meteor": {
         "fx": "Arrow_Shot.Dir2",
         "fps": 20,
@@ -18315,7 +18315,7 @@
       "count": 6,
       "scatter": 80,
       "radius": 36,
-      "damageFactor": 0.32,
+      "damageFactor": 0.5,
       "meteor": {
         "fx": "Swift_Star.None",
         "fps": 30,

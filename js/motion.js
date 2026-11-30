@@ -1063,7 +1063,8 @@ export const MELEE = {
   combo(game, c, t, cast, d) {
     // Tail Slap: 2-5 hits (Skill Link: 5).
     const hits = d.randomHits ? (ab(c, 'skilllink') ? 5 : [2, 2, 2, 3, 3, 3, 4, 5][Math.floor(Math.random() * 8)]) : d.hits || 4;
-    const per = d.perHit || d.randomHits ? 1 : 1 / hits; // Double Hit / Tail Slap: power is per hit
+    // Double Hit / Tail Slap: power is per hit. A single move split into blows: any hits-1 of them make a full hit.
+    const per = d.perHit || d.randomHits || cast.move.multihit ? 1 : 1 / Math.max(1, hits - 1);
     for (let k = 0; k < hits; k++) {
       game.after(k * (d.hitGap || 0.09), () => {
         if (!t.alive || c.ko) return;

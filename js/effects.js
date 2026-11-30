@@ -1507,7 +1507,7 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
       if (s.volatile === 'flinch') flinch(game, def, att);
       if (s.volatile === 'confusion') confuse(game, def);
       if (s.boosts) boost(game, def, s.boosts, att);
-      if (s.selfBoosts) boost(game, att, s.selfBoosts, att);
+      if (s.selfBoosts) afterAttack(game, att, () => att.alive && boost(game, att, s.selfBoosts, att), cast); // Torch Song: after the whole attack
       if (s.volatile === 'saltcure') salt(game, def, att);
     }
     if (m.id === 'thousandarrows' && !grounded(def)) {
@@ -2045,8 +2045,7 @@ export function hitBudget(m) {
 }
 
 /** Effects that, as in the games, come after the attack has landed (Overheat's Sp. Atk drop, Burn Up...). */
-function afterAttack(game, c, fn) {
-  const cast = c.cast;
+function afterAttack(game, c, fn, cast = c.cast) {
   if (!cast || cast.move?.category === 'Status') return void game.after(0.3, fn, null);
   (cast.afterAttack ||= []).push(fn);
   game.after(3, () => flushAfterAttack(game, cast), null); // it missed: apply anyway
@@ -2182,8 +2181,10 @@ export function onMoveUsed(game, c, id) {
   if (xs?.afterBoost) game.after(0.6, () => c.alive && boost(game, c, xs.afterBoost, c), null);
   // Relic Song: Meloetta switches between Aria and Pirouette Forme.
   if (id === 'relicsong' && c.data.key === 'meloetta') {
-    c.pirouette = !c.pirouette;
-    say(game, c.pirouette ? 'pirouette' : 'aria', { who: game.who(c) });
+    afterAttack(game, c, () => {
+      c.pirouette = !c.pirouette; // after the song, as in the games (the song itself uses the current forme)
+      say(game, c.pirouette ? 'pirouette' : 'aria', { who: game.who(c) });
+    });
   }
   if (id === 'mindblown' && !ab(c, 'magicguard')) {
     // Mind Blown: costs half its max HP.
