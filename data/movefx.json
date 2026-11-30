@@ -600,7 +600,6 @@
       "range": 130,
       "radius": 130,
       "delay": 0.75,
-      "tint": "rgba(255,60,140,0.22)",
       "under": {
         "fx": "Psycho_Boost_Back.None",
         "fps": 26,
@@ -618,7 +617,64 @@
         "fps": 50,
         "scale": 1.2
       },
-      "shake": 7
+      "shake": 7,
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,0,30,0.6)",
+          "time": 1.6,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.75,
+            "color": "rgba(255,150,200,0.55)",
+            "time": 0.3
+          }
+        ],
+        "shake": [
+          {
+            "t": 0.75,
+            "amt": 9,
+            "time": 0.5
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Light_Ball_Purple.None",
+              "fps": 24,
+              "scale": 1.2,
+              "frames": 6
+            },
+            "oy": -10
+          },
+          {
+            "t": 0.1,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Psycho_Shift_Charge.None",
+              "fps": 30,
+              "scale": 0.5,
+              "alpha": 0.8
+            },
+            "n": 6,
+            "r": 50,
+            "every": 0.05
+          },
+          {
+            "t": 0.75,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_White.None",
+              "fps": 20,
+              "scale": 1.4,
+              "tint": "#f070c0"
+            }
+          }
+        ]
+      }
     },
     "flamethrower": {
       "behavior": "projectile",
@@ -5133,6 +5189,28 @@
         "fx": "Puff_Brown.None",
         "fps": 20,
         "scale": 1.4
+      },
+      "cinema": {
+        "shake": [
+          {
+            "t": 0.4,
+            "amt": 7,
+            "time": 0.3
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Emote_Angry.None",
+              "fps": 12,
+              "scale": 1.6
+            },
+            "oy": -30,
+            "follow": true
+          }
+        ]
       }
     },
     "aquastep": {
@@ -6812,6 +6890,25 @@
       "extra": {
         "desc": "Blocks every attack for 0.8 s; foes that touch it get Attack −1.",
         "descKo": "0.8초 동안 모든 공격을 막는다. 접촉한 상대는 공격 −1."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,25,0,0.4)",
+          "time": 0.8,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_Yellow.None",
+              "fps": 20,
+              "scale": 0.8
+            },
+            "oy": -14
+          }
+        ]
       }
     },
     "bonemerang": {
@@ -11411,6 +11508,25 @@
       "extra": {
         "desc": "Spins in a dance while flames spiral outwards. 50%: Sp. Atk +1.",
         "descKo": "춤추며 회전해 불꽃이 나선형으로 퍼진다. 50% 특수공격 +1."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,8,0,0.45)",
+          "time": 1.2,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_Red.None",
+              "fps": 20,
+              "scale": 0.8
+            },
+            "oy": -14
+          }
+        ]
       }
     },
     "relicsong": {
@@ -13853,6 +13969,27 @@
         "fx": "Stat_Green_Ring.None",
         "fps": 16,
         "scale": 2.2
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(10,30,10,0.4)",
+          "time": 1.2,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Petal_Dance_Flower_Pink.None",
+              "fps": 16,
+              "scale": 1.2
+            },
+            "n": 6,
+            "r": 46,
+            "every": 0.06
+          }
+        ]
       }
     },
     "cottonguard": {
@@ -13947,6 +14084,36 @@
       "extra": {
         "desc": "The jungle heals it and its partner: 12.5% HP and status cured.",
         "descKo": "정글의 힘: 자신과 동료가 HP 12.5% 회복하고 상태 이상이 낫는다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(0,30,0,0.45)",
+          "time": 1.6,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "field",
+            "fx": {
+              "fx": "Leaf_Storm_Shot_Front.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "n": 6,
+            "every": 0.07
+          },
+          {
+            "t": 0.3,
+            "at": "self",
+            "fx": {
+              "fx": "Synthesis_Sparkle.None",
+              "fps": 16,
+              "scale": 2.0
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "facade": {
@@ -15980,6 +16147,22 @@
       "extra": {
         "desc": "Sound: noisy chatter all around. Sure confusion.",
         "descKo": "소리 기술: 시끄러운 수다로 주위를 공격한다. 반드시 혼란."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Chatter_Notes.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "n": 5,
+            "r": 40,
+            "every": 0.06
+          }
+        ]
       }
     },
     "muddywater": {
@@ -16947,6 +17130,27 @@
         "fx": "Lucky_Chant_Front.None",
         "fps": 20,
         "scale": 1.0
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,20,0,0.4)",
+          "time": 1.2,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Lucky_Chant_Star_Yellow.None",
+              "fps": 20,
+              "scale": 1.0
+            },
+            "n": 6,
+            "r": 46,
+            "every": 0.06
+          }
+        ]
       }
     },
     "belch": {
@@ -17286,6 +17490,26 @@
         "fx": "Seven_Treasures.None",
         "fps": 24,
         "scale": 0.9
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(20,20,30,0.5)",
+          "time": 1.0,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Reversal_Balls.None",
+              "fps": 8,
+              "scale": 2.0
+            },
+            "n": 6,
+            "r": 36
+          }
+        ]
       }
     },
     "stompingtantrum": {
@@ -18265,6 +18489,28 @@
       "extra": {
         "desc": "Gears up the Plus / Minus Pokémon on its side: Attack and Sp. Atk +1.",
         "descKo": "같은 편의 플러스·마이너스 포켓몬의 공격과 특수공격 +1."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(20,20,30,0.4)",
+          "time": 1.0,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Me_First_Rings.None",
+              "fps": 20,
+              "scale": 1.0,
+              "tint": "#c0c8d8"
+            },
+            "n": 3,
+            "r": 30,
+            "every": 0.08
+          }
+        ]
       }
     },
     "aurorabeam": {
@@ -22470,6 +22716,24 @@
       "extra": {
         "desc": "Dives from the sky: both Fighting and Flying type at once. ×2 on a Minimized target.",
         "descKo": "하늘에서 덮친다: 격투와 비행 타입을 동시에 가진다. 작아진 상대에게 위력 2배."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(0,15,30,0.4)",
+          "time": 1.0,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Gust_Wind.None",
+              "fps": 24,
+              "scale": 1.2
+            }
+          }
+        ]
       }
     },
     "hyperspacefury": {
@@ -24287,6 +24551,54 @@
       "extra": {
         "desc": "Nature's fury: cuts the foes' HP in half.",
         "descKo": "자연의 분노: 상대의 HP를 절반으로 깎는다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,10,40,0.55)",
+          "time": 1.6,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.6,
+            "color": "rgba(255,220,255,0.5)",
+            "time": 0.25
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_White.None",
+              "fps": 20,
+              "scale": 1.0,
+              "tint": "#f8b0f0"
+            }
+          },
+          {
+            "t": 0.2,
+            "at": "field",
+            "fx": {
+              "fx": "Moonlight_Sparkles_2.None",
+              "fps": 20,
+              "scale": 1.4
+            },
+            "n": 6,
+            "every": 0.06
+          },
+          {
+            "t": 0.6,
+            "at": "target",
+            "fx": {
+              "fx": "Dark_Pulse_Ranger.None",
+              "fps": 20,
+              "scale": 1.8,
+              "tint": "#f080e0"
+            },
+            "layer": "under"
+          }
+        ]
       }
     },
     "searingshot": {
@@ -24697,6 +25009,26 @@
       "extra": {
         "desc": "Clubs with a bone wrapped in spirit fire. 20%: Defense −1.",
         "descKo": "혼이 깃든 뼈로 내리친다. 20% 확률로 방어 −1."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(20,0,30,0.45)",
+          "time": 1.0,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Will_O_Wisp.None",
+              "fps": 20,
+              "scale": 1.2,
+              "tint": "#70f080"
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "shellsidearm": {
@@ -25446,6 +25778,26 @@
       "extra": {
         "desc": "A fiery shield (priority): blocks every attack for 0.8 s and burns anyone who touches it.",
         "descKo": "불꽃의 방패 (우선도): 0.8초 동안 모든 공격을 막고 접촉한 상대를 화상으로 만든다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,8,0,0.45)",
+          "time": 1.0,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Fire_Spin_Front.None",
+              "fps": 20,
+              "scale": 1.0
+            },
+            "n": 6,
+            "r": 36
+          }
+        ]
       }
     },
     "thunderclap": {
@@ -25862,11 +26214,12 @@
       "alpha": 0.5
     },
     "burningbulwark": {
-      "fx": "Protect.None",
+      "fx": "Protect_Yellow.None",
       "fps": 24,
       "scale": 1.25,
       "alpha": 0.5,
-      "tint": "#f87830"
+      "tint": "#f88030",
+      "tintAmt": 0.6
     },
     "craftyshield": {
       "fx": "Protect_Pink.None",
