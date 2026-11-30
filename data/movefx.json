@@ -10171,7 +10171,7 @@
       "projectile": {
         "fx": "Gastro_Acid_Ball.None",
         "fps": 20,
-        "scale": 1.3,
+        "scale": 1.8,
         "loop": true,
         "speed": 280,
         "radius": 14,
@@ -10180,7 +10180,7 @@
       "hit": {
         "fx": "Gastro_Acid.None",
         "fps": 20,
-        "scale": 1.6
+        "scale": 2.0
       },
       "extra": {
         "desc": "Stomach acid: the target's ability stops working for 10 s.",
@@ -15458,7 +15458,7 @@
       "projectile": {
         "fx": "Vine_Whip_2.None",
         "fps": 20,
-        "scale": 1.2,
+        "scale": 1.6,
         "loop": true,
         "speed": 520,
         "radius": 13,
@@ -15468,12 +15468,17 @@
       "hit": {
         "fx": "Vine_Whip.Dir1",
         "fps": 20,
-        "scale": 1.4
+        "scale": 2.0
       },
       "shake": 2,
       "extra": {
         "desc": "Lashes out with a long vine.",
         "descKo": "긴 덩굴로 후려친다."
+      },
+      "hit2": {
+        "fx": "Leaf_Storm_Hit.None",
+        "fps": 20,
+        "scale": 1.0
       }
     },
     "thundershock": {
@@ -16579,12 +16584,13 @@
       "under": {
         "fx": "Circle_Uproar_Red_Out.None",
         "fps": 20,
-        "scale": 2.6
+        "scale": 2.2
       },
       "ring": {
-        "fx": "Uproar.None",
+        "fx": "Growl.Dir8",
         "fps": 20,
-        "scale": 1.3,
+        "scale": 1.1,
+        "tint": "#f86040",
         "n": 6,
         "r": 70
       },
@@ -16599,9 +16605,9 @@
         "descKo": "소리 기술: 울부짖어 상대를 날려 보낸다 (트리오에서는 강제로 교체시킨다)."
       },
       "hit2": {
-        "fx": "Circle_Uproar_Red_Out.None",
-        "fps": 16,
-        "scale": 1.0
+        "fx": "Gust_Wind.None",
+        "fps": 24,
+        "scale": 1.4
       }
     },
     "defog": {
