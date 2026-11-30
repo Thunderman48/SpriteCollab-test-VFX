@@ -93,7 +93,8 @@ function setSide(game, c, id) {
 }
 /** Trick Room: for 10 s slower Pokémon move and recharge faster. Using it again ends it. */
 export const trickRoom = (game) => game.room?.id === 'trickroom';
-export const stageMul = (n) => (n >= 0 ? (2 + n) / 2 : 2 / (2 - n));
+// Stat stages at half strength: +1 = ×1.25 (games ×1.5), +6 = ×2.5; −1 = ×0.8, −6 = ×0.4.
+export const stageMul = (n) => (n >= 0 ? (4 + n) / 4 : 4 / (4 - n));
 const chance = (pct) => Math.random() * 100 < pct;
 const say = (game, key, vars) => game.ui?.log(t(key, vars));
 const float = (game, f, text, color, big = false) => game.addEffect(new FloatText(text, f.x + (Math.random() - 0.5) * 8, f.y - 30, color, big));

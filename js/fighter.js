@@ -1,6 +1,6 @@
 // A Pokémon in the arena: movement, dodge, auto-cast scheduling, hurt/faint.
 import { SpriteAnimator, angleToDir } from './sprite.js';
-import { statsFor, HP_SCALE, DB, effectiveness } from './combat.js';
+import { statsFor, HP_SCALE, HEAL_MUL, DB, effectiveness } from './combat.js';
 import { effectiveBase } from './modes.js';
 import { startCast, cancelCast, MOVEFX } from './moves.js';
 import { Effect, FloatText } from './vfx.js';
@@ -41,7 +41,7 @@ export class Fighter {
     this.y = y;
     this.dir = team === 0 ? 2 : 6;
     this.facing = team === 0 ? 0 : Math.PI; // last movement direction (default dodge direction)
-    this.moveSpeed = 64 + this.stats.spe * 0.22;
+    this.moveSpeed = 46 + this.stats.spe * 0.4;
     this.recharge = 1;
     // Battle effects (js/effects.js): timed stat stages, status, short-lived states.
     this.boosts = {};
@@ -236,14 +236,15 @@ export class Fighter {
     // Trick Room: the slower you are, the faster you move and recharge.
     if (trickRoom(this.game)) spe = Math.max(20, 260 - spe);
     const ratio = Math.sqrt(spe / this.stats.spe); // stages help, but walking speed can't explode
-    let move = (64 + this.stats.spe * 0.22 * ratio) * (this.mods?.speedMul ?? 1);
+    // Speed matters more for walking: ~66 px/s at 50 Speed, ~86 at 100, ~106 at 150 (was 75 / 86 / 97).
+    let move = (46 + this.stats.spe * 0.4 * ratio) * (this.mods?.speedMul ?? 1);
     if (ab(this, 'lightmetal')) move *= 1.1;
     if (ab(this, 'heavymetal')) move *= 0.9;
     if (this.status?.id === 'par' && !ab(this, 'quickfeet')) move *= 0.5;
     if (this.chillT > 0) move *= 0.6;
     this.moveSpeed = move;
-    // Faster Pokémon recharge a little quicker (±~10% at +0).
-    let r = Math.max(0.75, Math.min(1.6, 1 + (spe - 115) / 350));
+    // Fast Pokémon recharge a little quicker (up to +20%); slower ones aren't penalised.
+    let r = 1 + Math.max(0, Math.min(0.2, (spe - 100) / 500));
     if (this.status?.id === 'par') r *= 0.75;
     if (this.game.enemiesOf?.(this).some((e) => ab(e, 'pressure'))) r *= 0.85;
     this.recharge = r;
@@ -261,6 +262,7 @@ export class Fighter {
 
   heal(amount) {
     if (this.healBlockT > 0) return 0; // Psychic Noise: can't heal
+    amount *= HEAL_MUL; // healing is half as strong as in the main series
     // Sudden death: healing shrinks as damage grows (×2 damage = half healing, ×3 = a third...).
     if (this.game.damageMul > 1) amount /= this.game.damageMul;
     const before = this.hp;

@@ -335,6 +335,7 @@ function fireBeam(game, c, cast, a, bd, { factor = 1, turn = null, hitShare = nu
         if (mine.has(e) || hit.has(e) || distToSegment(e.x, e.y, beam.x, beam.y, beam.angle, beam.length) >= w + e.radius) continue;
         mine.add(e);
         if (game.dodges(c, e)) game.dodgedText(e);
+        else if (game.sidesteps(c, e, beam.angle)) continue; // a faster foe can step out of the beam
         else {
           if (!hitShare) hit.add(e);
           game.applyHit(c, e, cast, { angle: beam.angle, factor });

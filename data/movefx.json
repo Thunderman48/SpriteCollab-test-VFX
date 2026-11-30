@@ -2382,8 +2382,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "Heals 50%; loses the Flying type for 3 s.",
-        "descKo": "HP 50% 회복. 3초 동안 비행 타입이 사라진다."
+        "desc": "Heals 25%; loses the Flying type for 3 s.",
+        "descKo": "HP 25% 회복. 3초 동안 비행 타입이 사라진다."
       }
     },
     "moonlight": {
@@ -2403,8 +2403,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "Heals 50% (66% in sun, 25% in rain or sand).",
-        "descKo": "HP 50% 회복 (쾌청 66%, 비·모래바람 25%)."
+        "desc": "Heals 25% (33% in sun, 12.5% in rain or sand).",
+        "descKo": "HP 25% 회복 (쾌청 33%, 비·모래바람 12.5%)."
       }
     },
     "synthesis": {
@@ -2418,8 +2418,8 @@
         "scale": 2.0
       },
       "extra": {
-        "desc": "Heals 50% (66% in sun, 25% in rain or sand).",
-        "descKo": "HP 50% 회복 (쾌청 66%, 비·모래바람 25%)."
+        "desc": "Heals 25% (33% in sun, 12.5% in rain or sand).",
+        "descKo": "HP 25% 회복 (쾌청 33%, 비·모래바람 12.5%)."
       },
       "under": {
         "fx": "Wave_Circle_Green.Dir5",
@@ -3532,8 +3532,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "A sweeping fire blade that heals 50% of the damage.",
-        "descKo": "넓게 휘두르는 불꽃 칼날. 준 데미지의 50% 회복."
+        "desc": "A sweeping fire blade that heals 25% of the damage.",
+        "descKo": "넓게 휘두르는 불꽃 칼날. 준 데미지의 25% 회복."
       }
     },
     "heatwave": {
@@ -5272,8 +5272,8 @@
       },
       "shake": 4,
       "extra": {
-        "desc": "Absorbs life with a dark beam: heals 75% of the damage.",
-        "descKo": "어둠의 광선으로 생명을 빨아들인다: 준 데미지의 75% 회복."
+        "desc": "Absorbs life with a dark beam: heals 37.5% of the damage.",
+        "descKo": "어둠의 광선으로 생명을 빨아들인다: 준 데미지의 37.5% 회복."
       }
     },
     "dazzlinggleam": {
@@ -9630,8 +9630,8 @@
         "scale": 1.8
       },
       "extra": {
-        "desc": "Makes a wish: 2 s later whoever is out on its side recovers 50% HP.",
-        "descKo": "소원을 빈다: 2초 뒤 그 자리에 있는 포켓몬이 HP 50% 회복."
+        "desc": "Makes a wish: 2 s later whoever is out on its side recovers 25% HP.",
+        "descKo": "소원을 빈다: 2초 뒤 그 자리에 있는 포켓몬이 HP 25% 회복."
       },
       "under": {
         "fx": "Wave_Circle_Yellow.Dir5",
@@ -9787,8 +9787,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "A veil of water heals 2% HP every second for 15 s.",
-        "descKo": "물의 베일이 15초 동안 매초 HP 2% 회복."
+        "desc": "A veil of water heals 1% HP every second for 15 s.",
+        "descKo": "물의 베일이 15초 동안 매초 HP 1% 회복."
       },
       "under": {
         "fx": "Bubbles_Blue.None",
@@ -9807,8 +9807,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "Puts down roots: heals 2% HP every second for 20 s, but it can't switch out.",
-        "descKo": "뿌리를 내려 20초 동안 매초 HP 2% 회복. 대신 교체할 수 없다."
+        "desc": "Puts down roots: heals 1% HP every second for 20 s, but it can't switch out.",
+        "descKo": "뿌리를 내려 20초 동안 매초 HP 1% 회복. 대신 교체할 수 없다."
       },
       "over": {
         "fx": "Synthesis_Sparkle.None",
@@ -10940,8 +10940,8 @@
         "scale": 2.6
       },
       "extra": {
-        "desc": "Scatters life-giving water: it and its partner recover 25% HP.",
-        "descKo": "생명의 물방울: 자신과 동료가 HP 25% 회복."
+        "desc": "Scatters life-giving water: it and its partner recover 12.5% HP.",
+        "descKo": "생명의 물방울: 자신과 동료가 HP 12.5% 회복."
       },
       "under": {
         "fx": "Wave_Circle_Blue.Dir5",
@@ -10965,8 +10965,8 @@
         "scale": 1.6
       },
       "extra": {
-        "desc": "The jungle heals it and its partner: 25% HP and status cured.",
-        "descKo": "정글의 힘: 자신과 동료가 HP 25% 회복하고 상태 이상이 낫는다."
+        "desc": "The jungle heals it and its partner: 12.5% HP and status cured.",
+        "descKo": "정글의 힘: 자신과 동료가 HP 12.5% 회복하고 상태 이상이 낫는다."
       }
     },
     "facade": {
@@ -11937,8 +11937,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "Swallows the stockpile: heals 25% / 50% / 100% HP for 1 / 2 / 3 stocks.",
-        "descKo": "비축한 힘을 삼킨다: 1/2/3번이면 HP 25%/50%/100% 회복."
+        "desc": "Swallows the stockpile: heals 12.5% / 25% / 50% HP for 1 / 2 / 3 stocks.",
+        "descKo": "비축한 힘을 삼킨다: 1/2/3번이면 HP 12.5%/25%/50% 회복."
       },
       "under": {
         "fx": "Swallow_Yellow.None",
@@ -12062,8 +12062,8 @@
         "alpha": 0.6
       },
       "extra": {
-        "desc": "In 2vs2: a healing pulse restores 50% of its partner's HP.",
-        "descKo": "2vs2: 치유의 파동으로 동료의 HP 50% 회복."
+        "desc": "In 2vs2: a healing pulse restores 25% of its partner's HP.",
+        "descKo": "2vs2: 치유의 파동으로 동료의 HP 25% 회복."
       },
       "under": {
         "fx": "Wave_Circle_Pink.Dir5",
@@ -12788,8 +12788,8 @@
         "scale": 1.2
       },
       "extra": {
-        "desc": "Its subjects heal it: 50% HP.",
-        "descKo": "부하들이 치료한다: HP 50% 회복."
+        "desc": "Its subjects heal it: 25% HP.",
+        "descKo": "부하들이 치료한다: HP 25% 회복."
       }
     },
     "filletaway": {
@@ -13333,8 +13333,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "Splashes hot matcha all around the target: heals half the damage. 20% burn.",
-        "descKo": "뜨거운 말차를 뿌린다: 데미지의 절반 회복. 20% 화상."
+        "desc": "Splashes hot matcha all around the target: heals a quarter of the damage. 20% burn.",
+        "descKo": "뜨거운 말차를 뿌린다: 데미지의 1/4 회복. 20% 화상."
       }
     },
     "attackorder": {
@@ -13544,8 +13544,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "Gathers sand to heal: 50% HP (66% in a sandstorm).",
-        "descKo": "모래를 모아 회복: HP 50% (모래바람이면 66%)."
+        "desc": "Gathers sand to heal: 25% HP (33% in a sandstorm).",
+        "descKo": "모래를 모아 회복: HP 25% (모래바람이면 33%)."
       },
       "under": {
         "fx": "Sand_Tomb_Sand.None",
@@ -14252,8 +14252,8 @@
         "scale": 2.0
       },
       "extra": {
-        "desc": "Heals its partner 50% (66% in Grassy Terrain). Alone, it heals itself.",
-        "descKo": "동료의 HP를 50% 회복 (그래스필드에서는 66%). 혼자면 자신을 회복한다."
+        "desc": "Heals its partner 25% (33% in Grassy Terrain). Alone, it heals itself.",
+        "descKo": "동료의 HP를 25% 회복 (그래스필드에서는 33%). 혼자면 자신을 회복한다."
       }
     },
     "terastarstorm": {
@@ -19184,8 +19184,8 @@
         "scale": 2.0
       },
       "extra": {
-        "desc": "Moonlight blesses its team: 25% HP and cures status.",
-        "descKo": "달빛의 축복으로 같은 편의 HP 25%를 회복하고 상태 이상을 고친다."
+        "desc": "Moonlight blesses its team: 12.5% HP and cures status.",
+        "descKo": "달빛의 축복으로 같은 편의 HP 12.5%를 회복하고 상태 이상을 고친다."
       }
     },
     "chillyreception": {

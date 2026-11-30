@@ -147,8 +147,8 @@
   },
   "raindish": {
     "ko": "젖은접시",
-    "desc": "In rain, heals 1% HP per second.",
-    "descKo": "비가 오면 1초마다 HP를 1% 회복."
+    "desc": "In rain, heals 0.5% HP per second.",
+    "descKo": "비가 오면 1초마다 HP를 0.5% 회복."
   },
   "roughskin": {
     "ko": "까칠한피부",
@@ -252,8 +252,8 @@
   },
   "waterabsorb": {
     "ko": "저수",
-    "desc": "Immune to Water moves; being hit by one heals 25% HP.",
-    "descKo": "물 기술을 받지 않고 HP를 25% 회복한다."
+    "desc": "Immune to Water moves; being hit by one heals 12.5% HP.",
+    "descKo": "물 기술을 받지 않고 HP를 12.5% 회복한다."
   },
   "drought": {
     "ko": "가뭄",
@@ -267,8 +267,8 @@
   },
   "voltabsorb": {
     "ko": "축전",
-    "desc": "Immune to Electric moves; being hit by one heals 25% HP.",
-    "descKo": "전기 기술을 받지 않고 HP를 25% 회복한다."
+    "desc": "Immune to Electric moves; being hit by one heals 12.5% HP.",
+    "descKo": "전기 기술을 받지 않고 HP를 12.5% 회복한다."
   },
   "quickfeet": {
     "ko": "속보",
@@ -327,8 +327,8 @@
   },
   "regenerator": {
     "ko": "재생력",
-    "desc": "Heals 1/3 HP when it switches out; outside Trio, heals 0.5% HP per second while standing still.",
-    "descKo": "교체되면 HP를 1/3 회복. 트리오 외에는 가만히 있을 때 매초 HP 0.5% 회복."
+    "desc": "Heals 1/6 HP when it switches out; outside Trio, heals 0.25% HP per second while standing still.",
+    "descKo": "교체되면 HP를 1/6 회복. 트리오 외에는 가만히 있을 때 매초 HP 0.25% 회복."
   },
   "naturalcure": {
     "ko": "자연회복",
@@ -407,8 +407,8 @@
   },
   "grassysurge": {
     "ko": "그래스메이커",
-    "desc": "When it enters, Grassy Terrain for 20 s: Grass moves ×1.3, grounded Pokémon heal 1% HP per second, Earthquake halved.",
-    "descKo": "등장하면 20초 동안 그래스필드: 풀 기술 1.3배, 땅에 있는 포켓몬 매초 HP 1% 회복, 지진 위력 절반."
+    "desc": "When it enters, Grassy Terrain for 20 s: Grass moves ×1.3, grounded Pokémon heal 0.5% HP per second, Earthquake halved.",
+    "descKo": "등장하면 20초 동안 그래스필드: 풀 기술 1.3배, 땅에 있는 포켓몬 매초 HP 0.5% 회복, 지진 위력 절반."
   },
   "heavymetal": {
     "ko": "헤비메탈",
@@ -457,8 +457,8 @@
   },
   "poisonheal": {
     "ko": "포이즌힐",
-    "desc": "When poisoned, heals 2.5% HP per second instead of losing it.",
-    "descKo": "독 상태일 때 HP를 잃는 대신 매초 2.5% 회복한다."
+    "desc": "When poisoned, heals 1.25% HP per second instead of losing it.",
+    "descKo": "독 상태일 때 HP를 잃는 대신 매초 1.25% 회복한다."
   },
   "poisonpoint": {
     "ko": "독가시",
@@ -547,8 +547,8 @@
   },
   "dryskin": {
     "ko": "건조피부",
-    "desc": "Water moves heal it 25% instead. Rain heals 1% HP/s; sun and Fire moves hurt more.",
-    "descKo": "물 기술을 받으면 HP 25% 회복. 비가 오면 매초 1% 회복, 쾌청과 불꽃 기술에 약하다."
+    "desc": "Water moves heal it 12.5% instead. Rain heals 0.5% HP/s; sun and Fire moves hurt more.",
+    "descKo": "물 기술을 받으면 HP 12.5% 회복. 비가 오면 매초 0.5% 회복, 쾌청과 불꽃 기술에 약하다."
   },
   "poisontouch": {
     "ko": "독수",
@@ -827,8 +827,8 @@
   },
   "icebody": {
     "ko": "아이스바디",
-    "desc": "In snow it heals 1% HP per second.",
-    "descKo": "눈이 오면 매초 HP 1% 회복."
+    "desc": "In snow it heals 0.5% HP per second.",
+    "descKo": "눈이 오면 매초 HP 0.5% 회복."
   },
   "protosynthesis": {
     "ko": "고대활성",
@@ -862,8 +862,8 @@
   },
   "powerconstruct": {
     "ko": "스웜체인지",
-    "desc": "Once, below half HP: turns into Complete Forme and recovers 40% HP.",
-    "descKo": "한 번, HP가 절반 아래가 되면 퍼펙트폼이 되어 HP 40% 회복."
+    "desc": "Once, below half HP: turns into Complete Forme and recovers 20% HP.",
+    "descKo": "한 번, HP가 절반 아래가 되면 퍼펙트폼이 되어 HP 20% 회복."
   },
   "steelworker": {
     "ko": "강철술사",
@@ -917,13 +917,13 @@
   },
   "cheekpouch": {
     "ko": "볼주머니",
-    "desc": "Eating a berry also restores 33% HP.",
-    "descKo": "나무열매를 먹으면 HP도 33% 회복."
+    "desc": "Eating a berry also restores 16.5% HP.",
+    "descKo": "나무열매를 먹으면 HP도 16.5% 회복."
   },
   "honeygather": {
     "ko": "꿀모으기",
-    "desc": "Every 8 s it finds honey and recovers 4% HP.",
-    "descKo": "8초마다 꿀을 찾아 HP 4% 회복."
+    "desc": "Every 8 s it finds honey and recovers 2% HP.",
+    "descKo": "8초마다 꿀을 찾아 HP 2% 회복."
   },
   "shielddust": {
     "ko": "인분",
@@ -1227,8 +1227,8 @@
   },
   "hospitality": {
     "ko": "대접",
-    "desc": "When it enters, it heals its partner 25% HP.",
-    "descKo": "등장하면 동료의 HP를 25% 회복시킨다."
+    "desc": "When it enters, it heals its partner 12.5% HP.",
+    "descKo": "등장하면 동료의 HP를 12.5% 회복시킨다."
   },
   "ripen": {
     "ko": "숙성",
@@ -1462,8 +1462,8 @@
   },
   "eartheater": {
     "ko": "흙먹기",
-    "desc": "Ground moves heal it (25%) instead of hurting it.",
-    "descKo": "땅 기술을 받으면 데미지 대신 HP를 25% 회복한다."
+    "desc": "Ground moves heal it (12.5%) instead of hurting it.",
+    "descKo": "땅 기술을 받으면 데미지 대신 HP를 12.5% 회복한다."
   },
   "myceliummight": {
     "ko": "균사의힘",

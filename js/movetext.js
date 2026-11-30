@@ -1,5 +1,6 @@
 // A short description of a move's original effect, generated from data/moves.json.
 import { t } from './i18n.js';
+import { HEAL_MUL } from './combat.js';
 
 const stats = (b) =>
   Object.entries(b)
@@ -20,7 +21,7 @@ export function moveEffectText(m) {
   if (m.category === 'Status') {
     if (m.target === 'self' && m.boosts) parts.push(t('e_buff', { stats: stats(m.boosts) }));
     if (m.volatile === 'focusenergy') parts.push(t('e_buff', { stats: stats({ crit: 2 }) }));
-    if (m.heal && m.id !== 'moonlight' && m.id !== 'synthesis') parts.push(t('e_heal', { n: Math.round(m.heal * 100) }));
+    if (m.heal && m.id !== 'moonlight' && m.id !== 'synthesis') parts.push(t('e_heal', { n: Math.round(m.heal * HEAL_MUL * 100) })); // healing is halved in this game
     if (m.weather) {
       const d = { raindance: 'rain_d', sunnyday: 'sun_d', sandstorm: 'sand_d', snowscape: 'snow_d' }[m.weather];
       parts.push(`${t('e_weather', { w: t('wn_' + m.weather) })} (${t(d)})`);
@@ -30,7 +31,7 @@ export function moveEffectText(m) {
   }
   for (const s of m.secondary || []) parts.push(t('e_chance', { n: s.chance, what: what(s) }));
   if (m.selfBoosts) parts.push(t('e_self', { stats: stats(m.selfBoosts), n: '' }).trim());
-  if (m.drain) parts.push(t('e_drain', { n: Math.round(m.drain * 100) }));
+  if (m.drain) parts.push(t('e_drain', { n: Math.round(m.drain * HEAL_MUL * 100) }));
   if (m.recoil) parts.push(t('e_recoil', { n: Math.round(m.recoil * 100) }));
   if (m.critRatio > 1) parts.push(t('e_crit'));
   if (m.priority > 0) parts.push(t('e_priority'));

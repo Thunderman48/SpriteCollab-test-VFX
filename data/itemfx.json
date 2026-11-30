@@ -112,8 +112,8 @@
       "effect": {
         "drain": 0.125
       },
-      "desc": "Restores HP equal to 1/8 of the damage you deal.",
-      "descKo": "준 데미지의 1/8만큼 HP를 회복한다."
+      "desc": "Restores HP equal to 1/16 of the damage you deal.",
+      "descKo": "준 데미지의 1/16만큼 HP를 회복한다."
     },
     {
       "id": "held_big_root",
@@ -169,8 +169,8 @@
       "effect": {
         "sitrus": 0.25
       },
-      "desc": "Once per fight, restores 25% HP when you drop below half.",
-      "descKo": "한 번의 배틀에 한 번, HP가 절반 아래로 떨어지면 HP를 25% 회복한다."
+      "desc": "Once per fight, restores 12.5% HP when you drop below half.",
+      "descKo": "한 번의 배틀에 한 번, HP가 절반 아래로 떨어지면 HP를 12.5% 회복한다."
     },
     {
       "id": "seed_reviver",

@@ -176,6 +176,25 @@ class Game {
     this.ui.log(t('used', { who: this.who(c), move: `<span class="green">${moveName(move.id, move.name)}</span>` }));
   }
 
+  /**
+   * Beams strike at once, so a target that's faster than the attacker gets a chance to sidestep
+   * (rolled once per beam): ×1.5 Speed = 15%, ×2 = 30%, capped at 35%. Not while stunned or asleep;
+   * No Guard / Lock-On / Sweet Scent make it sure to hit. The target hops sideways out of the beam.
+   */
+  sidesteps(att, def, angle) {
+    if (def.stunned || FXE.noGuard(att, def)) return false;
+    const ratio = def.statVal('spe') / Math.max(1, att.statVal('spe'));
+    const chance = Math.min(0.35, Math.max(0, (ratio - 1) * 0.3));
+    if (Math.random() >= chance) return false;
+    const side = Math.random() < 0.5 ? 1 : -1;
+    def.x += Math.cos(angle + (side * Math.PI) / 2) * 18;
+    def.y += Math.sin(angle + (side * Math.PI) / 2) * 12;
+    def.clamp?.();
+    this.addEffect(new Effect(MOVEFX.common.dodge, def.x, def.y - 4, { layer: 'under' }));
+    this.dodgedText(def);
+    return true;
+  }
+
   dodgedText(f) {
     if (this.dodgeTextT[f.slot] > 0) return;
     this.dodgeTextT[f.slot] = 0.4;

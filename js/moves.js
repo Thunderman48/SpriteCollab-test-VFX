@@ -334,6 +334,7 @@ const BEHAVIORS = {
         game.shake(d.shake || 0, d.beam.time);
         game.sfx?.('beam');
         const hit = new Set();
+        const rolled = new Set(); // the sidestep roll happens once per foe per beam
         game.addUpdater(() => {
           if (beam.dead) return true;
           if (beam.t < beam.time * 0.75) {
@@ -341,6 +342,7 @@ const BEHAVIORS = {
             for (const e of game.enemiesOf(c)) {
               if (hit.has(e) || distToSegment(e.x, e.y, beam.x, beam.y, a, beam.length) >= w + e.radius) continue;
               if (game.dodges(c, e)) game.dodgedText(e);
+              else if (!rolled.has(e) && (rolled.add(e), game.sidesteps(c, e, a))) hit.add(e); // a faster foe steps out
               else {
                 hit.add(e);
                 game.applyHit(c, e, cast, { angle: a });
