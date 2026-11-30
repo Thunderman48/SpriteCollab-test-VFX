@@ -3441,6 +3441,25 @@
         "fx": "Dragon_Pulse_Particle_Purple.Dir2",
         "fps": 16,
         "scale": 1.0
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(10,20,40,0.4)",
+          "time": 0.9,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Dragon_Pulse_Charge.None",
+              "fps": 24,
+              "scale": 1.0
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "shadowclaw": {
@@ -3881,6 +3900,38 @@
       "extra": {
         "desc": "A sweeping fire blade that heals 25% of the damage.",
         "descKo": "넓게 휘두르는 불꽃 칼날. 준 데미지의 25% 회복."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(20,0,40,0.45)",
+          "time": 1.0,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Will_O_Wisp.None",
+              "fps": 20,
+              "scale": 1.2,
+              "tint": "#9070f0"
+            },
+            "follow": true
+          },
+          {
+            "t": 0.05,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Fire_Spin_Fireball.None",
+              "fps": 20,
+              "scale": 0.8,
+              "tint": "#9070f0"
+            },
+            "n": 4,
+            "r": 34
+          }
+        ]
       }
     },
     "heatwave": {
@@ -5325,6 +5376,26 @@
         "unblockable": true,
         "desc": "Bows low, then a sudden cleave that can't be dodged.",
         "descKo": "고개를 숙였다가 갑자기 베어 버린다. 회피할 수 없다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(20,10,10,0.45)",
+          "time": 1.0,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.3,
+            "at": "target",
+            "fx": {
+              "fx": "Wide_Slash.Dir8",
+              "fps": 24,
+              "scale": 1.6,
+              "dirRows": true,
+              "tint": "#f0d070"
+            }
+          }
+        ]
       }
     },
     "gigatonhammer": {
@@ -5349,6 +5420,37 @@
       "extra": {
         "desc": "Swings a giant hammer down: a shockwave hits everyone nearby. Can't be used twice in a row (9 s).",
         "descKo": "거대한 해머를 내려친다: 주위 모두에게 충격파. 연속으로 쓸 수 없다 (9초)."
+      },
+      "cinema": {
+        "shake": [
+          {
+            "t": 0.45,
+            "amt": 12,
+            "time": 0.5
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.45,
+            "at": "target",
+            "fx": {
+              "fx": "Rock_Smash.None",
+              "fps": 20,
+              "scale": 2.2
+            }
+          },
+          {
+            "t": 0.45,
+            "at": "target",
+            "fx": {
+              "fx": "Wave_Circle_White.Dir5",
+              "fps": 18,
+              "scale": 2.4,
+              "tint": "#f8c8e0"
+            },
+            "layer": "under"
+          }
+        ]
       }
     },
     "ragefist": {
@@ -5372,6 +5474,34 @@
       "extra": {
         "desc": "+50 power and +1 punch for every hit the user has taken (up to 350 power).",
         "descKo": "맞은 횟수만큼 위력 +50, 주먹 +1 (최대 위력 350)."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,0,0,0.45)",
+          "time": 1.0,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Emote_Angry.None",
+              "fps": 12,
+              "scale": 1.8
+            },
+            "oy": -30
+          },
+          {
+            "t": 0.3,
+            "at": "target",
+            "fx": {
+              "fx": "Mega_Background_Red.None",
+              "fps": 20,
+              "scale": 0.8
+            }
+          }
+        ]
       }
     },
     "razorshell": {
@@ -6237,6 +6367,32 @@
         "fps": 20,
         "scale": 1.2,
         "tint": "#b070f0"
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,10,40,0.45)",
+          "time": 1.2,
+          "fade": 0.2
+        },
+        "shake": [
+          {
+            "t": 0.35,
+            "amt": 6,
+            "time": 0.4
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_White.None",
+              "fps": 20,
+              "scale": 0.9,
+              "tint": "#c0a0ff"
+            }
+          }
+        ]
       }
     },
     "overdrive": {
@@ -6838,6 +6994,33 @@
       "extra": {
         "desc": "Fires its armor in a high arc; it explodes where it lands. Lowers its own Defense and Sp. Def.",
         "descKo": "갑옷을 높이 쏘아 올려 떨어진 곳에서 폭발시킨다. 자신의 방어·특수방어가 떨어진다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,10,0,0.45)",
+          "time": 1.2,
+          "fade": 0.2
+        },
+        "flash": [
+          {
+            "t": 0.9,
+            "color": "rgba(255,200,130,0.45)",
+            "time": 0.2
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Flare_Blitz_Charge_Back.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "follow": true,
+            "layer": "under"
+          }
+        ]
       }
     },
     "electroball": {
@@ -8712,6 +8895,22 @@
         "rocks": 2,
         "desc": "An axe blow that leaves sharp floating rocks (Stealth Rock) around the target.",
         "descKo": "도끼로 내려쳐 상대 주위에 날카로운 바위(스텔스록)를 남긴다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.3,
+            "at": "ring",
+            "fx": {
+              "fx": "Stone_Edge_Rock.None",
+              "fps": 20,
+              "scale": 1.0,
+              "frames": 6
+            },
+            "n": 4,
+            "r": 40
+          }
+        ]
       }
     },
     "dig": {
@@ -9033,6 +9232,26 @@
         "fx": "Dragon_Pulse_Particle_Red.Dir2",
         "fps": 16,
         "scale": 1.4
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(0,20,40,0.45)",
+          "time": 1.0,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Dragon_Rush_Back.Flip",
+              "fps": 24,
+              "scale": 1.2,
+              "tint": "#a0d8ff"
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "headlongrush": {
@@ -10358,6 +10577,28 @@
       "extra": {
         "desc": "Priority: 2-5 water shuriken in a row.",
         "descKo": "선제공격: 물의 수리검을 2~5번 연속으로 던진다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(0,15,40,0.4)",
+          "time": 1.0,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Swift_Star.None",
+              "fps": 20,
+              "scale": 1.2,
+              "tint": "#58b0f8"
+            },
+            "n": 4,
+            "r": 30,
+            "every": 0.05
+          }
+        ]
       }
     },
     "scaleshot": {
@@ -11092,6 +11333,26 @@
       "extra": {
         "desc": "Honours fallen teammates: +50 power for each one that has fainted.",
         "descKo": "쓰러진 동료를 기린다: 쓰러진 동료 한 마리마다 위력 +50."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(15,0,30,0.55)",
+          "time": 1.2,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "field",
+            "fx": {
+              "fx": "Grudge_Lights.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "n": 5,
+            "every": 0.08
+          }
+        ]
       }
     },
     "whirlpool": {
@@ -13716,6 +13977,25 @@
         "fx": "Psycho_Shift_Hit.None",
         "fps": 30,
         "scale": 1.0
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,0,40,0.4)",
+          "time": 1.0,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Psycho_Shift_Charge.None",
+              "fps": 30,
+              "scale": 1.0
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "dive": {
@@ -22107,6 +22387,39 @@
       "extra": {
         "desc": "Pays 1/3 of its HP: all its stats +1.",
         "descKo": "HP의 1/3을 깎아 모든 능력 +1."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,20,0,0.45)",
+          "time": 1.2,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Circle_Uproar_Yellow_Out.None",
+              "fps": 20,
+              "scale": 1.8
+            },
+            "n": 3,
+            "every": 0.15,
+            "layer": "under"
+          },
+          {
+            "t": 0.1,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Metal_Sound_Wave.Dir5",
+              "fps": 20,
+              "scale": 1.0,
+              "tint": "#f8d050"
+            },
+            "n": 6,
+            "r": 40
+          }
+        ]
       }
     },
     "revivalblessing": {
@@ -24316,6 +24629,28 @@
       "extra": {
         "desc": "A parade of ghostly fireballs. ×2 against a target with a status condition; 30% burn.",
         "descKo": "유령 불덩이의 행진. 상태 이상인 상대에게 위력 2배, 30% 화상."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(20,0,30,0.5)",
+          "time": 1.2,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Will_O_Wisp.None",
+              "fps": 20,
+              "scale": 1.0,
+              "tint": "#b070f0"
+            },
+            "n": 6,
+            "r": 40,
+            "every": 0.05
+          }
+        ]
       }
     },
     "ceaselessedge": {
@@ -24339,6 +24674,21 @@
         "fx": "Stone_Edge_Rock.None",
         "fps": 20,
         "scale": 1.0
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.3,
+            "at": "ring",
+            "fx": {
+              "fx": "Spikes_RSE.Flip",
+              "fps": 20,
+              "scale": 1.4
+            },
+            "n": 4,
+            "r": 40
+          }
+        ]
       }
     },
     "bittermalice": {
@@ -24370,6 +24720,26 @@
         "fps": 20,
         "scale": 1.2,
         "alpha": 0.6
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(10,20,40,0.45)",
+          "time": 1.0,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Grudge_Front.None",
+              "fps": 20,
+              "scale": 1.2,
+              "tint": "#80d8f0"
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "shelter": {
