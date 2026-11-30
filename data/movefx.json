@@ -3858,6 +3858,20 @@
       "extra": {
         "desc": "Priority: darts in with a rocky sidestep.",
         "descKo": "선제공격: 바위를 차며 옆으로 비틀어 파고든다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Rock_Climb_Front.None",
+              "fps": 20,
+              "scale": 1.0
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "woodhammer": {
@@ -6577,6 +6591,48 @@
       "extra": {
         "desc": "Sound: strums electric waves around the user.",
         "descKo": "소리 기술: 주위로 전기 음파를 울린다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,0,40,0.55)",
+          "time": 1.4,
+          "fade": 0.2
+        },
+        "flash": [
+          {
+            "t": 0.4,
+            "color": "rgba(255,240,120,0.4)",
+            "time": 0.15
+          },
+          {
+            "t": 0.6,
+            "color": "rgba(200,120,255,0.4)",
+            "time": 0.15
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "field",
+            "fx": {
+              "fx": "Music_Notes_Uproar.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "n": 6,
+            "every": 0.06
+          },
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Spark.None",
+              "fps": 20,
+              "scale": 1.6
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "boomburst": {
@@ -6942,6 +6998,21 @@
       "extra": {
         "desc": "Thrown like a boomerang: it hits on the way out and again on the way back.",
         "descKo": "부메랑처럼 던져서 갈 때 한 번, 돌아올 때 한 번 더 맞힌다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Emote_Exclaim.None",
+              "fps": 16,
+              "scale": 1.4
+            },
+            "oy": -30,
+            "follow": true
+          }
+        ]
       }
     },
     "iciclespear": {
@@ -7496,6 +7567,26 @@
         "pierce": true,
         "desc": "A huge boulder that rolls through every foe in line. The user must rest afterwards.",
         "descKo": "거대한 바위가 직선상의 모든 상대를 뚫고 굴러간다. 사용 후 쉬어야 한다."
+      },
+      "cinema": {
+        "shake": [
+          {
+            "t": 0.6,
+            "amt": 8,
+            "time": 0.3
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Rock_Polish.None",
+              "fps": 20,
+              "scale": 1.4
+            }
+          }
+        ]
       }
     },
     "dynamaxcannon": {
@@ -8602,6 +8693,24 @@
       "extra": {
         "desc": "Three spinning kicks, each stronger than the last (×1, ×2, ×3). A miss ends it.",
         "descKo": "회전하며 3번 찬다. 찰 때마다 강해진다 (×1, ×2, ×3). 빗나가면 멈춘다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.2,
+            "at": "ring",
+            "fx": {
+              "fx": "Hit_Neutral.None",
+              "fps": 20,
+              "scale": 1.0,
+              "tint": "#e05040",
+              "tintAmt": 0.7
+            },
+            "n": 3,
+            "r": 24,
+            "every": 0.1
+          }
+        ]
       }
     },
     "seismictoss": {
@@ -8955,6 +9064,21 @@
         "fx": "Petal_Dance_Flower_Pink.None",
         "fps": 20,
         "scale": 1.4
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Petal_Dance_Flower_Pink.None",
+              "fps": 16,
+              "scale": 0.9
+            },
+            "n": 4,
+            "r": 30
+          }
+        ]
       }
     },
     "secretsword": {
@@ -9853,6 +9977,26 @@
       "extra": {
         "desc": "Sets a shell trap for 1.6 s: a physical hit sets it off, blasting every foe around.",
         "descKo": "1.6초 동안 껍질 트랩을 설치한다: 물리 공격을 받으면 폭발해 주위 모두를 공격한다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,8,0,0.4)",
+          "time": 1.0,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Flare_Blitz_Charge_Back.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "follow": true,
+            "layer": "under"
+          }
+        ]
       }
     },
     "destinybond": {
@@ -10629,6 +10773,21 @@
         "trap": 4,
         "desc": "Throws its anchor on a chain and reels the target in; it can't switch out or move fast for 4 s.",
         "descKo": "사슬 달린 닻을 던져 상대를 끌어당긴다. 4초 동안 교체할 수 없고 느려진다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Me_First_Rings.None",
+              "fps": 20,
+              "scale": 1.0,
+              "tint": "#a0b0c0"
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "malignantchain": {
@@ -11240,6 +11399,27 @@
       "extra": {
         "desc": "Two beams from its heads. 30%: all heads join in for double power.",
         "descKo": "머리에서 광선 2발. 30% 확률로 모든 머리가 함께 쏴서 위력 2배."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(20,0,40,0.45)",
+          "time": 1.2,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Light_Ball_Purple.None",
+              "fps": 24,
+              "scale": 0.7,
+              "frames": 6
+            },
+            "n": 3,
+            "r": 26
+          }
+        ]
       }
     },
     "electroshot": {
@@ -12176,6 +12356,22 @@
       "extra": {
         "desc": "Zig-zags in with its spines charged, leaving sparks. 30% flinch.",
         "descKo": "가시에 전기를 띠고 지그재그로 파고든다. 30% 풀죽음."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Charge_Up.None",
+              "fps": 20,
+              "scale": 1.2,
+              "tint": "#f8e040"
+            },
+            "follow": true,
+            "layer": "under"
+          }
+        ]
       }
     },
     "boltbeak": {
@@ -12283,6 +12479,21 @@
       "extra": {
         "desc": "Spins its wheels hard into the target, hitting 3 times. Speed −2.",
         "descKo": "바퀴를 세게 돌려 3번 부딪친다. 스피드 −2."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Smoke_Black.None",
+              "fps": 20,
+              "scale": 0.8,
+              "alpha": 0.6
+            },
+            "layer": "under"
+          }
+        ]
       }
     },
     "mortalspin": {
@@ -12945,6 +13156,21 @@
       "extra": {
         "desc": "Blocks every attack for 0.8 s; foes that touch it are poisoned.",
         "descKo": "0.8초 동안 모든 공격을 막는다. 접촉한 상대는 독에 걸린다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Poison_Trap_Spike.None",
+              "fps": 20,
+              "scale": 0.8
+            },
+            "n": 6,
+            "r": 36
+          }
+        ]
       }
     },
     "obstruct": {
@@ -12967,6 +13193,21 @@
         "fx": "Wave_Circle_Purple.Dir5",
         "fps": 16,
         "scale": 1.8
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Print_Hand.None",
+              "fps": 16,
+              "scale": 2.0,
+              "tint": "#8070a0"
+            },
+            "oy": -12
+          }
+        ]
       }
     },
     "silktrap": {
@@ -12990,6 +13231,21 @@
         "scale": 1.2,
         "alpha": 0.35,
         "tint": "#f0f0f0"
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "String_Shot_Web.None",
+              "fps": 12,
+              "scale": 0.8
+            },
+            "n": 4,
+            "r": 36
+          }
+        ]
       }
     },
     "partingshot": {
@@ -13163,6 +13419,21 @@
       "extra": {
         "desc": "Locks the target in its tentacles for 6 s: it can't switch and its Defense and Sp. Def drop every second.",
         "descKo": "6초 동안 다리로 붙잡는다: 교체할 수 없고 매초 방어·특수방어가 떨어진다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.3,
+            "at": "target",
+            "fx": {
+              "fx": "Wrap_Green_Front.None",
+              "fps": 20,
+              "scale": 1.4,
+              "tint": "#e07050"
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "psychup": {
@@ -13589,6 +13860,25 @@
       "extra": {
         "desc": "Two thin beams from its two heads, one after the other.",
         "descKo": "두 머리에서 가는 광선을 차례로 쏜다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,0,30,0.4)",
+          "time": 1.0,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Psycho_Shift_Charge.None",
+              "fps": 30,
+              "scale": 0.8
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "aurawheel": {
@@ -13688,6 +13978,26 @@
         "fx": "Charge_Beam_Particle.None",
         "fps": 16,
         "scale": 2.0
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,25,0,0.45)",
+          "time": 1.0,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Spark.None",
+              "fps": 20,
+              "scale": 1.4
+            },
+            "n": 4,
+            "r": 30
+          }
+        ]
       }
     },
     "heatcrash": {
@@ -13838,6 +14148,20 @@
       "extra": {
         "desc": "Sketches the foe's last skill and keeps it for the rest of the battle.",
         "descKo": "상대가 마지막에 쓴 기술을 그려서 배틀이 끝날 때까지 자신의 기술로 만든다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Sketch.None",
+              "fps": 20,
+              "scale": 1.6
+            },
+            "oy": -20
+          }
+        ]
       }
     },
     "lovelykiss": {
@@ -13863,6 +14187,20 @@
       "extra": {
         "desc": "Blows a terrifying kiss: sure sleep.",
         "descKo": "무서운 키스를 날린다: 반드시 잠든다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Captivate_Heart.None",
+              "fps": 20,
+              "scale": 1.4
+            },
+            "oy": -24
+          }
+        ]
       }
     },
     "tailglow": {
@@ -14512,6 +14850,21 @@
         "fps": 20,
         "scale": 1.2,
         "dirRows": true
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Gust.None",
+              "fps": 24,
+              "scale": 0.8,
+              "frames": 10
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "comeuppance": {
@@ -14753,6 +15106,25 @@
       "extra": {
         "desc": "A huge beam of concentrated chlorophyll. The user loses half its max HP.",
         "descKo": "응축한 엽록소로 거대한 광선. 자신의 최대 HP 절반을 잃는다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(10,30,0,0.45)",
+          "time": 1.2,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Solar_Beam_Charge.None",
+              "fps": 20,
+              "scale": 1.6
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "burningjealousy": {
@@ -14861,6 +15233,31 @@
       "extra": {
         "desc": "Hurls a giant chunk of a glacier down on the target. 30% flinch.",
         "descKo": "거대한 빙산 조각을 상대에게 내던진다. 30% 풀죽음."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(150,200,240,0.3)",
+          "time": 1.2,
+          "fade": 0.2
+        },
+        "shake": [
+          {
+            "t": 0.5,
+            "amt": 8,
+            "time": 0.3
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Icy_Wind.None",
+              "fps": 20,
+              "scale": 1.4
+            }
+          }
+        ]
       }
     },
     "hypnosis": {
@@ -15192,6 +15589,21 @@
         "fps": 16,
         "scale": 2.4,
         "tint": "#f8f070"
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Reversal_Balls.None",
+              "fps": 8,
+              "scale": 2.0
+            },
+            "n": 5,
+            "r": 34
+          }
+        ]
       }
     },
     "endure": {
@@ -15936,6 +16348,22 @@
       "extra": {
         "desc": "Its subjects form a shield: Defense and Sp. Def +1.",
         "descKo": "부하들이 몸을 지킨다: 방어·특수방어 +1."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Attack_Order_Bee.Dir5",
+              "fps": 20,
+              "scale": 1.0
+            },
+            "n": 4,
+            "r": 36,
+            "every": 0.05
+          }
+        ]
       }
     },
     "healorder": {
@@ -15956,6 +16384,22 @@
       "extra": {
         "desc": "Its subjects heal it: 25% HP.",
         "descKo": "부하들이 치료한다: HP 25% 회복."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Attack_Order_Bee.Dir5",
+              "fps": 20,
+              "scale": 1.0
+            },
+            "n": 4,
+            "r": 36,
+            "every": 0.05
+          }
+        ]
       }
     },
     "filletaway": {
@@ -15978,6 +16422,20 @@
         "fps": 20,
         "scale": 1.2,
         "alpha": 0.8
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Stat_Red_Ring.None",
+              "fps": 16,
+              "scale": 2.0
+            },
+            "layer": "under"
+          }
+        ]
       }
     },
     "stuffcheeks": {
@@ -16019,6 +16477,21 @@
         "fx": "Captivate_Sparkles.None",
         "fps": 20,
         "scale": 1.6
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Captivate_Sparkle.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "n": 5,
+            "r": 36
+          }
+        ]
       }
     },
     "shedtail": {
@@ -16297,6 +16770,21 @@
         "fx": "Psycho_Shift_Hit.None",
         "fps": 30,
         "scale": 1.2
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Protect_Pink.None",
+              "fps": 24,
+              "scale": 1.0,
+              "alpha": 0.5
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "firelash": {
@@ -16355,6 +16843,19 @@
       "extra": {
         "desc": "Vicious claws: 50% chance of poison, paralysis or sleep.",
         "descKo": "흉악한 발톱: 50% 확률로 독·마비·잠듦 중 하나."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.3,
+            "at": "target",
+            "fx": {
+              "fx": "Poison_Jab.None",
+              "fps": 20,
+              "scale": 1.4
+            }
+          }
+        ]
       }
     },
     "aquacutter": {
@@ -16417,6 +16918,21 @@
       "extra": {
         "desc": "A spray of barbs. 50% poison; ×2 power against a poisoned target.",
         "descKo": "가시를 마구 쏜다. 50% 독. 독 상태인 상대에게 위력 2배."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Poison_Trap_Spike.None",
+              "fps": 20,
+              "scale": 0.7
+            },
+            "n": 5,
+            "r": 30
+          }
+        ]
       }
     },
     "syrupbomb": {
@@ -16607,6 +17123,27 @@
       "extra": {
         "desc": "Splashes hot matcha all around the target: heals a quarter of the damage. 20% burn.",
         "descKo": "뜨거운 말차를 뿌린다: 데미지의 1/4 회복. 20% 화상."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(10,30,10,0.4)",
+          "time": 1.2,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Smoke_White.None",
+              "fps": 20,
+              "scale": 1.0,
+              "alpha": 0.6,
+              "tint": "#a8e070"
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "attackorder": {
@@ -16642,6 +17179,22 @@
       "extra": {
         "desc": "Its subjects swarm the user, then fly at the foes. High critical-hit ratio.",
         "descKo": "부하들이 모여들었다가 상대에게 달려든다. 급소에 맞기 쉽다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Attack_Order_Bee.Dir5",
+              "fps": 20,
+              "scale": 1.0
+            },
+            "n": 4,
+            "r": 36,
+            "every": 0.05
+          }
+        ]
       }
     },
     "futuresight": {
@@ -16862,6 +17415,21 @@
         "fps": 20,
         "scale": 1.6,
         "alpha": 0.8
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Sand_Tomb_Sand.None",
+              "fps": 20,
+              "scale": 1.0
+            },
+            "n": 4,
+            "r": 34
+          }
+        ]
       }
     },
     "electricterrain": {
@@ -17716,6 +18284,21 @@
       "extra": {
         "desc": "Heals its partner 25% (33% in Grassy Terrain). Alone, it heals itself.",
         "descKo": "동료의 HP를 25% 회복 (그래스필드에서는 33%). 혼자면 자신을 회복한다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Petal_Dance_Flower_Pink.None",
+              "fps": 16,
+              "scale": 1.0
+            },
+            "n": 5,
+            "r": 36
+          }
+        ]
       }
     },
     "terastarstorm": {
@@ -17970,6 +18553,21 @@
       "extra": {
         "desc": "Poison threads: poisons the target and Speed −1.",
         "descKo": "독실: 상대를 독 상태로 만들고 스피드 −1."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "String_Shot_Ball.None",
+              "fps": 20,
+              "scale": 1.0,
+              "tint": "#c070e0"
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "sheercold": {
@@ -23024,6 +23622,21 @@
         "fps": 16,
         "scale": 1.2,
         "alpha": 0.8
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Emote_Sweatdrop.None",
+              "fps": 12,
+              "scale": 1.6
+            },
+            "oy": -30,
+            "follow": true
+          }
+        ]
       }
     },
     "clangoroussoul": {
@@ -23150,6 +23763,20 @@
       "extra": {
         "desc": "Swaps every team effect (screens, Tailwind...) and hazard between the two sides.",
         "descKo": "양쪽 편의 효과(벽, 순풍...)와 압정·바위를 서로 바꾼다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "mid",
+            "fx": {
+              "fx": "Me_First_Rings.None",
+              "fps": 20,
+              "scale": 1.6,
+              "tint": "#f8f0a0"
+            }
+          }
+        ]
       }
     },
     "falsesurrender": {
@@ -23176,6 +23803,21 @@
         "fx": "Emote_Sweatdrop.None",
         "fps": 12,
         "scale": 1.8
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Emote_Sweatdrop.None",
+              "fps": 12,
+              "scale": 1.4
+            },
+            "oy": -30,
+            "follow": true
+          }
+        ]
       }
     },
     "forestscurse": {
@@ -23211,6 +23853,26 @@
         "fx": "Curse.None",
         "fps": 20,
         "scale": 1.3
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(10,20,0,0.45)",
+          "time": 1.0,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Curse.None",
+              "fps": 20,
+              "scale": 0.8,
+              "alpha": 0.85
+            },
+            "oy": -20
+          }
+        ]
       }
     },
     "fairylock": {
@@ -23231,6 +23893,22 @@
       "extra": {
         "desc": "Locks the field: nobody can switch out for 5 s.",
         "descKo": "필드를 잠가 5초 동안 아무도 교체할 수 없다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ring",
+            "fx": {
+              "fx": "Lock_On.None",
+              "fps": 20,
+              "scale": 1.0,
+              "tint": "#f8a0d8"
+            },
+            "n": 4,
+            "r": 36
+          }
+        ]
       }
     },
     "teatime": {
@@ -23252,6 +23930,22 @@
         "fx": "Wave_Circle_Yellow.Dir5",
         "fps": 16,
         "scale": 1.8
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Smoke_White.None",
+              "fps": 20,
+              "scale": 0.7,
+              "alpha": 0.6
+            },
+            "n": 3,
+            "r": 26
+          }
+        ]
       }
     },
     "dragonhammer": {
@@ -25065,6 +25759,21 @@
         "fps": 20,
         "scale": 1.3,
         "tint": "#c070e0"
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Clamp.None",
+              "fps": 20,
+              "scale": 1.0,
+              "tint": "#c070e0"
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "eeriespell": {
@@ -25101,6 +25810,26 @@
       "extra": {
         "desc": "An eerie spell: the target's last skill takes 3 s longer to recharge.",
         "descKo": "기묘한 주문: 상대가 마지막으로 쓴 기술의 재사용 시간이 3초 늘어난다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,0,40,0.5)",
+          "time": 1.4,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Me_First_Rings.None",
+              "fps": 20,
+              "scale": 1.6,
+              "tint": "#c080f0"
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "strangesteam": {
@@ -25122,10 +25851,30 @@
         "fps": 20,
         "scale": 1.3
       },
-      "tint": "rgba(255,180,230,0.2)",
       "extra": {
         "desc": "A cone of strange steam. 20% confusion.",
         "descKo": "부채꼴로 이상한 증기를 뿜는다. 20% 혼란."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,10,30,0.4)",
+          "time": 1.0,
+          "fade": 0.2
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Smoke_Pink.None",
+              "fps": 20,
+              "scale": 0.9,
+              "alpha": 0.7
+            },
+            "n": 4,
+            "r": 34
+          }
+        ]
       }
     },
     "freezingglare": {
@@ -25487,6 +26236,20 @@
       "extra": {
         "desc": "Hardens its skin like a shield: Defense +2.",
         "descKo": "피부를 방패처럼 단단하게 해 방어 +2."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Withdraw.Flip",
+              "fps": 20,
+              "scale": 1.6
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "triplearrows": {
@@ -25525,6 +26288,21 @@
         "fx": "Print_Foot.None",
         "fps": 20,
         "scale": 1.2
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Feather.Flip",
+              "fps": 16,
+              "scale": 1.0
+            },
+            "n": 3,
+            "r": 30
+          }
+        ]
       }
     },
     "freezeshock": {
@@ -25706,11 +26484,75 @@
         "fps": 30,
         "scale": 1.0
       },
-      "tint": "rgba(255,200,240,0.25)",
       "shake": 8,
       "extra": {
         "desc": "The light of the eternal flower. Recoil 1/2 of the damage.",
         "descKo": "영원의 꽃의 빛. 데미지의 1/2 반동."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,0,30,0.7)",
+          "time": 2.0,
+          "fade": 0.35
+        },
+        "flash": [
+          {
+            "t": 0.85,
+            "color": "rgba(255,180,230,0.6)",
+            "time": 0.35
+          }
+        ],
+        "shake": [
+          {
+            "t": 0.85,
+            "amt": 10,
+            "time": 0.6
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Petal_Dance_Flower_Pink.None",
+              "fps": 16,
+              "scale": 2.4
+            },
+            "oy": -30
+          },
+          {
+            "t": 0.1,
+            "at": "field",
+            "fx": {
+              "fx": "Petal_Dance_Flower_Pink.None",
+              "fps": 16,
+              "scale": 1.2
+            },
+            "n": 8,
+            "every": 0.06
+          },
+          {
+            "t": 0.4,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_White.None",
+              "fps": 20,
+              "scale": 1.4,
+              "tint": "#f890d0"
+            }
+          },
+          {
+            "t": 0.9,
+            "at": "target",
+            "fx": {
+              "fx": "Dark_Pulse_Ranger.None",
+              "fps": 18,
+              "scale": 2.2,
+              "tint": "#f870c0"
+            },
+            "layer": "under"
+          }
+        ]
       }
     },
     "switcheroo": {
@@ -25891,6 +26733,20 @@
       "extra": {
         "desc": "Heats its beak during a long wind-up — anyone who touches it meanwhile is burned — then strikes.",
         "descKo": "긴 준비 동안 부리를 달군다 — 그동안 접촉한 상대는 화상 — 그리고 내리찍는다."
+      },
+      "cinema": {
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Flare_Blitz_Charge_Front.None",
+              "fps": 20,
+              "scale": 1.0
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "surgingstrikes": {
