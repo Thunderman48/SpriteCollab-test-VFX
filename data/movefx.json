@@ -1049,8 +1049,77 @@
         "scale": 1.6,
         "alpha": 0.85
       },
-      "tint": "rgba(80,160,255,0.28)",
-      "shake": 9
+      "shake": 9,
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(0,10,50,0.6)",
+          "time": 2.0,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.95,
+            "color": "rgba(150,200,255,0.6)",
+            "time": 0.35
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_Light_Blue.None",
+              "fps": 20,
+              "scale": 0.8
+            },
+            "oy": -16
+          },
+          {
+            "t": 0.1,
+            "at": "self",
+            "fx": {
+              "fx": "Me_First_Rings.None",
+              "fps": 20,
+              "scale": 2.0,
+              "tint": "#88b8ff"
+            },
+            "layer": "under"
+          },
+          {
+            "t": 0.5,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Light_Ball_Blue.None",
+              "fps": 24,
+              "scale": 0.8,
+              "frames": 6
+            },
+            "n": 8,
+            "r": 60
+          },
+          {
+            "t": 1.0,
+            "at": "self",
+            "fx": {
+              "fx": "Wave_Circle_Blue.Dir5",
+              "fps": 18,
+              "scale": 3.0
+            },
+            "layer": "under"
+          },
+          {
+            "t": 1.1,
+            "at": "self",
+            "fx": {
+              "fx": "Wave_Circle_White.Dir5",
+              "fps": 18,
+              "scale": 3.6,
+              "tint": "#a8d0ff"
+            },
+            "layer": "under"
+          }
+        ]
+      }
     },
     "spacialrend": {
       "behavior": "targetArea",
@@ -1060,17 +1129,77 @@
       "count": 1,
       "radius": 46,
       "under": {
-        "fx": "Spacial_Rend.None",
-        "fps": 20,
-        "scale": 2.4
+        "fx": "Special_Rend.None",
+        "fps": 18,
+        "scale": 1.8
       },
       "hit": {
         "fx": "Spacial_Rend_Hit.None",
         "fps": 24,
         "scale": 2.6
       },
-      "tint": "rgba(220,120,255,0.25)",
-      "shake": 7
+      "shake": 7,
+      "hit2": {
+        "fx": "Psycho_Cut_Cut.None",
+        "fps": 24,
+        "scale": 2.4,
+        "tint": "#f090f0"
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,0,50,0.6)",
+          "time": 1.6,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.7,
+            "color": "rgba(255,170,255,0.5)",
+            "time": 0.25
+          }
+        ],
+        "shake": [
+          {
+            "t": 0.7,
+            "amt": 8,
+            "time": 0.4
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Psycho_Shift_Charge.None",
+              "fps": 30,
+              "scale": 1.4
+            },
+            "follow": true
+          },
+          {
+            "t": 0.3,
+            "at": "ring",
+            "fx": {
+              "fx": "Psycho_Cut_Cut.None",
+              "fps": 24,
+              "scale": 1.6,
+              "tint": "#f8a0f8"
+            },
+            "n": 5,
+            "r": 42,
+            "every": 0.06
+          },
+          {
+            "t": 0.7,
+            "at": "target",
+            "fx": {
+              "fx": "Special_Rend.None",
+              "fps": 18,
+              "scale": 2.6
+            }
+          }
+        ]
+      }
     },
     "shadowforce": {
       "behavior": "vanish",
@@ -1097,8 +1226,35 @@
         "fps": 24,
         "scale": 1.6
       },
-      "tint": "rgba(40,0,60,0.3)",
-      "shake": 6
+      "shake": 6,
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(10,0,20,0.7)",
+          "time": 1.2,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Dark_Pulse_Ranger.None",
+              "fps": 20,
+              "scale": 2.0
+            },
+            "layer": "under"
+          },
+          {
+            "t": 0.65,
+            "at": "target",
+            "fx": {
+              "fx": "Dark_Void_Sparkle.None",
+              "fps": 20,
+              "scale": 1.6
+            }
+          }
+        ]
+      }
     },
     "skyuppercut": {
       "behavior": "melee",
@@ -2323,12 +2479,14 @@
       "under": {
         "fx": "Dark_Void_Back.None",
         "fps": 20,
-        "scale": 2.6
+        "scale": 2.6,
+        "alpha": 0.75
       },
       "over": {
         "fx": "Dark_Void_Front.None",
         "fps": 20,
-        "scale": 2.6
+        "scale": 2.6,
+        "alpha": 0.8
       },
       "ring": {
         "fx": "Dark_Void_Sparkle.None",
@@ -2342,11 +2500,41 @@
         "fps": 20,
         "scale": 1.4
       },
-      "tint": "rgba(20,0,40,0.3)",
       "shake": 2,
       "extra": {
         "desc": "Puts every foe nearby to sleep.",
         "descKo": "주위의 상대를 모두 잠재운다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(5,0,15,0.75)",
+          "time": 1.5,
+          "fade": 0.35
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Dark_Pulse_Ranger.None",
+              "fps": 16,
+              "scale": 2.6
+            },
+            "layer": "under"
+          },
+          {
+            "t": 0.3,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Smoke_Black.None",
+              "fps": 20,
+              "scale": 0.9,
+              "alpha": 0.7
+            },
+            "n": 8,
+            "r": 70
+          }
+        ]
       }
     },
     "recover": {
@@ -2970,12 +3158,13 @@
       "chargeAnim": "Charge",
       "range": 360,
       "charge": {
-        "fx": "Air_Slash_Particle.Flip",
-        "fps": 20,
-        "scale": 1.6,
-        "time": 0.45,
+        "fx": "Gust.None",
+        "fps": 24,
+        "scale": 1.0,
+        "time": 0.5,
         "at": "front",
-        "loop": true
+        "loop": true,
+        "frames": 10
       },
       "beam": {
         "set": "Beam/Column_White",
@@ -2986,19 +3175,70 @@
         "tint": "#c8e8ff"
       },
       "hit": {
-        "fx": "Air_Slash_Slash.None",
-        "fps": 30,
-        "scale": 2.2
+        "fx": "Gust_Wind.None",
+        "fps": 24,
+        "scale": 2.0
       },
       "hit2": {
-        "fx": "Puff_White.None",
-        "fps": 24,
-        "scale": 1.6
+        "fx": "Mega_Background_Light_Blue.None",
+        "fps": 20,
+        "scale": 0.8
       },
       "shake": 5,
       "extra": {
         "desc": "A huge air vortex beam. High critical-hit ratio.",
         "descKo": "거대한 공기 소용돌이 광선. 급소에 맞기 쉽다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(10,30,60,0.5)",
+          "time": 1.4,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.5,
+            "color": "rgba(220,240,255,0.5)",
+            "time": 0.2
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.05,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Air_Slash_Particle.Flip",
+              "fps": 24,
+              "scale": 1.2
+            },
+            "n": 6,
+            "r": 40,
+            "every": 0.06
+          },
+          {
+            "t": 0.55,
+            "at": "line",
+            "fx": {
+              "fx": "Wave_Circle_White.Dir5",
+              "fps": 18,
+              "scale": 1.4,
+              "tint": "#c8e8ff"
+            },
+            "n": 5,
+            "every": 0.05
+          },
+          {
+            "t": 0.6,
+            "at": "target",
+            "fx": {
+              "fx": "Gust.None",
+              "fps": 24,
+              "scale": 1.2,
+              "frames": 10
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "sacredfire": {
@@ -3009,27 +3249,91 @@
       "count": 1,
       "radius": 44,
       "under": {
-        "fx": "Weather_Ball_Fire.None",
-        "fps": 16,
-        "scale": 1.3
+        "fx": "Circle_Thick_Red_In.None",
+        "fps": 20,
+        "scale": 1.6
       },
       "hit": {
         "fx": "Sacred_Fire_Ranger.9",
         "fps": 14,
-        "scale": 1.2,
+        "scale": 1.5,
         "anchor": "bottom",
         "anchorPad": 10
       },
       "hit2": {
-        "fx": "Explosion.None",
-        "fps": 30,
-        "scale": 1.2
+        "fx": "Fire_Blast.None",
+        "fps": 20,
+        "scale": 1.8
       },
-      "tint": "rgba(255,160,60,0.2)",
       "shake": 6,
       "extra": {
         "desc": "A pillar of sacred fire; 50% burn.",
         "descKo": "성스러운 불기둥. 50% 화상."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,10,0,0.5)",
+          "time": 1.8,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.7,
+            "color": "rgba(255,200,90,0.55)",
+            "time": 0.3
+          }
+        ],
+        "shake": [
+          {
+            "t": 0.7,
+            "amt": 7,
+            "time": 0.4
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Flare_Blitz_Charge_Back.None",
+              "fps": 20,
+              "scale": 1.3
+            },
+            "layer": "under",
+            "follow": true
+          },
+          {
+            "t": 0.1,
+            "at": "self",
+            "fx": {
+              "fx": "Lucky_Chant_Star_Yellow.None",
+              "fps": 20,
+              "scale": 1.6
+            },
+            "oy": -20
+          },
+          {
+            "t": 0.65,
+            "at": "ring",
+            "fx": {
+              "fx": "Fire_Spin_Front.None",
+              "fps": 20,
+              "scale": 1.0
+            },
+            "n": 6,
+            "r": 46
+          },
+          {
+            "t": 0.75,
+            "at": "target",
+            "fx": {
+              "fx": "Moonlight_Sparkles.None",
+              "fps": 20,
+              "scale": 2.0,
+              "tint": "#f8d070"
+            }
+          }
+        ]
       }
     },
     "bravebird": {
@@ -3940,12 +4244,61 @@
         "fps": 30,
         "scale": 1.2
       },
-      "tint": "rgba(255,120,40,0.2)",
       "shake": 6,
       "extra": {
         "burnGround": 3,
         "desc": "Traps the target in a fire vortex that keeps burning for 3 s.",
         "descKo": "불꽃 소용돌이에 가둬 3초 동안 계속 태운다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(50,8,0,0.55)",
+          "time": 1.6,
+          "fade": 0.25
+        },
+        "shake": [
+          {
+            "t": 0.6,
+            "amt": 6,
+            "time": 0.6
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Lava_Plume_Fire.None",
+              "fps": 20,
+              "scale": 1.4
+            },
+            "follow": true
+          },
+          {
+            "t": 0.55,
+            "at": "ring",
+            "fx": {
+              "fx": "Fire_Spin_Fireball.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "n": 8,
+            "r": 48,
+            "every": 0.05,
+            "spin": true
+          },
+          {
+            "t": 0.7,
+            "at": "target",
+            "fx": {
+              "fx": "Lava_Plume_Smoke.None",
+              "fps": 18,
+              "scale": 1.6,
+              "alpha": 0.6
+            },
+            "layer": "under"
+          }
+        ]
       }
     },
     "blueflare": {
@@ -6257,11 +6610,57 @@
         "fps": 24,
         "scale": 1.4
       },
-      "tint": "rgba(200,255,150,0.25)",
       "shake": 4,
       "extra": {
         "desc": "A flash that rolls outwards as a ring: dodge through it! 40% Sp. Def −2.",
         "descKo": "고리 모양의 섬광이 바깥으로 퍼진다: 회피로 빠져나가자! 40% 특수방어 −2."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(10,40,0,0.45)",
+          "time": 1.3,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.4,
+            "color": "rgba(220,255,180,0.55)",
+            "time": 0.25
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Synthesis_Sparkle.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "n": 6,
+            "r": 50
+          },
+          {
+            "t": 0.05,
+            "at": "self",
+            "fx": {
+              "fx": "Solar_Beam_Charge.None",
+              "fps": 20,
+              "scale": 1.4
+            },
+            "follow": true
+          },
+          {
+            "t": 0.4,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_White.None",
+              "fps": 20,
+              "scale": 1.2,
+              "tint": "#c0f890"
+            }
+          }
+        ]
       }
     },
     "diamondstorm": {
@@ -6378,9 +6777,9 @@
       "scatter": 60,
       "radius": 30,
       "under": {
-        "fx": "Circle_White_In.None",
-        "fps": 20,
-        "scale": 1.6
+        "fx": "Circle_Yellow_Out.None",
+        "fps": 16,
+        "scale": 1.8
       },
       "pillar": {
         "set": "Beam/Column_White",
@@ -6391,16 +6790,91 @@
         "length": 220
       },
       "hit": {
-        "fx": "Shadow_Force_Hit_Light.None",
-        "fps": 24,
-        "scale": 1.4
+        "fx": "Mega_Background_Yellow.None",
+        "fps": 20,
+        "scale": 0.9
       },
       "damageFactor": 0.45,
-      "tint": "rgba(255,255,220,0.25)",
       "shake": 5,
       "extra": {
         "desc": "Pillars of light fall all around the target.",
         "descKo": "상대 주위에 빛의 기둥이 쏟아진다."
+      },
+      "hit2": {
+        "fx": "Rock_Climb_Hit.None",
+        "fps": 20,
+        "scale": 1.4
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(20,10,0,0.55)",
+          "time": 2.0,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.55,
+            "color": "rgba(255,240,170,0.6)",
+            "time": 0.3
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Charge_Up.None",
+              "fps": 20,
+              "scale": 1.6
+            },
+            "layer": "under",
+            "follow": true
+          },
+          {
+            "t": 0.05,
+            "at": "self",
+            "fx": {
+              "fx": "Light_Ball_Yellow.None",
+              "fps": 24,
+              "scale": 1.6,
+              "frames": 7
+            },
+            "oy": -34
+          },
+          {
+            "t": 0.4,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_Yellow.None",
+              "fps": 20,
+              "scale": 1.1
+            },
+            "oy": -34
+          },
+          {
+            "t": 0.5,
+            "at": "field",
+            "fx": {
+              "fx": "Embargo_Yellow_Front.None",
+              "fps": 30,
+              "scale": 1.4
+            },
+            "n": 4,
+            "every": 0.1
+          },
+          {
+            "t": 0.5,
+            "at": "field",
+            "fx": {
+              "fx": "Light_Ball_Yellow.None",
+              "fps": 24,
+              "scale": 1.0,
+              "frames": 7
+            },
+            "n": 6,
+            "every": 0.07
+          }
+        ]
       }
     },
     "photongeyser": {
@@ -8120,6 +8594,56 @@
       "extra": {
         "desc": "A growing wave of psychic power that passes through every foe. Hits Defense instead of Sp. Def.",
         "descKo": "점점 커지는 염력의 파동이 모든 상대를 통과한다. 특수방어 대신 방어로 데미지를 받는다."
+      },
+      "hit2": {
+        "fx": "Me_First_Rings.None",
+        "fps": 20,
+        "scale": 1.8,
+        "tint": "#f070c0"
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,0,40,0.5)",
+          "time": 1.4,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Psycho_Boost_Back.None",
+              "fps": 26,
+              "scale": 1.2,
+              "alpha": 0.7
+            },
+            "layer": "under",
+            "follow": true
+          },
+          {
+            "t": 0.05,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Psycho_Shift_Charge.None",
+              "fps": 30,
+              "scale": 0.45,
+              "alpha": 0.8
+            },
+            "n": 4,
+            "r": 36
+          },
+          {
+            "t": 0.9,
+            "at": "ring",
+            "fx": {
+              "fx": "Psycho_Shift_Hit.None",
+              "fps": 30,
+              "scale": 1.0
+            },
+            "n": 4,
+            "r": 26
+          }
+        ]
       }
     },
     "originpulse": {
@@ -8157,12 +8681,77 @@
       "hit": {
         "fx": "Water_Spout_Splash.None",
         "fps": 24,
-        "scale": 1.6
+        "scale": 2.0
       },
       "shake": 4,
       "extra": {
         "desc": "Three waves of light fan out and grow, passing through every foe.",
         "descKo": "세 갈래의 빛의 파동이 퍼지며 커져 모든 상대를 통과한다."
+      },
+      "hit2": {
+        "fx": "Wave_Circle_Blue.Dir5",
+        "fps": 18,
+        "scale": 2.2
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(0,20,60,0.55)",
+          "time": 1.6,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.35,
+            "color": "rgba(120,200,255,0.4)",
+            "time": 0.25
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Aqua_Ring.None",
+              "fps": 20,
+              "scale": 1.8
+            },
+            "layer": "under",
+            "follow": true
+          },
+          {
+            "t": 0.05,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Light_Ball_Blue.None",
+              "fps": 24,
+              "scale": 0.8,
+              "frames": 6
+            },
+            "n": 8,
+            "r": 38
+          },
+          {
+            "t": 0.4,
+            "at": "line",
+            "fx": {
+              "fx": "Bubble_Pop_Blue.None",
+              "fps": 20,
+              "scale": 1.4
+            },
+            "n": 6,
+            "every": 0.05
+          },
+          {
+            "t": 0.9,
+            "at": "target",
+            "fx": {
+              "fx": "Hydro_Pump_RSE.Dir1",
+              "fps": 16,
+              "scale": 2.2
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "electroweb": {
@@ -8683,25 +9272,86 @@
       "gap": 0.06,
       "width": 28,
       "spike": {
-        "fx": "Earth_Power_Eruption.None",
+        "fx": "Stone_Edge_Rock.None",
         "fps": 20,
-        "scale": 1.6,
-        "tint": "#c89858"
+        "scale": 2.0,
+        "tint": "#d08850",
+        "frames": 6
       },
       "crack": {
-        "fx": "Rock_Pieces.None",
+        "fx": "Lava_Plume_Fire.None",
         "fps": 20,
-        "scale": 1.0
+        "scale": 1.1
       },
       "hit": {
         "fx": "Rock_Smash.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.6
       },
       "shake": 4,
       "extra": {
         "desc": "Blades of stone burst from the ground in a line to the target.",
         "descKo": "땅에서 돌의 칼날이 상대까지 줄지어 솟아오른다."
+      },
+      "hit2": {
+        "fx": "Fire_Fang_Hit.None",
+        "fps": 24,
+        "scale": 1.2
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(60,10,0,0.5)",
+          "time": 1.4,
+          "fade": 0.25
+        },
+        "shake": [
+          {
+            "t": 0.0,
+            "amt": 6,
+            "time": 0.3
+          },
+          {
+            "t": 0.3,
+            "amt": 10,
+            "time": 0.6
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Circle_Thick_Red_Out.None",
+              "fps": 20,
+              "scale": 2.2
+            },
+            "layer": "under"
+          },
+          {
+            "t": 0.25,
+            "at": "line",
+            "fx": {
+              "fx": "Earth_Power_Eruption.None",
+              "fps": 20,
+              "scale": 1.3
+            },
+            "n": 7,
+            "every": 0.06
+          },
+          {
+            "t": 0.3,
+            "at": "line",
+            "fx": {
+              "fx": "Smoke_Brown.None",
+              "fps": 20,
+              "scale": 1.0,
+              "alpha": 0.6
+            },
+            "n": 7,
+            "every": 0.06,
+            "layer": "under"
+          }
+        ]
       }
     },
     "thousandwaves": {
@@ -9386,7 +10036,9 @@
       "land": {
         "fx": "Draco_Meteor_Explosion.None",
         "fps": 20,
-        "scale": 0.8
+        "scale": 0.8,
+        "tint": "#a0f8a0",
+        "alpha": 0.85
       },
       "hit": {
         "fx": "Hit_Super_Effective.None",
@@ -9402,9 +10054,75 @@
         "descKo": "하늘 높이 날아올랐다가 표시된 곳으로 내리꽂힌다. 방어·특수방어 −1."
       },
       "hit2": {
-        "fx": "Mega_Background_Light_Blue.None",
+        "fx": "Mega_Background_White.None",
         "fps": 20,
-        "scale": 0.7
+        "scale": 1.0,
+        "tint": "#80f090"
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(0,30,10,0.5)",
+          "time": 1.4,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.62,
+            "color": "rgba(180,255,190,0.55)",
+            "time": 0.25
+          }
+        ],
+        "shake": [
+          {
+            "t": 0.62,
+            "amt": 10,
+            "time": 0.4
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Dragon_Dance_Circle.None",
+              "fps": 20,
+              "scale": 1.6,
+              "tint": "#60e070"
+            },
+            "layer": "under"
+          },
+          {
+            "t": 0.05,
+            "at": "self",
+            "fx": {
+              "fx": "Dragon_Rush_Back.Flip",
+              "fps": 24,
+              "scale": 1.3,
+              "tint": "#70f080"
+            },
+            "follow": true
+          },
+          {
+            "t": 0.5,
+            "at": "sky",
+            "fx": {
+              "fx": "Draco_Meteor_Streaks.None",
+              "fps": 20,
+              "scale": 1.4,
+              "tint": "#70f080"
+            }
+          },
+          {
+            "t": 0.65,
+            "at": "target",
+            "fx": {
+              "fx": "Wave_Circle_Green.Dir5",
+              "fps": 18,
+              "scale": 2.6
+            },
+            "layer": "under"
+          }
+        ]
       }
     },
     "supercellslam": {
@@ -13442,6 +14160,44 @@
       "extra": {
         "desc": "A wish for doom: a beam of light strikes the marked target 2.5 s later.",
         "descKo": "파멸의 소원: 2.5초 뒤 표시된 상대에게 빛의 기둥이 떨어진다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(10,10,40,0.45)",
+          "time": 1.0,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Wish.None",
+              "fps": 20,
+              "scale": 1.8
+            }
+          },
+          {
+            "t": 0.1,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Lucky_Chant_Star_Yellow.None",
+              "fps": 20,
+              "scale": 0.9
+            },
+            "n": 5,
+            "r": 40
+          },
+          {
+            "t": 0.3,
+            "at": "sky",
+            "fx": {
+              "fx": "Embargo_Yellow_Front.None",
+              "fps": 30,
+              "scale": 1.4
+            }
+          }
+        ]
       }
     },
     "sleeptalk": {

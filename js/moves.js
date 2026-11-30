@@ -56,9 +56,62 @@ export function startCast(game, c, t, id) {
   };
   c.cast = cast;
   game.announce(c, move);
+  if (def.cinema) runCinema(game, c, t, cast, def.cinema);
   BEHAVIORS[def.behavior](game, c, t, cast);
   game.after(5, cast.finish, cast); // safety net
   return cast;
+}
+
+/**
+ * Signature-move staging, on top of the move's own behaviour (all times from the start of the cast):
+ *   backdrop: { color, time, fade }        darkens / colours the arena floor; Pokémon and effects stay lit
+ *   flash:    [{ t, color, time }]         full-screen flash
+ *   shake:    [{ t, amt, time }]
+ *   seq:      [{ t, fx, at, n, r, every, follow, ox, oy, layer, spin }]
+ *     at: self | target | mid (between them) | sky (high above the target) | line (n points user → target)
+ *         ring (n around the target, radius r) | ringSelf (around the user) | field (n random spots)
+ *     every: spawn the n effects one after another, `every` seconds apart
+ * Timers belong to the cast, so a flinch or a cancelled cast stops the rest of the show.
+ */
+export function runCinema(game, c, t, cast, cin) {
+  if (cin.backdrop) game.backdrop(cin.backdrop.color, cin.backdrop.time, cin.backdrop.fade ?? 0.25);
+  for (const f of cin.flash || []) game.after(f.t || 0, () => game.tint(f.color || 'rgba(255,255,255,0.7)', f.time || 0.25), cast);
+  for (const k of cin.shake || []) game.after(k.t || 0, () => game.shake(k.amt || 6, k.time || 0.3), cast);
+  const b = game.bounds;
+  for (const step of cin.seq || []) {
+    const n = step.n || 1;
+    for (let i = 0; i < n; i++) {
+      game.after((step.t || 0) + i * (step.every || 0), () => {
+        if (c.ko) return;
+        const tx = t.alive ? t.x : c.x + Math.cos(cast.faceAngle) * 120;
+        const ty = t.alive ? t.y : c.y + Math.sin(cast.faceAngle) * 120;
+        let x = c.x;
+        let y = c.y;
+        let follow = null;
+        const ang = (i / n) * Math.PI * 2 + (step.spin ? (game.fightTime || 0) * 3 : 0);
+        const r = step.r ?? 50;
+        switch (step.at || 'self') {
+          case 'target': x = tx; y = ty; follow = step.follow && t.alive ? t : null; break;
+          case 'mid': x = (c.x + tx) / 2; y = (c.y + ty) / 2; break;
+          case 'sky': x = tx; y = ty - 90; break;
+          case 'line': { const k = n > 1 ? i / (n - 1) : 1; x = c.x + (tx - c.x) * k; y = c.y + (ty - c.y) * k; break; }
+          case 'ring': x = tx + Math.cos(ang) * r; y = ty + Math.sin(ang) * r * 0.6; break;
+          case 'ringSelf': x = c.x + Math.cos(ang) * r; y = c.y + Math.sin(ang) * r * 0.6; break;
+          case 'field': x = b.x0 + 20 + Math.random() * (b.x1 - b.x0 - 40); y = b.y0 + 20 + Math.random() * (b.y1 - b.y0 - 40); break;
+          default: follow = step.follow ? c : null;
+        }
+        x += step.ox || 0;
+        y += step.oy || 0;
+        spawnFx(game, step.fx, x, y, {
+          layer: step.layer || step.fx.layer || 'over',
+          follow,
+          ox: follow ? x - follow.x : 0,
+          oy: follow ? y - follow.y : 0,
+          angle: c.angleTo?.(t.alive ? t : { x: tx, y: ty }) ?? 0,
+        });
+      }, cast);
+    }
+  }
 }
 
 /** Every move auto-targets the opponent (falls back to the last direction if it fainted). */

@@ -42,6 +42,7 @@ class Game {
     this.shakeAmt = 0;
     this.shakeT = 0;
     this.tints = [];
+    this.backdrops = [];
     this.slowmo = 1;
     this.bots = [];
     this.parties = [];
@@ -88,6 +89,10 @@ class Game {
   }
   tint(color, time) {
     this.tints.push({ color, time, t: 0 });
+  }
+  /** Darken / colour the arena floor only (drawn under the Pokémon and effects): a signature move's spotlight. */
+  backdrop(color, time, fade = 0.25) {
+    this.backdrops.push({ color, time, fade, t: 0 });
   }
 
   who(f) {
@@ -475,6 +480,7 @@ class Game {
     this.timers = [];
     this.updaters = [];
     this.tints = [];
+    this.backdrops = [];
     this.bannerState = null;
     this.stats = [0, 1, 2, 3].map(() => ({ damage: 0, casts: 0, hits: 0, dodges: 0, supers: 0 }));
     this.moveLog = {};
@@ -675,6 +681,8 @@ class Game {
     this.shakeT -= dt;
     for (const t of this.tints) t.t += dt;
     this.tints = this.tints.filter((t) => t.t < t.time);
+    for (const t of this.backdrops) t.t += dt;
+    this.backdrops = this.backdrops.filter((t) => t.t < t.time);
     this.ui.updateHUD();
   }
 
@@ -694,6 +702,14 @@ class Game {
     if (wt) {
       ctx.fillStyle = wt;
       ctx.fillRect(-10, -10, W + 20, H + 20);
+    }
+    for (const t of this.backdrops) {
+      // Fades in and out over `fade` seconds, holds in between.
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, t.t / t.fade, (t.time - t.t) / t.fade));
+      ctx.fillStyle = t.color;
+      ctx.fillRect(-10, -10, W + 20, H + 20);
+      ctx.restore();
     }
     layer('under');
     if (this.state === 'lobby') {
