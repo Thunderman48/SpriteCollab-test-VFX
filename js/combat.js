@@ -30,6 +30,9 @@ export function statsFor(base, build = {}) {
   };
 }
 
+/** The games' rounding: .5 rounds down, anything above rounds up. */
+const pokeRound = (v) => (v % 1 > 0.5 ? Math.ceil(v) : Math.floor(v));
+
 export function effectiveness(moveType, defTypes) {
   return defTypes.reduce((m, t) => m * (DB.typechart[moveType]?.[t] ?? 1), 1);
 }
@@ -57,7 +60,6 @@ export function computeDamage(attacker, defender, move, factor = 1, x = {}) {
   const atkTypes = attacker.types || attacker.data.types;
   const stab = x.stab ?? (atkTypes.includes(type) ? 1.5 : 1);
   const eff = x.eff ?? effectiveness(type, defender.types || defender.data.types); // Scrappy hits Ghosts
-  const rand = 0.85 + Math.random() * 0.15;
   // Held items: type booster, Life Orb, Expert Belt, Metronome streak, Iron Ball.
   const items =
     (am.typeBoost?.[type] ?? 1) *
@@ -67,7 +69,14 @@ export function computeDamage(attacker, defender, move, factor = 1, x = {}) {
     (dm.takenMul ?? 1);
   // Seismic Toss: a fixed amount (only type immunity matters).
   if (x.fixed) return { dmg: eff === 0 ? 0 : Math.round(x.fixed * factor * (dm.takenMul ?? 1)), eff: eff === 0 ? 0 : 1, crit: false };
-  const dmg = eff === 0 ? 0 : Math.max(1, Math.floor(base * stab * eff * (crit ? x.critMul || 1.5 : 1) * rand * factor * items * (x.mul ?? 1)));
+  if (eff === 0) return { dmg: 0, eff, crit };
+  // Main-series order and rounding: crit (floor), random 85-100% (floor), STAB (round half down), type (floor),
+  // then burn / abilities / items / this game's extras.
+  let d = crit ? Math.floor(base * (x.critMul || 1.5)) : base;
+  d = Math.floor((d * (85 + Math.floor(Math.random() * 16))) / 100);
+  d = pokeRound(d * stab);
+  d = Math.floor(d * eff);
+  const dmg = Math.max(1, Math.floor(d * factor * items * (x.mul ?? 1)));
   return { dmg, eff, crit };
 }
 
