@@ -482,7 +482,8 @@ export const DASH = {
       if (tickT > 0) return;
       for (const e of game.enemiesOf(c)) {
         if (c.distTo(e) > c.radius + e.radius + 10 || (hits.get(e) || 0) >= ticks) continue;
-        if (contact(game, c, e, cast, { angle: a, factor: 1 / ticks, kbMul: 0.25 })) {
+        // Fury Attack: each tick is one of its original hits. Others: any ticks-1 of them make a full hit (budget caps).
+        if (contact(game, c, e, cast, { angle: a, factor: cast.move.multihit ? 1 : 1 / Math.max(1, ticks - 1), kbMul: 0.25 })) {
           hits.set(e, (hits.get(e) || 0) + 1);
           tickT = d.tickGap || 0.12;
           game.shake(2, 0.1);
@@ -1182,7 +1183,7 @@ export const MELEE = {
         cast.faceAngle = a;
         c.dir = angleToDir(a);
         spawnFx(game, d.blink, c.x, c.y, { layer: 'under', scale: 0.7 });
-        contact(game, c, t, cast, { angle: a, factor: 1 / hits, kbMul: k === hits - 1 ? 1.4 : 0.1 });
+        contact(game, c, t, cast, { angle: a, factor: cast.move.multihit ? 1 : 1 / hits, kbMul: k === hits - 1 ? 1.4 : 0.1 }); // Fury Swipes: real hits
       }, null);
     }
   },

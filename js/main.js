@@ -222,7 +222,7 @@ class Game {
     return dmg;
   }
 
-  landHit(att, def, cast, { angle = 0, factor = 1, at = null, noFx = false, kbMul = null } = {}) {
+  landHit(att, def, cast, { angle = 0, factor = 1, at = null, noFx = false, kbMul = null, pb = false, zone = false } = {}) {
     if (!def.alive || this.state === 'result') return;
     const move = cast.move;
     const fxd = cast.def;
@@ -239,8 +239,18 @@ class Game {
       FXE.afterHit(this, att, def, cast, 0, { angle });
       return 0;
     }
+    // Damage budget: all the pieces of one cast together deal at most what the original move deals when every
+    // hit lands (Flamethrower's flames, Heat Wave's fireballs...). Trap zones (Fire Spin) and Parental Bond are extra.
+    if (!pb && !zone) {
+      const dealt = (cast.dealt ||= new Map());
+      const used = dealt.get(def) || 0;
+      factor = Math.min(factor, FXE.hitBudget(move) - used);
+      if (factor <= 1e-6) return 0;
+      dealt.set(def, used + factor);
+    }
     const x = FXE.damageMods(this, att, def, cast);
     const r = computeDamage(att, def, move, factor * this.damageMul, x);
+    if (cast.afterAttack) FXE.flushAfterAttack(this, cast, 0.8);
     // Substitute takes the hit instead (sound moves and Infiltrator go around it).
     if (def.sub && att !== def && !move.flags?.includes('sound') && !FXE.ab(att, 'infiltrator')) {
       def.sub.hp -= r.dmg;

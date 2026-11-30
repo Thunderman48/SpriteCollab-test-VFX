@@ -2034,18 +2034,46 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
   }
 }
 
+/**
+ * Damage budget of one cast against one target, in original hits: what the move deals in the games when
+ * every hit lands. Pieces (flames, fireballs, meteors, ticks...) can't add up to more than this.
+ */
+const ESCALATING = { triplekick: 6, tripleaxel: 6, rollout: 15, iceball: 15 }; // 1+2+3 / 1+2+4+8 shares
+export function hitBudget(m) {
+  if (ESCALATING[m.id]) return ESCALATING[m.id];
+  return Array.isArray(m.multihit) ? m.multihit[1] : m.multihit || 1;
+}
+
+/** Effects that, as in the games, come after the attack has landed (Overheat's Sp. Atk drop, Burn Up...). */
+function afterAttack(game, c, fn) {
+  const cast = c.cast;
+  if (!cast || cast.move?.category === 'Status') return void game.after(0.3, fn, null);
+  (cast.afterAttack ||= []).push(fn);
+  game.after(3, () => flushAfterAttack(game, cast), null); // it missed: apply anyway
+}
+export function flushAfterAttack(game, cast, delay = 0) {
+  if (!cast.afterAttack || cast.afterFlushing) return;
+  cast.afterFlushing = true;
+  // A short delay lets the rest of a multi-piece move (Draco Meteor's meteors) land at full power.
+  game.after(delay, () => {
+    const list = cast.afterAttack || [];
+    cast.afterAttack = null;
+    for (const fn of list) fn();
+  }, null);
+}
+
 /** Once per cast, when the move is used: self stat changes (Close Combat, Draco Meteor...), Outrage lock. */
 export function onMoveUsed(game, c, id) {
   const m = DB.moves[id];
   // Diamond Storm: its self boost only happens half the time.
-  if (m.selfBoosts && (!m.selfChance || chance(m.selfChance * (ab(c, 'serenegrace') ? 2 : 1)))) game.after(0.3, () => c.alive && boost(game, c, m.selfBoosts, c), null);
+  if (m.selfBoosts && (!m.selfChance || chance(m.selfChance * (ab(c, 'serenegrace') ? 2 : 1)))) afterAttack(game, c, () => c.alive && boost(game, c, m.selfBoosts, c));
   if (id === 'glaiverush') c.glaiveT = 2;
   c.lastMove = id;
   c.lastMoveAt = game.fightTime || 0;
   if (m.category !== 'Status' && !MOVEFX.moves[id]?.stance) c.lastAttackAt = game.fightTime || 0;
   if (id === 'mortalspin') game.clearHazards?.(c);
   if (id === 'aurawheel' && ab(c, 'hungerswitch')) c.hangry = !c.hangry; // Hunger Switch
-  if (id === 'doubleshock') c.lostElectric = true;
+  if (id === 'doubleshock') afterAttack(game, c, () => (c.lostElectric = true));
   if (id === 'fusionflare' || id === 'fusionbolt') game.after(0.3, () => (game.lastFusion = { id, at: game.fightTime || 0 }), null);
   if (id === 'finalgambit') game.after(0.7, () => c.alive && (c.hp = 0, c.faint()), null);
   // Dancer: copies any dance it sees.
@@ -2076,7 +2104,7 @@ export function onMoveUsed(game, c, id) {
       c.stock = 0;
     }, null);
   }
-  if (id === 'burnup') c.lostFire = true;
+  if (id === 'burnup') afterAttack(game, c, () => (c.lostFire = true));
   if (id === 'steelroller' && game.terrain) {
     say(game, terrainEndKey(game.terrain.id));
     game.terrain = null;

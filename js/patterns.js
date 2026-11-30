@@ -60,8 +60,10 @@ export const PROJ = {
   volley(game, c, t, cast, a) {
     const pd = cast.def.projectile;
     // Population Bomb: up to 10 hits, each one 90% likely to follow the last.
-    let n = FXE.ab(c, 'skilllink') ? pd.max || 5 : [2, 2, 2, 3, 3, 3, 4, 5][Math.floor(Math.random() * 8)];
+    const mh = cast.move.multihit;
+    let n = typeof mh === 'number' ? mh : FXE.ab(c, 'skilllink') ? pd.max || 5 : [2, 2, 2, 3, 3, 3, 4, 5][Math.floor(Math.random() * 8)]; // Twineedle: always 2
     if (pd.chain && !FXE.ab(c, 'skilllink')) for (n = 1; n < pd.max && Math.random() < pd.chain; n++);
+    if (!mh) n = pd.max || 3; // a single move split into shots (Ember, Air Cutter): always the full set
     const hits = { n: 0 };
     for (let k = 0; k < n; k++) {
       game.after(k * (pd.gap || 0.1), () => {
@@ -70,7 +72,7 @@ export const PROJ = {
         const q = frontOf(c, aim);
         const proj = new Projectile(game, c, t, cast, aim + (Math.random() - 0.5) * (pd.spread || 0.12), q.x, q.y);
         proj.onLand = () => hits.n++;
-        if (pd.factor) proj.factor = pd.factor; // Barb Barrage: one move split into barbs
+        if (pd.factor && !mh) proj.factor = pd.factor; // Air Cutter: one move split into blades; real multi-hits are full hits
         game.addObject(proj);
         game.sfx?.('shoot');
       }, null);
@@ -153,7 +155,7 @@ export const PROJ = {
     const pd = cast.def.projectile;
     const proj = new Projectile(game, c, t, cast, a, p.x, p.y);
     proj.multi = true;
-    proj.factor = 1 / (pd.ticks || 3);
+    proj.factor = 1 / Math.max(1, (pd.ticks || 3) - 1); // the budget caps it: any two ticks make a full hit
     const hits = new Map();
     let reset = 0;
     proj.mover = (o, dt) => {
@@ -537,7 +539,7 @@ export function zone(game, c, cast, p, radius) {
     for (const e of game.enemiesOf(c)) {
       if (Math.hypot(e.x - at.x, (e.y - at.y) / 0.7) > radius + e.radius) continue;
       e.chillT = Math.max(e.chillT, 0.3); // trapped: slowed while inside
-      if (tick <= 0 && e.invuln <= 0 && !e.hidden) game.applyHit(c, e, cast, { angle: Math.atan2(e.y - at.y, e.x - at.x), factor: z.factor || 0.15, noFx: true, kbMul: 0.1 });
+      if (tick <= 0 && e.invuln <= 0 && !e.hidden) game.applyHit(c, e, cast, { angle: Math.atan2(e.y - at.y, e.x - at.x), factor: z.factor || 0.15, noFx: true, kbMul: 0.1, zone: true });
     }
     if (tick <= 0) tick = z.every || 0.5;
     return life >= z.time || c.ko;
