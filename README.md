@@ -129,7 +129,7 @@ Picked under **Rules** in the Mode dropdown, on top of any game mode:
 | Player 4 | Numpad `8 4 5 6` | Numpad `0` | Numpad `.` | Numpad `+` |
 
 - **Gamepads:** controller 1 plays as P1, controller 2 as P2, and so on (stick or d-pad to move, **A** to dodge, **Y / LB** to switch, **X** to Mega Evolve, **Start** for the menu). Controllers also navigate the menus.
-- **Phones:** turn the phone sideways (the round **»** button dodges, the **Poké Ball** button switches). With 1–2 human players the screen splits into left / right halves; with 3–4 it splits into four corners (P1 bottom-left, P2 bottom-right, P3 top-left, P4 top-right). Touch anywhere in your area for a floating joystick; each player has a **Dodge** button (and **Switch** in Trio), or can double-tap to dodge.
+- **Phones:** turn the phone sideways. Each player has a **fixed joystick** in their corner — touch anywhere in your area and the Pokémon walks in the direction from the joystick's centre to your finger — with round **Dodge** (»), **Switch** (Poké Ball, party modes) and **Mega** buttons fanned around it (Mega glows and only appears while your Pokémon on the field can Mega Evolve). You can also double-tap to dodge. One human player gets the whole screen; with 2 the screen splits into left / right halves; with 3–4 it splits into four corners (P1 bottom-left, P2 bottom-right, P3 top-left, P4 top-right), the top players' controls hanging just under the HUD.
 - `Esc` / `P` opens the in-battle menu and `M` mutes.
 
 ## How battles work

@@ -8,7 +8,7 @@ export const KEYMAP = [
   { name: 'Num 8456', up: ['Numpad8'], down: ['Numpad5', 'Numpad2'], left: ['Numpad4'], right: ['Numpad6'], dodge: ['Numpad0'], swap: ['NumpadDecimal'], mega: ['NumpadAdd'], dodgeLabel: 'Num 0', swapLabel: 'Num .', megaLabel: 'Num +' },
 ];
 
-const JOY_RADIUS = 46; // CSS px for full deflection
+const JOY_RADIUS = 46; // CSS px from the joystick's centre for full deflection (scaled with the joystick)
 const DEAD = 0.25;
 
 export class Input {
@@ -89,28 +89,19 @@ export class Input {
       const now = performance.now();
       if (now - lastTap[i] < 280) p._dodge = true; // double-tap = dodge
       lastTap[i] = now;
-      p.touch = { id: e.pointerId, ox: e.clientX, oy: e.clientY };
+      // The joystick stays where it is: touching anywhere in your area steers from its centre.
+      const r = this.joyEls[i].getBoundingClientRect();
+      const k = r.width / 120;
+      p.touch = { id: e.pointerId, ox: r.left + r.width / 2, oy: r.top + r.height / 2, rad: JOY_RADIUS * (k || 1) };
       this.zone.setPointerCapture?.(e.pointerId);
-      this.showJoy(i, e.clientX, e.clientY, 0, 0);
+      this.steer(i, e.clientX, e.clientY);
       e.preventDefault();
     });
     this.zone.addEventListener('pointermove', (e) => {
       for (let i = 0; i < 4; i++) {
         const p = this.players[i];
         if (!p.touch || p.touch.id !== e.pointerId) continue;
-        let dx = e.clientX - p.touch.ox;
-        let dy = e.clientY - p.touch.oy;
-        const len = Math.hypot(dx, dy);
-        if (len > JOY_RADIUS) {
-          // Floating joystick: drag the base along so direction changes stay responsive.
-          p.touch.ox += (dx / len) * (len - JOY_RADIUS);
-          p.touch.oy += (dy / len) * (len - JOY_RADIUS);
-          dx = e.clientX - p.touch.ox;
-          dy = e.clientY - p.touch.oy;
-        }
-        p.x = dx / JOY_RADIUS;
-        p.y = dy / JOY_RADIUS;
-        this.showJoy(i, p.touch.ox, p.touch.oy, dx, dy);
+        this.steer(i, e.clientX, e.clientY);
       }
       e.preventDefault();
     });
@@ -122,6 +113,7 @@ export class Input {
           p.x = 0;
           p.y = 0;
           this.joyEls[i].classList.remove('active');
+          this.joyEls[i].firstChild.style.transform = '';
         }
       }
     };
@@ -130,11 +122,12 @@ export class Input {
   }
 
   /**
-   * Which human player owns a screen point: halves for 1-2 humans,
+   * Which human player owns a screen point: the whole screen for 1 human, halves for 2,
    * quarters for 3-4 (order: bottom-left, bottom-right, top-left, top-right).
    */
   slotAt(x, y) {
     const h = this.humans;
+    if (h.length === 1) return h[0]; // one human: the whole screen is theirs
     const left = x < innerWidth / 2;
     if (h.length <= 2) return left ? h[0] : h[1] ?? null;
     const top = y < innerHeight / 2;
@@ -165,6 +158,12 @@ export class Input {
       const k = slots.indexOf(i);
       const on = k >= 0;
       const pos = quad ? ['bl', 'br', 'tl', 'tr'][k] : ['l', 'r'][k];
+      const joy = this.joyEls[i];
+      joy.dataset.pos = on ? pos : '';
+      joy.classList.toggle('t0', teams[i] === 0);
+      joy.classList.toggle('t1', teams[i] === 1);
+      joy.classList.remove('active');
+      joy.firstChild.style.transform = '';
       for (const [kind, el] of Object.entries(b)) {
         el.hidden = !on || (kind === 'swap' && !canSwitch) || (kind === 'mega' && !this.megaReady[i]);
         el.dataset.pos = pos || '';
@@ -175,11 +174,23 @@ export class Input {
     });
   }
 
-  showJoy(i, x, y, dx, dy) {
+  /** Direction from the fixed joystick's centre to the finger (full speed beyond its radius). */
+  steer(i, x, y) {
+    const p = this.players[i];
+    const R = p.touch.rad;
+    let dx = x - p.touch.ox;
+    let dy = y - p.touch.oy;
+    const len = Math.hypot(dx, dy);
+    if (len > R) {
+      dx = (dx / len) * R;
+      dy = (dy / len) * R;
+    }
+    // A tiny dead zone so a tap on the knob doesn't twitch the Pokémon.
+    const k = len < R * 0.15 ? 0 : 1;
+    p.x = (dx / R) * k;
+    p.y = (dy / R) * k;
     const el = this.joyEls[i];
     el.classList.add('active');
-    el.style.left = `${x}px`;
-    el.style.top = `${y}px`;
     el.firstChild.style.transform = `translate(${dx}px, ${dy}px)`;
   }
 
