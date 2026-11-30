@@ -20,7 +20,7 @@ const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const TYPE_ORDER = ['???', 'Bug', 'Dark', 'Dragon', 'Electric', 'Fairy', 'Fighting', 'Fire', 'Flying', 'Ghost', 'Grass', 'Ground', 'Ice', 'Normal', 'Poison', 'Psychic', 'Rock', 'Steel', 'Water'];
 const TABS = ['Stats', 'Skills', 'Equipment', 'Personality'];
 const OVERLAYS = ['settings', 'credits', 'info', 'editor', 'pause', 'result'];
-export const VERSION = 'v3.13';
+export const VERSION = 'v3.14';
 
 const KEYS = {
   up: ['ArrowUp', 'KeyW'],
@@ -1007,7 +1007,7 @@ export class UI {
       });
       const dc = h.cds[h.cds.length - 1];
       dc.classList.toggle('ready', f.dodgeCd <= 0);
-      dc.lastChild.firstChild.style.width = `${(1 - f.dodgeCd / DODGE_COOLDOWN) * 100}%`;
+      dc.lastChild.firstChild.style.width = `${(1 - f.dodgeCd / (f.dodgeMax || DODGE_COOLDOWN)) * 100}%`;
     }
   }
 

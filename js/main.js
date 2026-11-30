@@ -147,6 +147,12 @@ class Game {
       next.boosts = prev.passBoosts;
       prev.passBoosts = null;
     }
+    // As in the games, stat changes (rank-ups and drops) are lost when a Pokémon leaves the field.
+    if (prev && prev !== next) {
+      prev.boosts = {};
+      prev.passBoosts = null;
+      prev.refreshSpeed?.();
+    }
     p.active = p.members.indexOf(next);
     next.x = at.x;
     next.y = at.y;

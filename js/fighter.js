@@ -285,6 +285,9 @@ export class Fighter {
     if (this.status?.id === 'par') r *= 0.75;
     if (this.game.enemiesOf?.(this).some((e) => ab(e, 'pressure'))) r *= 0.85;
     this.recharge = r;
+    // Dodge recharge: slow Pokémon wait longer (Speed 30 ≈ 1.4 s, 60 ≈ 1.3 s), 110 is the standard 1.2 s,
+    // and fast ones gain only a little (capped at +5%, ≈ 1.14 s).
+    this.dodgeRate = Math.min(1.05, 0.7 + 0.3 * Math.sqrt(Math.max(1, spe) / 110));
   }
 
   /** Mark a one-shot held item (berry / seed) as used, with log + sparkle. */
@@ -396,13 +399,13 @@ export class Fighter {
       this.game.addEffect(new Effect(MOVEFX.common.spawn, this.x, this.y, { layer: 'under' }));
       this.invuln = DODGE_INVULN;
       this.dodgeT = 0;
-      this.dodgeCd = DODGE_COOLDOWN;
+      this.dodgeCd = this.dodgeMax = DODGE_COOLDOWN;
       this.game.sfx?.('dodge');
       return;
     }
     this.dodgeT = DODGE_TIME;
     this.invuln = DODGE_INVULN;
-    this.dodgeCd = DODGE_COOLDOWN * (ab(this, 'runaway') ? 0.7 : 1) * (trapped(this.game, this) ? 1.5 : 1) * (this.syrupT > 0 ? 1.3 : 1) * (this.game.gravity?.t > 0 ? 2 : 1); // Gravity
+    this.dodgeCd = this.dodgeMax = DODGE_COOLDOWN * (ab(this, 'runaway') ? 0.7 : 1) * (trapped(this.game, this) ? 1.5 : 1) * (this.syrupT > 0 ? 1.3 : 1) * (this.game.gravity?.t > 0 ? 2 : 1); // Gravity
     this.dir = angleToDir(this.dodgeAngle);
     this.sprite.play('Hop', { loop: false, restart: true, speed: 1.6 });
     this.game.addEffect(new Effect(MOVEFX.common.dodge, this.x, this.y + 6, { layer: 'under' }));
@@ -448,7 +451,7 @@ export class Fighter {
       input = { ...input, x: Math.cos(a) * l, y: Math.sin(a) * l };
     }
     this.invuln = Math.max(0, this.invuln - dt);
-    this.dodgeCd = Math.max(0, this.dodgeCd - dt);
+    this.dodgeCd = Math.max(0, this.dodgeCd - dt * (this.dodgeRate ?? 1));
     this.castGap = Math.max(0, this.castGap - dt);
     this.loafT = Math.max(0, (this.loafT || 0) - dt); // Truant
     this.hurtT = Math.max(0, this.hurtT - dt);
