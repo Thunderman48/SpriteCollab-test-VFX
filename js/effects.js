@@ -321,10 +321,11 @@ export function tickGame(game, dt) {
   if (game.weatherFxT <= 0) {
     const b = game.bounds;
     const def = MOVEFX.status[{ raindance: 'rain', sunnyday: 'sun', sandstorm: 'sand', snowscape: 'snow', strongwinds: 'tailwind' }[w]];
-    const n = w === 'sunnyday' ? 1 : 3;
+    const n = w === 'sunnyday' ? 1 : w === 'snowscape' ? 6 : 3;
     for (let i = 0; i < (def ? n : 0); i++) {
       const x = b.x0 + Math.random() * (b.x1 - b.x0);
-      const y = w === 'sunnyday' ? 20 + Math.random() * 20 : b.y0 + Math.random() * (b.y1 - b.y0);
+      // Sun glints drift along the top of the arena (they were placed above it, out of view).
+      const y = w === 'sunnyday' ? b.y0 + 10 + Math.random() * 40 : b.y0 + Math.random() * (b.y1 - b.y0);
       game.addEffect(new Effect(def, x, y, { layer: 'over', alpha: w === 'sunnyday' ? 0.8 : 0.7 }));
     }
     game.weatherFxT = w === 'sunnyday' ? 0.5 : 0.06;
