@@ -13,6 +13,7 @@ import { clearHazards, hazardCount, placeHazard } from './patterns.js';
 import { FX, Effect, FloatText, BannerFont } from './vfx.js';
 import { Input } from './input.js';
 import { UI } from './ui.js';
+import { setMegas, isBattleForme, formesFor, megaOf, megaEvolve } from './mega.js';
 import { setItems } from './items.js';
 import { Bot } from './bot.js';
 import { Sfx } from './sfx.js';
@@ -182,6 +183,24 @@ class Game {
     this.sendOut(slot, next, { x: cur.x, y: cur.y });
   }
 
+  /** Can this player Mega Evolve its Pokémon on the field right now? */
+  canMega(slot) {
+    if (this.state !== 'fight' || this.megaUsed?.[slot]) return null;
+    const f = this.activeOf(slot);
+    if (!f || !f.alive || f.cast?.released || f.megaT > 0) return null;
+    return megaOf(f);
+  }
+
+  tryMega(slot) {
+    const e = this.canMega(slot);
+    if (!e) return false;
+    const f = this.activeOf(slot);
+    if (f.cast) cancelCast(this, f); // like the games, it Mega Evolves before attacking
+    this.megaUsed[slot] = true;
+    megaEvolve(this, f, e);
+    return true;
+  }
+
   announce(c, move) {
     this.stats[c.slot].casts++;
     this.ui.log(t('used', { who: this.who(c), move: `<span class="green">${moveName(move.id, move.name)}</span>` }));
@@ -338,6 +357,7 @@ class Game {
   }
   /** Trick: the two Pokémon swap held items. */
   swapItems(a, b) {
+    if (a.item?.mega || b.item?.mega) return; // Mega Stones / orbs can't be swapped
     const ia = a.item && !a.itemSpent ? a.item.id : null;
     const ib = b.item && !b.itemSpent ? b.item.id : null;
     for (const [f, id] of [[a, ib], [b, ia]]) {
@@ -355,7 +375,7 @@ class Game {
   /** Thief: takes the target's held item. */
   stealItem(att, def) {
     const id = def.item?.id;
-    if (!id) return;
+    if (!id || def.item.mega || att.item?.mega) return; // Mega Stones / orbs can't be stolen
     def.loseItem();
     att.stats = { ...att.rawStats };
     equip(att, id);
@@ -364,7 +384,7 @@ class Game {
   /** Symbiosis: gives its own item to a partner. */
   passItem(from, to) {
     const id = from.item?.id;
-    if (!id) return;
+    if (!id || from.item.mega) return;
     to.stats = { ...to.rawStats };
     equip(to, id);
     from.loseItem();
@@ -477,7 +497,8 @@ class Game {
   launch(setup) {
     const mode = MODES[setup.mode];
     const slots = [...Array(mode.slots).keys()];
-    const arts = [...new Set(slots.flatMap((s) => partyFor(setup, s).map((m) => m.species)))].map((k) => this.arts[k]);
+    // Each member's art, plus its Mega / Primal forme if it holds the stone.
+    const arts = [...new Set(slots.flatMap((s) => partyFor(setup, s).flatMap((m) => [m.species, ...formesFor(m)])))].map((k) => this.arts[k]);
     if (!arts.every((a) => a.full)) {
       const status = document.getElementById('loading-status');
       const screen = document.getElementById('loading');
@@ -500,6 +521,7 @@ class Game {
     this.backdrops = [];
     this.bannerState = null;
     this.stats = [0, 1, 2, 3].map(() => ({ damage: 0, casts: 0, hits: 0, dodges: 0, supers: 0 }));
+    this.megaUsed = [false, false, false, false]; // one Mega Evolution per player per battle
     this.moveLog = {};
     const midY = (this.bounds.y0 + this.bounds.y1) / 2 + 6;
     this.parties = slots.map((s) => {
@@ -666,6 +688,8 @@ class Game {
       if (this.bots[p.slot]) this.input.read(p.slot); // drain stray human presses
       if (f.ko) continue;
       if (inp.switchPressed) this.trySwitch(p.slot);
+      if (inp.megaPressed) this.tryMega(p.slot);
+      if (!this.bots[p.slot]) this.input.setMegaReady(p.slot, !!this.canMega(p.slot));
       const cur = this.activeOf(p.slot);
       cur.update(dt, inp, this.nearestEnemy(cur));
     }
@@ -853,7 +877,7 @@ async function boot() {
   window.__arena = game; // handy for debugging / automated tests
 
   try {
-    const [pokedex, moves, typechart, movefx, roster, manifest, items, natures, abilities] = await Promise.all([
+    const [pokedex, moves, typechart, movefx, roster, manifest, items, natures, abilities, megas] = await Promise.all([
       loadJSON('data/pokedex.json'),
       loadJSON('data/moves.json'),
       loadJSON('data/typechart.json'),
@@ -863,11 +887,13 @@ async function boot() {
       loadJSON('data/items.json'),
       loadJSON('data/natures.json'),
       loadJSON('data/abilityfx.json'),
+      loadJSON('data/megas.json'),
     ]);
     setItems(items);
     setAbilityData(abilities);
     Object.assign(DB, { pokedex, moves, typechart, natures: Object.fromEntries(natures.map((n) => [n.id, n])), abilities });
     Object.assign(MOVEFX, movefx);
+    setMegas(megas); // Mega Stones / orbs join the items; Mega formes leave the Pokémon list
 
     const particles = new Set();
     const beams = new Set();
@@ -911,13 +937,13 @@ async function boot() {
     ]);
 
     game.input = new Input(document.getElementById('app'));
-    game.input.setLabels(t('dodge'), t('switch'));
+    game.input.setLabels(t('dodge'), t('switch'), t('megaBtn'));
     if (game.input.touchMode) document.body.classList.add('touch');
     game.input.onKey((code) => game.onKey(code));
     game.setup = padParties(loadTeam() || defaultSetup()); // the last team is remembered (3-member teams get topped up)
     game.saveTeam = () => saveTeam(game.setup);
     game.makeDecor();
-    game.ui = new UI(game, keys, game.arts);
+    game.ui = new UI(game, keys.filter((k) => !isBattleForme(k)), game.arts);
     document.getElementById('loading').classList.add('done');
     game.toLobby();
     // URL shortcuts for testing: ?mode=trio&cpu=all&autostart, ?p1=rayquaza&p2=mewtwo&cpu

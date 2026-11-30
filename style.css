@@ -211,6 +211,10 @@ body.touch[data-screen='fight'] .touch-btn:not([hidden]) { display: flex; }
 .touch-btn[data-pos='r'] { right: calc(50% - 88px); }
 .touch-btn[data-pos='l'], .touch-btn[data-pos='r'] { bottom: max(10px, env(safe-area-inset-bottom)); }
 .swap-btn[data-pos='l'], .swap-btn[data-pos='r'] { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 74px); }
+.mega-btn { border-color: #f8a0f8 !important; }
+.mega-btn[data-pos='l'], .mega-btn[data-pos='r'] { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 148px); }
+.mega-btn[data-pos='bl'], .mega-btn[data-pos='tl'] { left: calc(50% - 232px); }
+.mega-btn[data-pos='br'], .mega-btn[data-pos='tr'] { right: calc(50% - 232px); }
 /* 3-4 humans: four corners (P1 bottom-left, P2 bottom-right, P3 top-left, P4 top-right) */
 .touch-btn[data-pos='bl'], .touch-btn[data-pos='tl'] { left: calc(50% - 88px); }
 .touch-btn[data-pos='br'], .touch-btn[data-pos='tr'] { right: calc(50% - 88px); }

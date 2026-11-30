@@ -4,7 +4,7 @@ into files the web page can use directly:
   assets/ui/window-{green,blue,pink}.png    24x24 9-slice window borders (CSS border-image, slice 8)
   assets/ui/portrait-{green,blue,pink}.png  12x12 9-slice portrait frames (slice 4)
   assets/ui/cursor.png, cursor-down.png     menu cursor arrows
-  assets/ui/icon-dash.png, icon-switch-*.png touch / HUD control icons
+  assets/ui/icon-dash.png, icon-switch-*.png, icon-mega.png touch / HUD control icons
   assets/ui/pmd-text.ttf                    the PMD text font (white pixels; shadow is added with CSS)
   assets/ui/types.png + types.json          PMD type orbs (glyphs E080-E092)
   assets/ui/banner.png + banner.json        PMD banner font atlas for canvas titles
@@ -40,6 +40,7 @@ def slices():
         portrait.crop((0, i * 12, 12, i * 12 + 12)).save(os.path.join(OUT, f'portrait-{c}.png'))
     # Touch-control icons: fast-forward (dash/dodge) and blue/pink Poké Balls (switch).
     dash_icon().save(os.path.join(OUT, 'icon-dash.png'))
+    mega_icon().save(os.path.join(OUT, 'icon-mega.png'))
     balls = rgba(os.path.join(RAW, 'BattleFactors.png'))
     balls.crop((16, 0, 32, 16)).save(os.path.join(OUT, 'icon-switch-blue.png'))
     balls.crop((16, 16, 32, 32)).save(os.path.join(OUT, 'icon-switch-pink.png'))
@@ -70,6 +71,35 @@ def dash_icon():
     for (x, y) in fill:
         if 0 <= x < 16:
             im.putpixel((x, y), (248, 248, 248, 255))
+    return im
+
+
+def mega_icon():
+    """16x16 Key Stone / Mega symbol: a marble with a pink-orange-blue swirl and a black outline."""
+    import math
+    im = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x - 7.5, y - 7.5
+            r = math.hypot(dx, dy)
+            if r > 7.2:
+                continue
+            if r > 6.2:
+                im.putpixel((x, y), (0, 0, 0, 255))
+                continue
+            band = math.sin(dx * 0.85 + math.sin(dy * 0.6) * 2.4)
+            col = (248, 248, 248, 255)
+            if band > 0.5:
+                col = (248, 96, 176, 255)
+            elif band < -0.5:
+                col = (72, 160, 248, 255)
+            elif abs(band) < 0.15:
+                col = (248, 200, 64, 255)
+            if dx + dy > 5:
+                col = tuple(int(c * 0.78) for c in col[:3]) + (255,)
+            im.putpixel((x, y), col)
+    for p in ((5, 4), (4, 5), (5, 5)):
+        im.putpixel(p, (255, 255, 255, 255))
     return im
 
 

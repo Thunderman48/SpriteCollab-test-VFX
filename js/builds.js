@@ -20,6 +20,9 @@ export function defaultBuild(species, item = null) {
 
 /** Make any (possibly old or hand-edited) member legal: learnable unique moves, known nature/ability, SP caps. */
 export function sanitize(m, itemExists = () => true) {
+  // A Mega / Primal forme picked before they became mid-battle changes: its base Pokémon holding the stone.
+  const fb = DB.formeBase?.[m.species];
+  if (fb) m = { ...m, species: fb.base, item: fb.stone || m.item, ability: null };
   const d = DB.pokedex[m.species];
   const def = defaultBuild(m.species);
   const moves = [...new Set((m.moves || []).filter((id) => d.learnable.includes(id)))].slice(0, 4);
@@ -33,7 +36,7 @@ export function sanitize(m, itemExists = () => true) {
   }
   return {
     species: m.species,
-    item: m.item && itemExists(m.item) ? m.item : null,
+    item: m.item && itemExists(m.item) && (!DB.stoneOf?.[m.item] || DB.stoneOf[m.item] === m.species) ? m.item : null,
     moves,
     nature: DB.natures[m.nature] ? m.nature : NEUTRAL_NATURE,
     ability: d.abilities.includes(m.ability) ? m.ability : def.ability,

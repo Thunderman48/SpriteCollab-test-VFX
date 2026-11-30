@@ -36,9 +36,13 @@ const DEFAULT_PARTIES = [
   ['gengar', 'metagross', 'dragonite', 'umbreon', 'heracross', 'arcanine'],
 ];
 
+// Each default party has one Pokémon holding its Mega Stone (one Mega Evolution per player).
+const DEFAULT_STONES = { lucario: 'mega_lucariomega', alakazam: 'mega_alakazammega', gardevoir: 'mega_gardevoirmega', gengar: 'mega_gengarmega' };
+
 /** Older saved teams had three members each: top them up to six (with default members not already there). */
 export function padParties(setup) {
   setup.players.forEach((p, i) => {
+    p.party = p.party.map((m) => (DB.formeBase?.[m.species] ? sanitize(m) : m)); // old Mega picks → base + stone
     for (const s of DEFAULT_PARTIES[i]) {
       if (p.party.length >= MAX_PARTY) break;
       if (!p.party.some((m) => m.species === s)) p.party.push(makeMember(s));
@@ -51,7 +55,7 @@ export function defaultSetup() {
   return {
     mode: 'showdown',
     rule: 'standard',
-    players: DEFAULT_PARTIES.map((p, i) => ({ human: i === 0, party: p.map((s) => makeMember(s)) })),
+    players: DEFAULT_PARTIES.map((p, i) => ({ human: i === 0, party: p.map((s) => makeMember(s, DEFAULT_STONES[s] || null)) })),
   };
 }
 
@@ -69,7 +73,9 @@ export const RULES = {
 };
 
 export const isLegendary = (species) => !!DB.pokedex[species]?.legendary;
-export const legendaries = () => Object.keys(DB.pokedex).filter(isLegendary);
+/** Every Pokémon you can pick (Mega / Primal formes are mid-battle changes, not picks). */
+export const pickable = () => Object.keys(DB.pokedex).filter((k) => !DB.formeBase?.[k]);
+export const legendaries = () => pickable().filter(isLegendary);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
 /** Base stats after the rule: Balanced scales non-legendaries to a 600 total (same proportions). */
@@ -111,14 +117,17 @@ export function randomParty(setup, slot, items = []) {
   const others = teamMembers(setup, team).filter((e) => e.slot !== slot);
   let legendLeft = rule.limitLegend ? (others.some((e) => isLegendary(e.m.species)) ? 0 : 1) : 99;
   const party = [];
-  const all = Object.keys(DB.pokedex);
+  const all = pickable();
+  const plain = items.filter((it) => !it.mega);
   for (let i = 0; i < MAX_PARTY; i++) {
     let pool = rule.onlyLegend ? legendaries() : all.filter((k) => legendLeft > 0 || !isLegendary(k));
     const fresh = pool.filter((k) => !party.some((m) => m.species === k));
     if (fresh.length) pool = fresh;
     const species = pick(pool);
     if (isLegendary(species)) legendLeft--;
-    const item = items.length && Math.random() < 0.85 ? pick(items).id : null;
+    // Pokémon that can Mega Evolve (or revert) get their stone half the time.
+    const stones = (DB.stonesFor?.[species] || []).filter((id) => items.some((it) => it.id === id));
+    const item = stones.length && Math.random() < 0.5 ? pick(stones) : plain.length && Math.random() < 0.85 ? pick(plain).id : null;
     party.push(rule.randomTeams ? randomBuild(species, item) : makeMember(species, item));
   }
   setup.players[slot].party = party;
@@ -127,8 +136,8 @@ export function randomParty(setup, slot, items = []) {
 /** Make a setup legal for its rule: fix extra legendaries, fill All Legendary, copy Mirror teams. */
 export function enforceRules(setup) {
   const rule = RULES[setup.rule];
-  // Members without a full build (older data) get one.
-  for (const p of setup.players) p.party = p.party.map((m) => (m.sp && m.nature && m.ability ? m : sanitize(m)));
+  // Members without a full build (older data) get one; Mega formes become their base + stone.
+  for (const p of setup.players) p.party = p.party.map((m) => (m.sp && m.nature && m.ability && !DB.formeBase?.[m.species] ? m : sanitize(m)));
   for (const team of [0, 1]) {
     let seen = 0;
     for (const { slot, idx, m } of teamMembers(setup, team)) {
@@ -138,7 +147,7 @@ export function enforceRules(setup) {
         party[idx] = makeMember(pick(fresh.length ? fresh : legendaries()), m.item);
       } else if (rule.limitLegend && isLegendary(m.species) && seen++ >= 1) {
         const used = new Set(teamMembers(setup, team).map((e) => e.m.species));
-        const pool = Object.keys(DB.pokedex).filter((k) => !isLegendary(k) && !used.has(k));
+        const pool = pickable().filter((k) => !isLegendary(k) && !used.has(k));
         party[idx] = makeMember(pick(pool), m.item);
       }
     }

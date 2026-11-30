@@ -5,6 +5,7 @@ import { DB, statsFor, HP_SCALE, effectiveness, PACES, PACE_ORDER, setPace } fro
 import { moveEffectText } from './movetext.js';
 import { SpriteAnimator } from './sprite.js';
 import { MOVEFX, rangeClass, RANGE_ORDER } from './moves.js';
+import { formesFor, itemFits } from './mega.js';
 import { DODGE_COOLDOWN } from './fighter.js';
 import { ITEMS, itemSprite } from './items.js';
 import { MODES, MODE_ORDER, RULES, RULE_ORDER, makeMember, partyFor, teamOf, canPick, enforceRules, effectiveBase, randomParty, isMirrorCopy, isLegendary } from './modes.js';
@@ -20,7 +21,7 @@ const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const TYPE_ORDER = ['???', 'Bug', 'Dark', 'Dragon', 'Electric', 'Fairy', 'Fighting', 'Fire', 'Flying', 'Ghost', 'Grass', 'Ground', 'Ice', 'Normal', 'Poison', 'Psychic', 'Rock', 'Steel', 'Water'];
 const TABS = ['Stats', 'Skills', 'Equipment', 'Personality'];
 const OVERLAYS = ['settings', 'credits', 'info', 'editor', 'pause', 'result'];
-export const VERSION = 'v3.15';
+export const VERSION = 'v3.16';
 
 const KEYS = {
   up: ['ArrowUp', 'KeyW'],
@@ -169,6 +170,7 @@ export class UI {
     const k = KEYMAP[slot];
     let hint = t('keysHint', { keys: k.name, dodge: k.dodgeLabel });
     if (MODES[this.setup.mode].party > 1) hint += t('swapHint', { swap: k.swapLabel });
+    if (partyFor(this.setup, slot).some((m) => formesFor(m).some((x) => DB.formeBase[x] && !x.endsWith('primal')))) hint += t('megaHint', { mega: k.megaLabel });
     if (pads[slot]) hint += t('padHint');
     return hint;
   }
@@ -379,7 +381,7 @@ export class UI {
       b.addEventListener('click', () => {
         const m = this.member();
         if (!canPick(this.setup, slot, idx, b.dataset.species)) return this.game.sfx('tick');
-        this.setup.players[slot].party[idx] = makeMember(b.dataset.species, m.item);
+        this.setup.players[slot].party[idx] = makeMember(b.dataset.species, itemFits(ITEMS.byId[m.item], b.dataset.species) ? m.item : null);
         this.edit.pick = null;
         this.game.sfx('tick');
         this.game.saveTeam?.();
@@ -497,7 +499,7 @@ export class UI {
     if (tab === 'Stats') this.renderStatsTab(panel, m);
     else if (tab === 'Skills') this.renderSkillsTab(panel, m);
     else if (tab === 'Equipment') {
-      const opts = [null, ...ITEMS.list];
+      const opts = [null, ...ITEMS.list.filter((it) => itemFits(it, m.species))]; // Mega Stones: only its own
       panel.innerHTML = `<div class="item-grid">${opts
         .map((it) => `<button class="nav item-cell ${(it?.id ?? null) === m.item ? 'sel' : ''}" type="button" data-id="${it?.id ?? ''}" title="${it ? esc(itemName(it)) : t('noItem')}">${it ? itemIcon(it) : '<span class="dim">–</span>'}</button>`)
         .join('')}</div><div class="item-info"></div>`;

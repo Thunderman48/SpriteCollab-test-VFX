@@ -1,0 +1,344 @@
+[
+ {
+  "mega": "charizardmegax",
+  "base": "charizard",
+  "kind": "mega",
+  "stone": "mega_charizardmegax",
+  "name": "Charizardite X",
+  "nameKo": "리자몽나이트X"
+ },
+ {
+  "mega": "alakazammega",
+  "base": "alakazam",
+  "kind": "mega",
+  "stone": "mega_alakazammega",
+  "name": "Alakazite",
+  "nameKo": "후딘나이트"
+ },
+ {
+  "mega": "gengarmega",
+  "base": "gengar",
+  "kind": "mega",
+  "stone": "mega_gengarmega",
+  "name": "Gengarite",
+  "nameKo": "팬텀나이트"
+ },
+ {
+  "mega": "kangaskhanmega",
+  "base": "kangaskhan",
+  "kind": "mega",
+  "stone": "mega_kangaskhanmega",
+  "name": "Kangaskhanite",
+  "nameKo": "캥카나이트"
+ },
+ {
+  "mega": "aerodactylmega",
+  "base": "aerodactyl",
+  "kind": "mega",
+  "stone": "mega_aerodactylmega",
+  "name": "Aerodactylite",
+  "nameKo": "프테라나이트"
+ },
+ {
+  "mega": "mewtwomegay",
+  "base": "mewtwo",
+  "kind": "mega",
+  "stone": "mega_mewtwomegay",
+  "name": "Mewtwonite Y",
+  "nameKo": "뮤츠나이트Y"
+ },
+ {
+  "mega": "steelixmega",
+  "base": "steelix",
+  "kind": "mega",
+  "stone": "mega_steelixmega",
+  "name": "Steelixite",
+  "nameKo": "강철톤나이트"
+ },
+ {
+  "mega": "houndoommega",
+  "base": "houndoom",
+  "kind": "mega",
+  "stone": "mega_houndoommega",
+  "name": "Houndoominite",
+  "nameKo": "헬가나이트"
+ },
+ {
+  "mega": "tyranitarmega",
+  "base": "tyranitar",
+  "kind": "mega",
+  "stone": "mega_tyranitarmega",
+  "name": "Tyranitarite",
+  "nameKo": "마기라스나이트"
+ },
+ {
+  "mega": "gardevoirmega",
+  "base": "gardevoir",
+  "kind": "mega",
+  "stone": "mega_gardevoirmega",
+  "name": "Gardevoirite",
+  "nameKo": "가디안나이트"
+ },
+ {
+  "mega": "sableyemega",
+  "base": "sableye",
+  "kind": "mega",
+  "stone": "mega_sableyemega",
+  "name": "Sablenite",
+  "nameKo": "깜까미나이트"
+ },
+ {
+  "mega": "mawilemega",
+  "base": "mawile",
+  "kind": "mega",
+  "stone": "mega_mawilemega",
+  "name": "Mawilite",
+  "nameKo": "입치트나이트"
+ },
+ {
+  "mega": "medichammega",
+  "base": "medicham",
+  "kind": "mega",
+  "stone": "mega_medichammega",
+  "name": "Medichamite",
+  "nameKo": "요가램나이트"
+ },
+ {
+  "mega": "manectricmega",
+  "base": "manectric",
+  "kind": "mega",
+  "stone": "mega_manectricmega",
+  "name": "Manectite",
+  "nameKo": "썬더볼트나이트"
+ },
+ {
+  "mega": "cameruptmega",
+  "base": "camerupt",
+  "kind": "mega",
+  "stone": "mega_cameruptmega",
+  "name": "Cameruptite",
+  "nameKo": "폭타나이트"
+ },
+ {
+  "mega": "altariamega",
+  "base": "altaria",
+  "kind": "mega",
+  "stone": "mega_altariamega",
+  "name": "Altarianite",
+  "nameKo": "파비코리나이트"
+ },
+ {
+  "mega": "banettemega",
+  "base": "banette",
+  "kind": "mega",
+  "stone": "mega_banettemega",
+  "name": "Banettite",
+  "nameKo": "다크펫나이트"
+ },
+ {
+  "mega": "absolmega",
+  "base": "absol",
+  "kind": "mega",
+  "stone": "mega_absolmega",
+  "name": "Absolite",
+  "nameKo": "앱솔나이트"
+ },
+ {
+  "mega": "glaliemega",
+  "base": "glalie",
+  "kind": "mega",
+  "stone": "mega_glaliemega",
+  "name": "Glalitite",
+  "nameKo": "얼음귀신나이트"
+ },
+ {
+  "mega": "latiasmega",
+  "base": "latias",
+  "kind": "mega",
+  "stone": "mega_latiasmega",
+  "name": "Latiasite",
+  "nameKo": "라티아스나이트"
+ },
+ {
+  "mega": "latiosmega",
+  "base": "latios",
+  "kind": "mega",
+  "stone": "mega_latiosmega",
+  "name": "Latiosite",
+  "nameKo": "라티오스나이트"
+ },
+ {
+  "mega": "rayquazamega",
+  "base": "rayquaza",
+  "kind": "mega",
+  "move": "dragonascent"
+ },
+ {
+  "mega": "lopunnymega",
+  "base": "lopunny",
+  "kind": "mega",
+  "stone": "mega_lopunnymega",
+  "name": "Lopunnite",
+  "nameKo": "이어롭나이트"
+ },
+ {
+  "mega": "lucariomega",
+  "base": "lucario",
+  "kind": "mega",
+  "stone": "mega_lucariomega",
+  "name": "Lucarionite",
+  "nameKo": "루카리오나이트"
+ },
+ {
+  "mega": "gallademega",
+  "base": "gallade",
+  "kind": "mega",
+  "stone": "mega_gallademega",
+  "name": "Galladite",
+  "nameKo": "엘레이드나이트"
+ },
+ {
+  "mega": "dianciemega",
+  "base": "diancie",
+  "kind": "mega",
+  "stone": "mega_dianciemega",
+  "name": "Diancite",
+  "nameKo": "디안시나이트"
+ },
+ {
+  "mega": "skarmorymega",
+  "base": "skarmory",
+  "kind": "mega",
+  "stone": "mega_skarmorymega",
+  "name": "Skarmorite",
+  "nameKo": "무장조나이트"
+ },
+ {
+  "mega": "darkraimega",
+  "base": "darkrai",
+  "kind": "mega",
+  "stone": "mega_darkraimega",
+  "name": "Darkranite",
+  "nameKo": "다크라이나이트"
+ },
+ {
+  "mega": "excadrillmega",
+  "base": "excadrill",
+  "kind": "mega",
+  "stone": "mega_excadrillmega",
+  "name": "Excadrite",
+  "nameKo": "몰드류나이트"
+ },
+ {
+  "mega": "eelektrossmega",
+  "base": "eelektross",
+  "kind": "mega",
+  "stone": "mega_eelektrossmega",
+  "name": "Eelektrossite",
+  "nameKo": "저리더프나이트"
+ },
+ {
+  "mega": "floettemega",
+  "base": "floetteeternal",
+  "kind": "mega",
+  "stone": "mega_floettemega",
+  "name": "Floettite",
+  "nameKo": "플라엣테나이트"
+ },
+ {
+  "mega": "dragalgemega",
+  "base": "dragalge",
+  "kind": "mega",
+  "stone": "mega_dragalgemega",
+  "name": "Dragalgite",
+  "nameKo": "드래캄나이트"
+ },
+ {
+  "mega": "zygardemega",
+  "base": "zygarde",
+  "kind": "mega",
+  "stone": "mega_zygardemega",
+  "name": "Zygardite",
+  "nameKo": "지가르데나이트"
+ },
+ {
+  "mega": "drampamega",
+  "base": "drampa",
+  "kind": "mega",
+  "stone": "mega_drampamega",
+  "name": "Drampanite",
+  "nameKo": "할비롱나이트"
+ },
+ {
+  "mega": "zeraoramega",
+  "base": "zeraora",
+  "kind": "mega",
+  "stone": "mega_zeraoramega",
+  "name": "Zeraorite",
+  "nameKo": "제라오라나이트"
+ },
+ {
+  "mega": "kyogreprimal",
+  "base": "kyogre",
+  "kind": "primal",
+  "stone": "orb_kyogreprimal",
+  "name": "Blue Orb",
+  "nameKo": "쪽빛구슬"
+ },
+ {
+  "mega": "groudonprimal",
+  "base": "groudon",
+  "kind": "primal",
+  "stone": "orb_groudonprimal",
+  "name": "Red Orb",
+  "nameKo": "주홍구슬"
+ },
+ {
+  "mega": "slowbromega",
+  "base": "slowbro",
+  "kind": "mega",
+  "stone": "mega_slowbromega",
+  "name": "Slowbronite",
+  "nameKo": "야도란나이트"
+ },
+ {
+  "mega": "sharpedomega",
+  "base": "sharpedo",
+  "kind": "mega",
+  "stone": "mega_sharpedomega",
+  "name": "Sharpedonite",
+  "nameKo": "샤크니아나이트"
+ },
+ {
+  "mega": "scraftymega",
+  "base": "scrafty",
+  "kind": "mega",
+  "stone": "mega_scraftymega",
+  "name": "Scraftinite",
+  "nameKo": "곤율거니나이트"
+ },
+ {
+  "mega": "hawluchamega",
+  "base": "hawlucha",
+  "kind": "mega",
+  "stone": "mega_hawluchamega",
+  "name": "Hawluchanite",
+  "nameKo": "루차불나이트"
+ },
+ {
+  "mega": "sceptilemega",
+  "base": "sceptile",
+  "kind": "mega",
+  "stone": "mega_sceptilemega",
+  "name": "Sceptilite",
+  "nameKo": "나무킹나이트"
+ },
+ {
+  "mega": "chimechomega",
+  "base": "chimecho",
+  "kind": "mega",
+  "stone": "mega_chimechomega",
+  "name": "Chimechite",
+  "nameKo": "치렁나이트"
+ }
+]

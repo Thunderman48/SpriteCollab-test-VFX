@@ -2,10 +2,10 @@
 // touch (screen split into halves for 1-2 humans, quarters for 3-4).
 
 export const KEYMAP = [
-  { name: 'WASD', up: ['KeyW'], down: ['KeyS'], left: ['KeyA'], right: ['KeyD'], dodge: ['Space', 'KeyF'], swap: ['KeyE'], dodgeLabel: 'Space', swapLabel: 'E' },
-  { name: '←↑→↓', up: ['ArrowUp'], down: ['ArrowDown'], left: ['ArrowLeft'], right: ['ArrowRight'], dodge: ['Enter', 'Slash'], swap: ['ShiftRight', 'Period'], dodgeLabel: 'Enter', swapLabel: 'Right Shift' },
-  { name: 'IJKL', up: ['KeyI'], down: ['KeyK'], left: ['KeyJ'], right: ['KeyL'], dodge: ['KeyO'], swap: ['KeyU'], dodgeLabel: 'O', swapLabel: 'U' },
-  { name: 'Num 8456', up: ['Numpad8'], down: ['Numpad5', 'Numpad2'], left: ['Numpad4'], right: ['Numpad6'], dodge: ['Numpad0'], swap: ['NumpadDecimal'], dodgeLabel: 'Num 0', swapLabel: 'Num .' },
+  { name: 'WASD', up: ['KeyW'], down: ['KeyS'], left: ['KeyA'], right: ['KeyD'], dodge: ['Space', 'KeyF'], swap: ['KeyE'], mega: ['KeyQ'], dodgeLabel: 'Space', swapLabel: 'E', megaLabel: 'Q' },
+  { name: '←↑→↓', up: ['ArrowUp'], down: ['ArrowDown'], left: ['ArrowLeft'], right: ['ArrowRight'], dodge: ['Enter', 'Slash'], swap: ['ShiftRight', 'Period'], mega: ['ControlRight', 'Comma'], dodgeLabel: 'Enter', swapLabel: 'Right Shift', megaLabel: 'Right Ctrl' },
+  { name: 'IJKL', up: ['KeyI'], down: ['KeyK'], left: ['KeyJ'], right: ['KeyL'], dodge: ['KeyO'], swap: ['KeyU'], mega: ['KeyH'], dodgeLabel: 'O', swapLabel: 'U', megaLabel: 'H' },
+  { name: 'Num 8456', up: ['Numpad8'], down: ['Numpad5', 'Numpad2'], left: ['Numpad4'], right: ['Numpad6'], dodge: ['Numpad0'], swap: ['NumpadDecimal'], mega: ['NumpadAdd'], dodgeLabel: 'Num 0', swapLabel: 'Num .', megaLabel: 'Num +' },
 ];
 
 const JOY_RADIUS = 46; // CSS px for full deflection
@@ -15,7 +15,7 @@ export class Input {
   constructor(root) {
     this.root = root;
     this.down = new Set();
-    this.players = [0, 1, 2, 3].map(() => ({ x: 0, y: 0, _dodge: false, _swap: false, touch: null, pad: null }));
+    this.players = [0, 1, 2, 3].map(() => ({ x: 0, y: 0, _dodge: false, _swap: false, _mega: false, touch: null, pad: null }));
     this.listeners = [];
     this.touchMode = matchMedia('(pointer: coarse)').matches;
     this.humans = [0, 1];
@@ -34,6 +34,7 @@ export class Input {
       KEYMAP.forEach((m, i) => {
         if (m.dodge.includes(e.code)) this.players[i]._dodge = true;
         if (m.swap.includes(e.code)) this.players[i]._swap = true;
+        if (m.mega.includes(e.code)) this.players[i]._mega = true;
       });
     });
     addEventListener('keyup', (e) => this.down.delete(e.code));
@@ -60,19 +61,21 @@ export class Input {
       const b = document.createElement('button');
       b.className = `touch-btn ${kind}-btn`;
       // Round button: pixel icon + small label (icons from tools/build-ui.py).
-      b.innerHTML = `<img class="tb-ico" src="assets/ui/${kind === 'dodge' ? 'icon-dash' : 'icon-switch-blue'}.png" alt=""><span class="tb-label">${kind === 'dodge' ? 'Dodge' : 'Switch'}</span>`;
+      const ico = { dodge: 'icon-dash', swap: 'icon-switch-blue', mega: 'icon-mega' }[kind];
+      b.innerHTML = `<img class="tb-ico" src="assets/ui/${ico}.png" alt=""><span class="tb-label">${{ dodge: 'Dodge', swap: 'Switch', mega: 'Mega' }[kind]}</span>`;
       b.setAttribute('aria-label', `Player ${i + 1} ${kind}`);
       b.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        this.players[i][kind === 'dodge' ? '_dodge' : '_swap'] = true;
+        this.players[i]['_' + kind] = true;
         b.classList.add('pressed');
         setTimeout(() => b.classList.remove('pressed'), 120);
       });
       root.appendChild(b);
       return b;
     };
-    this.btns = [0, 1, 2, 3].map((i) => ({ dodge: mkBtn(i, 'dodge'), swap: mkBtn(i, 'swap') }));
+    this.btns = [0, 1, 2, 3].map((i) => ({ dodge: mkBtn(i, 'dodge'), swap: mkBtn(i, 'swap'), mega: mkBtn(i, 'mega') }));
+    this.megaReady = [false, false, false, false];
 
     const lastTap = [0, 0, 0, 0];
     this.zone.addEventListener('pointerdown', (e) => {
@@ -138,11 +141,19 @@ export class Input {
     return h[(top ? 2 : 0) + (left ? 0 : 1)] ?? null;
   }
 
-  setLabels(dodge, swap) {
+  setLabels(dodge, swap, mega = 'Mega') {
     this.btns.forEach((b) => {
       b.dodge.lastChild.textContent = dodge;
       b.swap.lastChild.textContent = swap;
+      b.mega.lastChild.textContent = mega;
     });
+  }
+
+  /** The Mega button shows only while that player's Pokémon on the field can Mega Evolve. */
+  setMegaReady(i, on) {
+    if (this.megaReady[i] === on) return;
+    this.megaReady[i] = on;
+    this.btns[i].mega.hidden = !on || !this.humans.includes(i);
   }
 
   /** Called when a battle starts: which slots are humans, and whether Switch is used. */
@@ -155,7 +166,7 @@ export class Input {
       const on = k >= 0;
       const pos = quad ? ['bl', 'br', 'tl', 'tr'][k] : ['l', 'r'][k];
       for (const [kind, el] of Object.entries(b)) {
-        el.hidden = !on || (kind === 'swap' && !canSwitch);
+        el.hidden = !on || (kind === 'swap' && !canSwitch) || (kind === 'mega' && !this.megaReady[i]);
         el.dataset.pos = pos || '';
         el.classList.toggle('t0', teams[i] === 0);
         el.classList.toggle('t1', teams[i] === 1);
@@ -196,7 +207,8 @@ export class Input {
       const now = { a: btn(0), b: btn(1), x: btn(2), y: btn(3), lb: btn(4), rb: btn(5), start: btn(9), up: y < -0.6, down: y > 0.6, left: x < -0.6, right: x > 0.6 };
       const edge = (k) => now[k] && !prev[k];
       if (edge('a') || edge('rb')) p._dodge = true;
-      if (edge('y') || edge('lb') || edge('x')) p._swap = true;
+      if (edge('y') || edge('lb')) p._swap = true;
+      if (edge('x')) p._mega = true;
       // Menu navigation with any controller.
       const emit = (code) => this.listeners.forEach((fn) => fn(code));
       if (edge('up')) emit('ArrowUp');
@@ -232,9 +244,10 @@ export class Input {
         y = p.pad.y;
       }
     }
-    const out = { x, y, dodgePressed: p._dodge, switchPressed: p._swap };
+    const out = { x, y, dodgePressed: p._dodge, switchPressed: p._swap, megaPressed: p._mega };
     p._dodge = false;
     p._swap = false;
+    p._mega = false;
     return out;
   }
 
@@ -242,6 +255,7 @@ export class Input {
     this.players.forEach((p) => {
       p._dodge = false;
       p._swap = false;
+      p._mega = false;
     });
   }
 }

@@ -84,7 +84,7 @@ export const PROJ = {
 
   /** Fling: throws its held item at the target (the item is gone afterwards). */
   fling(game, c, t, cast, a, p) {
-    const it = c.item;
+    const it = c.item?.mega ? null : c.item; // a Mega Stone / orb can't be flung
     const proj = new Projectile(game, c, t, cast, a, p.x, p.y);
     if (it) {
       const img = new Image();

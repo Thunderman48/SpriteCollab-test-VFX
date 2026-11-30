@@ -6,6 +6,7 @@ import { DB, effectiveness, LEVEL, HP_FX, STAGE_DIV, statsFor } from './combat.j
 import { MOVEFX } from './moves.js';
 import { Effect, FloatText } from './vfx.js';
 import { t } from './i18n.js';
+import { checkPrimal } from './mega.js';
 
 export const BUFF_TIME = 20; // seconds a stat change lasts (recasting stacks + refreshes)
 export const STATUS_TIME = { brn: 8, psn: 8, tox: 8, par: 8, slp: 2.5, frz: 1.5 };
@@ -602,6 +603,7 @@ export function tickFighter(game, f, dt) {
 
 // ---------- entering the field ----------
 export function onEntry(game, f) {
+  checkPrimal(game, f); // Kyogre / Groudon with their orb: Primal Reversion first
   const foes = game.enemiesOf(f);
   f.enteredAt = game.fightTime || 0; // Fake Out works only right after entering
   f.usedMoves = new Set(); // Last Resort counts again
@@ -1703,7 +1705,7 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
       def.chillT = x.chill;
       fxAt(game, MOVEFX.status.chill, def);
     }
-    if (m.id === 'knockoff' && def.item && !def.itemSpent && !ab(def, 'stickyhold')) {
+    if (m.id === 'knockoff' && def.item && !def.item.mega && !def.itemSpent && !ab(def, 'stickyhold')) {
       say(game, 'knockedOff', { who: game.who(def), item: def.itemLabel() });
       def.loseItem();
     }
@@ -1716,7 +1718,7 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
       ability(game, def);
       boost(game, def, { def: -1, spe: 2 }, def);
     }
-    if (dmg > 0 && ab(att, 'magician') && !att.item && def.item && !def.itemSpent && def.alive && !ab(def, 'stickyhold')) {
+    if (dmg > 0 && ab(att, 'magician') && !att.item && def.item && !def.item.mega && !def.itemSpent && def.alive && !ab(def, 'stickyhold')) {
       ability(game, att);
       say(game, 'knockedOff', { who: game.who(def), item: def.itemLabel() });
       def.loseItem();
@@ -1754,7 +1756,7 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
         ability(game, def);
         boost(game, att, { spe: -1 }, def);
       }
-      if (ab(def, 'pickpocket') && att.item && !att.itemSpent) {
+      if (ab(def, 'pickpocket') && att.item && !att.item.mega && !att.itemSpent) {
         ability(game, def);
         say(game, 'knockedOff', { who: game.who(att), item: att.itemLabel() });
         att.loseItem();

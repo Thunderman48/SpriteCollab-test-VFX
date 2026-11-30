@@ -11,7 +11,7 @@ const STR = {
     teamSetup: 'Team Setup', mode: 'Mode', lobby: 'Lobby', battle: 'Battle!', edit: 'Edit', random: 'Random',
     player: 'Player', cpu: 'CPU', vs: 'VS',
     cpuHint: 'Controlled by the CPU', touchHint: 'Touch controls',
-    keysHint: '{keys} move · {dodge} dodge', swapHint: ' · {swap} switch', padHint: ' · gamepad',
+    keysHint: '{keys} move · {dodge} dodge', swapHint: ' · {swap} switch', megaHint: ' · {mega} Mega', padHint: ' · gamepad', megaBtn: 'Mega', megaEvolution: 'Mega Evolution!', megaEvolved: '{who} has Mega Evolved into {mega}!', primalReversion: "{who}'s Primal Reversion! It reverted to its primal form!",
     team0: 'Blue team', team1: 'Pink team',
     m_showdown: 'Showdown', m_trio: 'Trio', m_duo: '2vs2 Showdown', ashGreninja: 'Ash-Greninja', bondPhenomenon: '{who} became Ash-Greninja!', m_six: 'Full Battle', m_sixduo: 'Full 2vs2',
     d_showdown: 'One Pokémon each. Last one standing wins.',
@@ -96,7 +96,7 @@ const STR = {
     teamSetup: '팀 편성', mode: '모드', lobby: '로비', battle: '배틀 시작!', edit: '편집', random: '랜덤',
     player: '플레이어', cpu: 'CPU', vs: 'VS',
     cpuHint: 'CPU가 조종합니다', touchHint: '터치 조작',
-    keysHint: '{keys} 이동 · {dodge} 회피', swapHint: ' · {swap} 교체', padHint: ' · 게임패드',
+    keysHint: '{keys} 이동 · {dodge} 회피', swapHint: ' · {swap} 교체', megaHint: ' · {mega} 메가진화', padHint: ' · 게임패드', megaBtn: '메가', megaEvolution: '메가진화!', megaEvolved: '{who}{eun} {mega}(으)로 메가진화했다!', primalReversion: '{who}의 원시회귀! 원시의 모습을 되찾았다!',
     team0: '블루 팀', team1: '핑크 팀',
     m_showdown: '쇼다운', m_trio: '트리오', m_duo: '2대2 쇼다운', ashGreninja: '지우개굴닌자', bondPhenomenon: '{who}{eun} 지우개굴닌자가 되었다!', m_six: '풀 배틀', m_sixduo: '풀 2대2',
     d_showdown: '포켓몬 한 마리씩. 마지막까지 남으면 승리.',
@@ -560,7 +560,7 @@ export const monName = (key, fallback) => (ko() && MON_KO[key]) || fallback;
 export const moveName = (id, fallback) => (ko() && MOVE_KO[id]) || fallback;
 export const typeName = (type) => (ko() && TYPE_KO[type]) || type;
 export const itemName = (it) => (ko() ? it.nameKo : it.name);
-export const itemDesc = (it) => (ko() ? it.descKo : it.desc);
+export const itemDesc = (it) => (ko() ? it.descKo : it.desc).replace('{mon}', it.forSpecies ? monName(it.forSpecies, it.forSpeciesName) : '');
 // Natures / abilities: English names from the data, Korean official names.
 export const natureName = (n) => (ko() && NATURE_KO[n.id]) || n.name;
 export const abilityName = (id, fallback) => (ko() ? ABILITY_DATA[id]?.ko : null) || fallback || id;

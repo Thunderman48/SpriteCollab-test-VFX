@@ -88,6 +88,8 @@ export class Bot {
       switchPressed = g.benchOf(this.slot).some((f) => f.hp > me.hp * 2);
     }
     const len = Math.hypot(x, y);
-    return len ? { x: x / len, y: y / len, dodgePressed, switchPressed } : { x: 0, y: 0, dodgePressed, switchPressed };
+    // Mega Evolve as soon as the fight is on (like turn 1 in the games).
+    const megaPressed = (g.fightTime || 0) > 0.6 && !!g.canMega?.(this.slot);
+    return len ? { x: x / len, y: y / len, dodgePressed, switchPressed, megaPressed } : { x: 0, y: 0, dodgePressed, switchPressed, megaPressed };
   }
 }

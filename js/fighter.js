@@ -16,6 +16,7 @@ export const DODGE_COOLDOWN = 1.2;
 
 /** Pixel-art Water Shuriken for Ash-Greninja (27×27, dark rim, blue body, pale core, hole in the middle). */
 let ASH_STAR = null;
+const MEGA_ICON = typeof Image !== 'undefined' ? new Image() : {};
 function ashShuriken() {
   if (ASH_STAR) return ASH_STAR;
   const N = 27, C = 13, R = 13;
@@ -196,7 +197,7 @@ export class Fighter {
   }
 
   get stunned() {
-    return this.status?.id === 'slp' || this.status?.id === 'frz' || this.rechargeT > 0 || this.stunT > 0;
+    return this.status?.id === 'slp' || this.status?.id === 'frz' || this.rechargeT > 0 || this.stunT > 0 || this.megaT > 0;
   }
 
   /** Leave an afterimage of the current frame (speed moves). */
@@ -452,6 +453,7 @@ export class Fighter {
     }
     this.invuln = Math.max(0, this.invuln - dt);
     this.dodgeCd = Math.max(0, this.dodgeCd - dt * (this.dodgeRate ?? 1));
+    this.megaT = Math.max(0, (this.megaT || 0) - dt); // Mega Evolving
     this.castGap = Math.max(0, this.castGap - dt);
     this.loafT = Math.max(0, (this.loafT || 0) - dt); // Truant
     this.hurtT = Math.max(0, this.hurtT - dt);
@@ -608,6 +610,18 @@ export class Fighter {
     const tintAmt = frozen ? 0.6 : this.protectT > 0 ? 0.35 : tint ? 0.15 + 0.15 * pulse : 0;
     // Ash-Greninja: a huge Water Shuriken spins on its back.
     if (this.ash === true && !this.ko) this.drawAshShuriken(ctx, Math.round(this.x - Math.cos(this.facing) * 3), Math.round(sy - 13), alpha);
+    // The Mega Evolution symbol floats above it for a moment after it Mega Evolves.
+    if (this.megaMark != null && this.game.time - this.megaMark < 1.6 && !this.ko) {
+      const k = this.game.time - this.megaMark;
+      MEGA_ICON.src ||= 'assets/ui/icon-mega.png';
+      if (MEGA_ICON.complete) {
+        ctx.save();
+        ctx.globalAlpha *= Math.min(1, (1.6 - k) / 0.4) * alpha;
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(MEGA_ICON, Math.round(this.x - 8), Math.round(sy - 50 - Math.min(6, k * 12)), 16, 16);
+        ctx.restore();
+      }
+    }
     // Illusion: the disguise copies whatever animation the real sprite is playing.
     let spr = this.sprite;
     if (this.illusion) {
