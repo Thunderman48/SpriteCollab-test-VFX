@@ -415,7 +415,8 @@
       "hit": {
         "fx": "Lick.None",
         "fps": 14,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#f078a8"
       },
       "hit2": {
         "fx": "Hit_Neutral.None",
