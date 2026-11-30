@@ -4050,6 +4050,37 @@
         "fx": "Flash_Cannon_Release.None",
         "fps": 24,
         "scale": 1.4
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(10,20,50,0.5)",
+          "time": 1.4,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Light_Ball_Blue.None",
+              "fps": 24,
+              "scale": 1.4,
+              "frames": 6
+            },
+            "oy": -20
+          },
+          {
+            "t": 0.05,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Flash_Cannon_Sparkle.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "n": 6,
+            "r": 40
+          }
+        ]
       }
     },
     "iceshard": {
@@ -4621,6 +4652,42 @@
         "fx": "Mega_Background_Light_Blue.None",
         "fps": 20,
         "scale": 0.7
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(0,15,40,0.55)",
+          "time": 1.2,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.3,
+            "color": "rgba(200,230,255,0.5)",
+            "time": 0.2
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Swords_Dance.None",
+              "fps": 20,
+              "scale": 1.6
+            },
+            "follow": true
+          },
+          {
+            "t": 0.05,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_Light_Blue.None",
+              "fps": 20,
+              "scale": 0.9
+            },
+            "oy": -20
+          }
+        ]
       }
     },
     "sunsteelstrike": {
@@ -4662,6 +4729,54 @@
       "extra": {
         "desc": "Gathers sunlight, then crashes in like a meteor. Ignores the target's ability.",
         "descKo": "햇빛을 모아 유성처럼 돌진한다. 상대의 특성을 무시한다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(50,25,0,0.55)",
+          "time": 1.6,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.5,
+            "color": "rgba(255,230,150,0.55)",
+            "time": 0.25
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_Yellow.None",
+              "fps": 20,
+              "scale": 1.1
+            },
+            "oy": -14
+          },
+          {
+            "t": 0.05,
+            "at": "self",
+            "fx": {
+              "fx": "Drought_Orb.None",
+              "fps": 20,
+              "scale": 1.8
+            },
+            "follow": true,
+            "layer": "under"
+          },
+          {
+            "t": 0.1,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Flash_Cannon_Sparkle.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "n": 6,
+            "r": 44
+          }
+        ]
       }
     },
     "collisioncourse": {
@@ -5329,6 +5444,38 @@
         "fx": "Puff_White.None",
         "fps": 20,
         "scale": 2
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,10,30,0.4)",
+          "time": 1.2,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Puff_Pink.None",
+              "fps": 20,
+              "scale": 1.0,
+              "alpha": 0.55
+            },
+            "n": 6,
+            "r": 36
+          },
+          {
+            "t": 0.05,
+            "at": "self",
+            "fx": {
+              "fx": "Light_Ball_Pink.None",
+              "fps": 24,
+              "scale": 1.2,
+              "frames": 6
+            },
+            "oy": -20
+          }
+        ]
       }
     },
     "powergem": {
@@ -5663,8 +5810,8 @@
       "charge": {
         "fx": "Moonlight_Moon.None",
         "fps": 12,
-        "scale": 1.4,
-        "time": 0.55,
+        "scale": 2.0,
+        "time": 0.6,
         "at": "front",
         "loop": true
       },
@@ -5690,6 +5837,54 @@
       "extra": {
         "desc": "A beam of moonlight. Ignores the target's ability.",
         "descKo": "달빛 광선. 상대의 특성을 무시한다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(10,0,40,0.65)",
+          "time": 1.8,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.6,
+            "color": "rgba(190,160,255,0.45)",
+            "time": 0.25
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Lunar_Dance_Moon.None",
+              "fps": 20,
+              "scale": 1.6
+            },
+            "oy": -40
+          },
+          {
+            "t": 0.05,
+            "at": "field",
+            "fx": {
+              "fx": "Moonlight_Sparkles_2.None",
+              "fps": 20,
+              "scale": 1.4
+            },
+            "n": 6,
+            "every": 0.07
+          },
+          {
+            "t": 0.7,
+            "at": "target",
+            "fx": {
+              "fx": "Dark_Pulse_Ranger.None",
+              "fps": 20,
+              "scale": 1.6,
+              "tint": "#a080ff"
+            },
+            "layer": "under"
+          }
+        ]
       }
     },
     "oblivionwing": {
@@ -6480,6 +6675,37 @@
       "extra": {
         "desc": "Ghosts circle the user, then fly at every foe.",
         "descKo": "유령들이 주위를 돌다가 모든 상대에게 날아간다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(15,0,35,0.65)",
+          "time": 1.8,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Dark_Pulse_Ranger.None",
+              "fps": 18,
+              "scale": 2.0,
+              "tint": "#8060f0"
+            },
+            "layer": "under"
+          },
+          {
+            "t": 0.1,
+            "at": "field",
+            "fx": {
+              "fx": "Grudge_Lights.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "n": 6,
+            "every": 0.07
+          }
+        ]
       }
     },
     "sleeppowder": {
@@ -6702,10 +6928,64 @@
         "scale": 1.3
       },
       "shake": 8,
-      "tint": "rgba(255,80,120,0.2)",
       "extra": {
         "desc": "A huge beam from its core that sweeps across the arena.",
         "descKo": "몸의 핵에서 거대한 광선을 뿜어 경기장을 쓸어 버린다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,0,20,0.65)",
+          "time": 2.0,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.9,
+            "color": "rgba(255,90,130,0.45)",
+            "time": 0.3
+          }
+        ],
+        "shake": [
+          {
+            "t": 0.9,
+            "amt": 10,
+            "time": 0.8
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Dark_Pulse_Ranger.None",
+              "fps": 16,
+              "scale": 2.4,
+              "tint": "#f04870"
+            },
+            "layer": "under"
+          },
+          {
+            "t": 0.1,
+            "at": "self",
+            "fx": {
+              "fx": "Dragon_Pulse_Charge.None",
+              "fps": 24,
+              "scale": 2.0
+            },
+            "follow": true
+          },
+          {
+            "t": 0.2,
+            "at": "field",
+            "fx": {
+              "fx": "Dragon_Pulse_Particle_Red.Dir2",
+              "fps": 16,
+              "scale": 1.4
+            },
+            "n": 6,
+            "every": 0.08
+          }
+        ]
       }
     },
     "steameruption": {
@@ -6746,6 +7026,40 @@
       "extra": {
         "desc": "Three blasts of scalding steam in a row. 30% burn.",
         "descKo": "뜨거운 증기를 3번 연속으로 뿜는다. 30% 화상."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,30,30,0.45)",
+          "time": 1.6,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Smoke_White.None",
+              "fps": 20,
+              "scale": 1.0,
+              "alpha": 0.7
+            },
+            "n": 6,
+            "r": 40,
+            "every": 0.05
+          },
+          {
+            "t": 0.6,
+            "at": "target",
+            "fx": {
+              "fx": "Lava_Plume_Smoke.None",
+              "fps": 18,
+              "scale": 1.6,
+              "alpha": 0.5,
+              "tint": "#e0e0e8"
+            },
+            "layer": "under"
+          }
+        ]
       }
     },
     "technoblast": {
@@ -7221,11 +7535,56 @@
         "scale": 1.4,
         "alpha": 0.6
       },
-      "tint": "rgba(255,245,170,0.3)",
       "shake": 7,
       "extra": {
         "desc": "A pillar of light bursts up under the target. Uses whichever of Attack or Sp. Atk is higher; ignores its ability.",
         "descKo": "상대 밑에서 빛의 기둥이 솟는다. 공격과 특수공격 중 높은 쪽으로 공격하고, 상대의 특성을 무시한다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,25,0,0.6)",
+          "time": 1.6,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.6,
+            "color": "rgba(255,250,200,0.6)",
+            "time": 0.3
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_White.None",
+              "fps": 20,
+              "scale": 1.2,
+              "tint": "#fff0a0"
+            }
+          },
+          {
+            "t": 0.1,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Flash_Cannon_Sparkle.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "n": 8,
+            "r": 50
+          },
+          {
+            "t": 0.6,
+            "at": "target",
+            "fx": {
+              "fx": "Rock_Climb_Hit.None",
+              "fps": 20,
+              "scale": 1.6
+            }
+          }
+        ]
       }
     },
     "hyperspacehole": {
@@ -7307,6 +7666,38 @@
       "extra": {
         "desc": "Traps the target in a cage of electricity for 4 s: it keeps taking damage and is slowed inside.",
         "descKo": "4초 동안 전기 감옥에 가둔다: 안에 있으면 계속 데미지를 받고 느려진다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,25,0,0.5)",
+          "time": 1.6,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.3,
+            "at": "ring",
+            "fx": {
+              "fx": "Thorn_Gold.Dir2",
+              "fps": 12,
+              "scale": 2.0
+            },
+            "n": 8,
+            "r": 44
+          },
+          {
+            "t": 0.4,
+            "at": "ring",
+            "fx": {
+              "fx": "Spark.None",
+              "fps": 20,
+              "scale": 1.4
+            },
+            "n": 8,
+            "r": 44,
+            "every": 0.03
+          }
+        ]
       }
     },
     "firespin": {
@@ -7386,11 +7777,42 @@
         "scale": 1.6
       },
       "damageFactor": 0.4,
-      "tint": "rgba(200,220,255,0.25)",
       "shake": 5,
       "extra": {
         "desc": "A storm of lightning strikes all around the target. 20% paralysis.",
         "descKo": "상대 주위에 번개 폭풍이 몰아친다. 20% 마비."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(20,20,40,0.6)",
+          "time": 1.6,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.5,
+            "color": "rgba(255,255,200,0.5)",
+            "time": 0.15
+          },
+          {
+            "t": 0.8,
+            "color": "rgba(255,255,200,0.4)",
+            "time": 0.15
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.2,
+            "at": "field",
+            "fx": {
+              "fx": "Spark.None",
+              "fps": 20,
+              "scale": 1.8
+            },
+            "n": 6,
+            "every": 0.07
+          }
+        ]
       }
     },
     "spikes": {
@@ -7574,6 +7996,50 @@
       "extra": {
         "desc": "Blinks around the target, landing electric punches from every side.",
         "descKo": "상대 주위를 순간이동하며 사방에서 전기 주먹을 날린다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,25,0,0.5)",
+          "time": 1.4,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Charge_Up.None",
+              "fps": 20,
+              "scale": 1.6,
+              "tint": "#f8e040"
+            },
+            "follow": true,
+            "layer": "under"
+          },
+          {
+            "t": 0.1,
+            "at": "ring",
+            "fx": {
+              "fx": "Spark.None",
+              "fps": 20,
+              "scale": 1.6
+            },
+            "n": 6,
+            "r": 36,
+            "every": 0.06
+          },
+          {
+            "t": 0.4,
+            "at": "field",
+            "fx": {
+              "fx": "Charge_Beam_Particle.None",
+              "fps": 16,
+              "scale": 1.8
+            },
+            "n": 5,
+            "every": 0.06
+          }
+        ]
       }
     },
     "ivycudgel": {
@@ -7667,6 +8133,35 @@
         "kbMul": 2,
         "desc": "A short wind-up, then a punch that always lands a critical hit.",
         "descKo": "짧게 힘을 모은 뒤 반드시 급소에 맞는 펀치."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(20,0,10,0.6)",
+          "time": 1.0,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Dark_Pulse_Ranger.None",
+              "fps": 20,
+              "scale": 1.4
+            },
+            "layer": "under"
+          },
+          {
+            "t": 0.4,
+            "at": "target",
+            "fx": {
+              "fx": "Mega_Background_Red.None",
+              "fps": 20,
+              "scale": 0.9,
+              "tint": "#605070"
+            }
+          }
+        ]
       }
     },
     "crabhammer": {
@@ -8359,6 +8854,44 @@
         "fx": "Metal_Claw.None",
         "fps": 20,
         "scale": 1.4
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,0,10,0.5)",
+          "time": 1.2,
+          "fade": 0.25
+        },
+        "shake": [
+          {
+            "t": 0.45,
+            "amt": 10,
+            "time": 0.4
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Protect.None",
+              "fps": 24,
+              "scale": 1.3,
+              "tint": "#f07080",
+              "alpha": 0.6
+            },
+            "follow": true
+          },
+          {
+            "t": 0.05,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_Red.None",
+              "fps": 20,
+              "scale": 0.9
+            },
+            "oy": -16
+          }
+        ]
       }
     },
     "spectralthief": {
@@ -8392,6 +8925,36 @@
       "extra": {
         "desc": "Slips through the target's shadow and steals its stat boosts before striking.",
         "descKo": "상대의 그림자에 숨어들어 능력 상승을 빼앗은 뒤 공격한다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(10,0,10,0.65)",
+          "time": 1.2,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Dark_Pulse_Ranger.None",
+              "fps": 20,
+              "scale": 1.6
+            },
+            "layer": "under"
+          },
+          {
+            "t": 0.3,
+            "at": "target",
+            "fx": {
+              "fx": "Shadow_Force_Smoke_Reverse.None",
+              "fps": 20,
+              "scale": 1.2,
+              "alpha": 0.7
+            },
+            "layer": "under"
+          }
+        ]
       }
     },
     "softboiled": {
@@ -8871,6 +9434,37 @@
       "extra": {
         "desc": "A freezing twister roams after the target, dragging foes in and hitting up to 3 times. 30% Speed −1.",
         "descKo": "얼어붙은 회오리가 상대를 쫓아가며 끌어당겨 최대 3번 공격한다. 30% 스피드 −1."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(80,110,150,0.35)",
+          "time": 1.6,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "field",
+            "fx": {
+              "fx": "Icy_Wind.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "n": 6,
+            "every": 0.07
+          },
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Gust_Blue.None",
+              "fps": 24,
+              "scale": 1.2,
+              "frames": 10
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "sandsearstorm": {
@@ -8910,6 +9504,37 @@
       "extra": {
         "desc": "A scorching sand twister roams after the target, dragging foes in and hitting up to 3 times. 20% burn.",
         "descKo": "뜨거운 모래 회오리가 상대를 쫓아가며 끌어당겨 최대 3번 공격한다. 20% 화상."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(80,50,10,0.45)",
+          "time": 1.6,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "field",
+            "fx": {
+              "fx": "Sand_Tomb_Sand.None",
+              "fps": 20,
+              "scale": 1.4
+            },
+            "n": 6,
+            "every": 0.07
+          },
+          {
+            "t": 0.1,
+            "at": "field",
+            "fx": {
+              "fx": "Ember.None",
+              "fps": 24,
+              "scale": 1.4
+            },
+            "n": 5,
+            "every": 0.08
+          }
+        ]
       }
     },
     "springtidestorm": {
@@ -8949,6 +9574,37 @@
       "extra": {
         "desc": "A twister of love and hate roams after the target, dragging foes in and hitting up to 3 times. 30% Attack −1.",
         "descKo": "사랑과 미움의 회오리가 상대를 쫓아가며 끌어당겨 최대 3번 공격한다. 30% 공격 −1."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(60,20,50,0.45)",
+          "time": 1.6,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "field",
+            "fx": {
+              "fx": "Captivate_Hearts.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "n": 6,
+            "every": 0.07
+          },
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Gust_Purple.None",
+              "fps": 24,
+              "scale": 1.2,
+              "frames": 10
+            },
+            "follow": true
+          }
+        ]
       }
     },
     "psystrike": {
@@ -9435,6 +10091,44 @@
         "pierce": true,
         "desc": "Hurls a giant lance of ice that pierces every foe in line.",
         "descKo": "거대한 얼음 창을 던져 직선상의 모든 상대를 꿰뚫는다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(150,200,255,0.35)",
+          "time": 1.4,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.5,
+            "color": "rgba(220,245,255,0.5)",
+            "time": 0.2
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Icicle_Spear.Dir8",
+              "fps": 16,
+              "scale": 1.4,
+              "dirRows": true
+            },
+            "n": 5,
+            "r": 40,
+            "every": 0.05
+          },
+          {
+            "t": 0.55,
+            "at": "target",
+            "fx": {
+              "fx": "Ice_Pieces.None",
+              "fps": 20,
+              "scale": 2.2
+            }
+          }
+        ]
       }
     },
     "pollenpuff": {
@@ -9544,6 +10238,45 @@
       "extra": {
         "desc": "A huge beam of pink light. Sp. Atk −2.",
         "descKo": "거대한 분홍빛 광선. 특수공격 −2."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,0,30,0.55)",
+          "time": 1.6,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.7,
+            "color": "rgba(255,180,230,0.5)",
+            "time": 0.25
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_White.None",
+              "fps": 20,
+              "scale": 1.0,
+              "tint": "#f8a0d8"
+            },
+            "oy": -8
+          },
+          {
+            "t": 0.05,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Petal_Dance_Flower_Pink.None",
+              "fps": 16,
+              "scale": 1.4
+            },
+            "n": 6,
+            "r": 46,
+            "every": 0.05
+          }
+        ]
       }
     },
     "dragonenergy": {
@@ -9577,6 +10310,43 @@
         "hpPower": true,
         "desc": "A wide beam of dragon energy. Its power falls as the user loses HP.",
         "descKo": "넓은 용의 기운 광선. 자신의 HP가 줄수록 위력이 떨어진다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(40,25,0,0.55)",
+          "time": 1.6,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.6,
+            "color": "rgba(255,220,130,0.5)",
+            "time": 0.25
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Dragon_Dance_Circle.None",
+              "fps": 20,
+              "scale": 1.8,
+              "tint": "#f0b040"
+            },
+            "layer": "under"
+          },
+          {
+            "t": 0.1,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_Yellow.None",
+              "fps": 20,
+              "scale": 1.0
+            },
+            "oy": -16
+          }
+        ]
       }
     },
     "ficklebeam": {
@@ -10139,6 +10909,40 @@
       "extra": {
         "desc": "Crushes the target in its grip: stronger the more HP the target has left.",
         "descKo": "강하게 쥐어 짓누른다: 상대의 HP가 많을수록 강하다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(20,20,20,0.5)",
+          "time": 1.0,
+          "fade": 0.25
+        },
+        "shake": [
+          {
+            "t": 0.3,
+            "amt": 9,
+            "time": 0.4
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_White.None",
+              "fps": 20,
+              "scale": 0.9
+            }
+          },
+          {
+            "t": 0.3,
+            "at": "target",
+            "fx": {
+              "fx": "Rock_Smash.None",
+              "fps": 20,
+              "scale": 1.6
+            }
+          }
+        ]
       }
     },
     "foulplay": {
@@ -20474,12 +21278,11 @@
         "at": "front"
       },
       "beam": {
-        "set": "Beam/Beam_Pink",
+        "set": "Beam/Column_White",
         "length": 380,
         "width": 2.2,
         "time": 0.8,
-        "frameDriven": true,
-        "tint": "#f0f0ff"
+        "frameDriven": true
       },
       "hit": {
         "fx": "Hit_Super_Effective.None",
@@ -20493,11 +21296,105 @@
         "fps": 20,
         "scale": 1.6
       },
-      "tint": "rgba(255,220,255,0.25)",
       "shake": 9,
       "extra": {
         "desc": "A prismatic laser. The user must recharge for 1.2 s afterwards.",
         "descKo": "프리즘 레이저. 쓴 뒤 1.2초 동안 움직일 수 없다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(10,10,30,0.65)",
+          "time": 2.0,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.9,
+            "color": "rgba(255,255,255,0.6)",
+            "time": 0.3
+          }
+        ],
+        "shake": [
+          {
+            "t": 0.9,
+            "amt": 9,
+            "time": 0.5
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Flash_Cannon_Sparkle_Gather.None",
+              "fps": 30,
+              "scale": 1.8
+            }
+          },
+          {
+            "t": 0.1,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Light_Ball_Pink.None",
+              "fps": 24,
+              "scale": 0.7,
+              "frames": 6
+            },
+            "n": 2,
+            "r": 40
+          },
+          {
+            "t": 0.15,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Light_Ball_Blue.None",
+              "fps": 24,
+              "scale": 0.7,
+              "frames": 6
+            },
+            "n": 2,
+            "r": 40,
+            "ox": 10
+          },
+          {
+            "t": 0.2,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Light_Ball_Yellow.None",
+              "fps": 24,
+              "scale": 0.7,
+              "frames": 6
+            },
+            "n": 2,
+            "r": 40,
+            "oy": 10
+          },
+          {
+            "t": 0.25,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Light_Ball_Green.None",
+              "fps": 24,
+              "scale": 0.7,
+              "frames": 6
+            },
+            "n": 2,
+            "r": 40,
+            "ox": -10
+          },
+          {
+            "t": 1.0,
+            "at": "line",
+            "fx": {
+              "fx": "Aurora_Beam_Custom.Dir8",
+              "fps": 16,
+              "scale": 1.6,
+              "dirRows": false
+            },
+            "n": 5,
+            "every": 0.04
+          }
+        ]
       }
     },
     "lunarblessing": {
@@ -21757,11 +22654,66 @@
         "fps": 16,
         "scale": 2.0
       },
-      "tint": "rgba(200,0,60,0.3)",
       "shake": 10,
       "extra": {
         "desc": "Eternatus's full power. The user must recharge for 1.2 s afterwards.",
         "descKo": "무한다이노의 진짜 힘. 쓴 뒤 1.2초 동안 움직일 수 없다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(25,0,35,0.75)",
+          "time": 2.4,
+          "fade": 0.4
+        },
+        "flash": [
+          {
+            "t": 1.1,
+            "color": "rgba(255,90,160,0.55)",
+            "time": 0.35
+          }
+        ],
+        "shake": [
+          {
+            "t": 1.1,
+            "amt": 12,
+            "time": 0.9
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Dark_Pulse_Ranger.None",
+              "fps": 14,
+              "scale": 3.0,
+              "tint": "#c040a0"
+            },
+            "layer": "under"
+          },
+          {
+            "t": 0.1,
+            "at": "self",
+            "fx": {
+              "fx": "Mega_Background_Red.None",
+              "fps": 20,
+              "scale": 1.2,
+              "tint": "#d050b0"
+            },
+            "oy": -16
+          },
+          {
+            "t": 0.3,
+            "at": "field",
+            "fx": {
+              "fx": "Dragon_Pulse_Particle_Red.Dir2",
+              "fps": 16,
+              "scale": 1.6
+            },
+            "n": 8,
+            "every": 0.08
+          }
+        ]
       }
     },
     "coreenforcer": {
@@ -22442,11 +23394,40 @@
         "fps": 16,
         "scale": 1.6
       },
-      "tint": "rgba(200,180,255,0.2)",
       "shake": 4,
       "extra": {
         "desc": "A freezing psychic glare. 10% freeze.",
         "descKo": "얼어붙는 염동의 눈빛. 10% 얼음."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,10,60,0.5)",
+          "time": 1.4,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Miracle_Eye_Eye.None",
+              "fps": 16,
+              "scale": 1.2,
+              "tint": "#c0a0ff",
+              "alpha": 0.8
+            },
+            "oy": -36
+          },
+          {
+            "t": 0.6,
+            "at": "target",
+            "fx": {
+              "fx": "Ice_Pieces.None",
+              "fps": 20,
+              "scale": 2.0
+            }
+          }
+        ]
       }
     },
     "thunderouskick": {
@@ -22481,6 +23462,43 @@
         "fx": "Spark.None",
         "fps": 20,
         "scale": 1.4
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,20,0,0.5)",
+          "time": 1.2,
+          "fade": 0.25
+        },
+        "flash": [
+          {
+            "t": 0.55,
+            "color": "rgba(255,240,150,0.5)",
+            "time": 0.2
+          }
+        ],
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Charge_Up.None",
+              "fps": 20,
+              "scale": 1.6,
+              "tint": "#f8b040"
+            },
+            "layer": "under"
+          },
+          {
+            "t": 0.55,
+            "at": "target",
+            "fx": {
+              "fx": "Wave_Circle_Yellow.Dir5",
+              "fps": 18,
+              "scale": 2.4
+            },
+            "layer": "under"
+          }
+        ]
       }
     },
     "fierywrath": {
@@ -22515,11 +23533,42 @@
         "fps": 20,
         "scale": 1.3
       },
-      "tint": "rgba(80,0,40,0.3)",
       "shake": 6,
       "extra": {
         "desc": "A wave of dark fury all around. 20% flinch.",
         "descKo": "주위로 악의 분노를 퍼뜨린다. 20% 풀죽음."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(30,0,20,0.65)",
+          "time": 1.4,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Dark_Pulse_Ranger.None",
+              "fps": 18,
+              "scale": 2.2,
+              "tint": "#c03050"
+            },
+            "layer": "under"
+          },
+          {
+            "t": 0.1,
+            "at": "ringSelf",
+            "fx": {
+              "fx": "Will_O_Wisp.None",
+              "fps": 20,
+              "scale": 1.0,
+              "tint": "#d04070"
+            },
+            "n": 6,
+            "r": 50
+          }
+        ]
       }
     },
     "infernalparade": {
@@ -22999,6 +24048,37 @@
       "extra": {
         "desc": "Three flowing water strikes — every one a critical hit.",
         "descKo": "흐르는 물처럼 세 번 친다 — 모두 급소에 맞는다."
+      },
+      "cinema": {
+        "backdrop": {
+          "color": "rgba(0,15,40,0.5)",
+          "time": 1.0,
+          "fade": 0.25
+        },
+        "seq": [
+          {
+            "t": 0.0,
+            "at": "self",
+            "fx": {
+              "fx": "Aqua_Ring.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "follow": true
+          },
+          {
+            "t": 0.2,
+            "at": "ring",
+            "fx": {
+              "fx": "Brine_Splashes.None",
+              "fps": 20,
+              "scale": 1.2
+            },
+            "n": 3,
+            "r": 26,
+            "every": 0.1
+          }
+        ]
       }
     },
     "bloodmoon": {
