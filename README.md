@@ -30,7 +30,9 @@ own window borders, portrait frames, cursor, fonts and type icons, so it looks l
 
 **Skill order:** at the start of a battle skill 1 is ready first, then 2, 3 and 4. After that, whenever your Pokémon stands still, the highest skill that's ready *and useful right now* fires (in range, not immune, a buff not already at +4, a heal only when hurt, Protect only when an attack is coming, no weather that's already up...).
 
-**Battle pace — Normal or Dogfight** (in the mode / rule menu, works with every mode and rule): **Normal** is the base game, HP ×2 of the main series with heals and HP-based effects halved. **Dogfight** doubles that again — HP ×4, every heal and every max-HP-based effect ×¼ — for long, drawn-out fights (CPU battles last about 1.5× as long). Damage and stats are unchanged; skill descriptions list the Normal numbers.
+**Battle pace — Normal or Dogfight** (in the mode / rule menu, works with every mode and rule): **Normal** is the base game, HP ×2 of the main series with heals and HP-based effects halved. **Dogfight** doubles that again — HP ×4, every heal, every max-HP-based effect and every rank-up ×¼ (+1 Attack = ×1.125 instead of ×1.25) — for long, drawn-out fights (CPU battles last about 1.5× as long). Damage and stats are unchanged; skill descriptions list the Normal numbers.
+
+**Ash-Greninja (Battle Bond):** when a Greninja with Battle Bond knocks out a foe, it goes through the anime's *Bond Phenomenon* — a torrent of water swirls up around it, the veil bursts, and it comes out as **Ash-Greninja** with Ash's colours on its portrait and a giant spinning Water Shuriken on its back. As in Sun & Moon it takes Ash-Greninja's base stats (72/145/67/153/71/132; max HP unchanged) and its Water Shuriken becomes 20 power, always 3 hits. Any other Pokémon with Battle Bond gets the Gen 9 effect (Attack, Sp. Atk and Speed +1).
 
 **Signature moves are staged like the anime:** 182 signature moves — every legendary and mythical showpiece plus the best-known starter and regional signatures — have their own cinematic: the arena floor darkens or takes the move's colour while the Pokémon stay lit, the screen flashes at the moment of impact, and extra effects appear on the user, the target, along the line between them, in a ring, in the sky or across the field. Judgment rains golden light, Roar of Time sends a blue shockwave through a darkened field, Spacial Rend tears space around the target, Blood Moon raises a blood-red moon, Eternabeam turns the arena crimson, Core Enforcer traces a "Z" of green beams, Hyperspace Fury opens portals for Hoopa's arms.
 
@@ -95,6 +97,8 @@ own window borders, portrait frames, cursor, fonts and type icons, so it looks l
 | **Showdown** | 1 vs 1 | One Pokémon each. Last one standing wins. |
 | **Trio** | 1 vs 1, parties of 3 | One Pokémon on the field at a time. When it faints the next one is sent out. You can **switch** (6 s cooldown). |
 | **2vs2 Showdown** | 2 vs 2 (4 players) | Blue team (P1 + P3) against Pink team (P2 + P4). Knock out both opponents. |
+| **Full Battle** | 6 vs 6 (1 vs 1 on the field) | Full parties of six, one Pokémon out at a time, like a main-series single battle. You can switch. |
+| **Full 2vs2** | 6 vs 6 (2 vs 2 on the field) | Two partners per team with three Pokémon each — six a side, two on the field, like a multi battle. |
 
 Every slot can be a human or the CPU. Moves auto-target the nearest opponent, and projectiles, beams and area attacks hit any opponent in their path.
 
@@ -132,7 +136,7 @@ Picked under **Rules** in the Mode dropdown, on top of any game mode:
 - Every skill has its own cooldown based on its PP: `cooldown = 45 / PP` seconds (status skills: `150 / PP`), plus a short pause after each attack. High-PP moves fire often (Bullet Punch, 30 PP: every 1.5 s); low-PP moves fire rarely but hit hard (Hyper Beam, 5 PP: every 9 s).
 - **Dodging** gives a short dash with invulnerability. Use it to slip through projectiles, beams and the red warning circles that area attacks show. Dodging during a wind-up cancels it, and the move stays ready.
 - **Auto-attacks never waste a move the target is immune to** (e.g. Earth Power vs Rayquaza, or a Water move into Water Absorb); the HUD greys such moves out.
-- **Sudden death:** after a while (90 s in Showdown, 100 s in 2vs2, 200 s in Trio) all damage is doubled and keeps rising by +50% every 30 s, and healing shrinks by the same factor (×2 damage = ½ healing, ×3 = ⅓), so no match can stall forever.
+- **Sudden death:** after a while (90 s in Showdown, 100 s in 2vs2, 200 s in Trio, 320 s in Full 2vs2, 420 s in Full Battle) all damage is doubled and keeps rising by +50% every 30 s, and healing shrinks by the same factor (×2 damage = ½ healing, ×3 = ⅓), so no match can stall forever.
 
 URL shortcuts for testing: `?mode=trio&cpu=all&autostart` starts an all-CPU Trio battle; `?p1=rayquaza&p2=mewtwo&cpu=all` starts a CPU 1v1.
 
