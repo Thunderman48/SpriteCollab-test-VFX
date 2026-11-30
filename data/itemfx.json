@@ -96,8 +96,8 @@
         "dmgMul": 1.3,
         "lifeOrb": 0.03
       },
-      "desc": "Moves deal 30% more damage, but each attack costs 3% of max HP.",
-      "descKo": "기술의 위력이 30% 오르지만 공격할 때마다 최대 HP의 3%를 잃는다."
+      "desc": "Moves deal 30% more damage, but each attack costs 1.5% of max HP.",
+      "descKo": "기술의 위력이 30% 오르지만 공격할 때마다 최대 HP의 1.5%를 잃는다."
     },
     {
       "id": "held_expert_belt",

@@ -3805,8 +3805,8 @@
         "scale": 1.6
       },
       "extra": {
-        "desc": "Jumps up and kicks down onto the mark. If it misses, the user crashes (−50% HP).",
-        "descKo": "높이 뛰어 표시된 곳을 찬다. 빗나가면 땅에 부딪쳐 HP 50%를 잃는다."
+        "desc": "Jumps up and kicks down onto the mark. If it misses, the user crashes (−25% HP).",
+        "descKo": "높이 뛰어 표시된 곳을 찬다. 빗나가면 땅에 부딪쳐 HP 25%를 잃는다."
       }
     },
     "darkestlariat": {
@@ -6815,8 +6815,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "Drums its belly: loses half its HP to max out Attack (+6).",
-        "descKo": "배를 두드려 HP 절반을 깎고 공격을 최대(+6)로 올린다."
+        "desc": "Drums its belly: loses a quarter of its HP to max out Attack (+6).",
+        "descKo": "배를 두드려 HP 1/4을 깎고 공격을 최대(+6)로 올린다."
       },
       "under": {
         "fx": "Circle_Uproar_Red_Out.None",
@@ -6923,8 +6923,8 @@
         "tint": "#78c848"
       },
       "extra": {
-        "desc": "Blocks every attack for 0.8 s; foes that touch it lose 1/8 of their HP.",
-        "descKo": "0.8초 동안 모든 공격을 막는다. 접촉한 상대는 HP 1/8을 잃는다."
+        "desc": "Blocks every attack for 0.8 s; foes that touch it lose 1/16 of their HP.",
+        "descKo": "0.8초 동안 모든 공격을 막는다. 접촉한 상대는 HP 1/16을 잃는다."
       },
       "under": {
         "fx": "Needle_Arm_Hit.None",
@@ -8081,8 +8081,8 @@
       },
       "shake": 12,
       "extra": {
-        "desc": "Its head explodes over a huge area. Costs half of the user's max HP.",
-        "descKo": "머리를 폭발시켜 넓은 범위를 공격한다. 자신의 최대 HP 절반을 잃는다."
+        "desc": "Its head explodes over a huge area. Costs a quarter of the user's max HP.",
+        "descKo": "머리를 폭발시켜 넓은 범위를 공격한다. 자신의 최대 HP 1/4을 잃는다."
       },
       "cinema": {
         "backdrop": {
@@ -8605,8 +8605,8 @@
         "scale": 0.8
       },
       "extra": {
-        "desc": "Scatters spikes around the foe for 30 s. A grounded foe that steps on one loses 5% HP. Rapid Spin clears them.",
-        "descKo": "30초 동안 상대 주변에 압정을 뿌린다. 밟은 땅의 포켓몬은 HP 5%를 잃는다. 고속스핀으로 치울 수 있다."
+        "desc": "Scatters spikes around the foe for 30 s. A grounded foe that steps on one loses 2.5% HP. Rapid Spin clears them.",
+        "descKo": "30초 동안 상대 주변에 압정을 뿌린다. 밟은 땅의 포켓몬은 HP 2.5%를 잃는다. 고속스핀으로 치울 수 있다."
       }
     },
     "toxicspikes": {
@@ -12683,8 +12683,8 @@
       "ghostTint": "#f8f070",
       "shake": 7,
       "extra": {
-        "desc": "Leaps up charged with electricity and slams down. If it misses it crashes and loses half its HP.",
-        "descKo": "전기를 두르고 뛰어올라 내리찍는다. 빗나가면 HP 절반을 잃는다."
+        "desc": "Leaps up charged with electricity and slams down. If it misses it crashes and loses a quarter of its HP.",
+        "descKo": "전기를 두르고 뛰어올라 내리찍는다. 빗나가면 HP 1/4을 잃는다."
       },
       "hit2": {
         "fx": "Spark.None",
@@ -12773,8 +12773,8 @@
       "shake": 3,
       "ghostTint": "#e0e0e0",
       "extra": {
-        "desc": "Used only when a Pokémon has no way to deal damage: a desperate charge that hurts the user too (2.5% HP).",
-        "descKo": "데미지를 줄 방법이 없을 때만 쓰는 필사적인 돌진. 자신도 HP 2.5%를 잃는다."
+        "desc": "Used only when a Pokémon has no way to deal damage: a desperate charge that hurts the user too (1.25% HP).",
+        "descKo": "데미지를 줄 방법이 없을 때만 쓰는 필사적인 돌진. 자신도 HP 1.25%를 잃는다."
       },
       "hit2": {
         "fx": "Hit_Neutral.None",
@@ -12853,8 +12853,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "Pays 25% HP to make a decoy that takes hits for it until it breaks (sound moves go around it).",
-        "descKo": "HP 25%를 써서 공격을 대신 받는 분신을 만든다 (소리 기술은 통과한다)."
+        "desc": "Pays 12.5% HP to make a decoy that takes hits for it until it breaks (sound moves go around it).",
+        "descKo": "HP 12.5%를 써서 공격을 대신 받는 분신을 만든다 (소리 기술은 통과한다)."
       },
       "under": {
         "fx": "Puff_White.None",
@@ -12878,8 +12878,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "Non-Ghost: Speed −1, Attack and Defense +1. Ghost: pays 25% HP to curse the foe (it loses HP for 10 s).",
-        "descKo": "고스트 타입이 아니면 스피드 −1, 공격·방어 +1. 고스트 타입은 HP 25%를 써서 상대를 저주한다 (10초 동안 HP가 깎인다)."
+        "desc": "Non-Ghost: Speed −1, Attack and Defense +1. Ghost: pays 12.5% HP to curse the foe (it loses HP for 10 s).",
+        "descKo": "고스트 타입이 아니면 스피드 −1, 공격·방어 +1. 고스트 타입은 HP 12.5%를 써서 상대를 저주한다 (10초 동안 HP가 깎인다)."
       }
     },
     "wish": {
@@ -13763,8 +13763,8 @@
       },
       "shake": 5,
       "extra": {
-        "desc": "A ruinous curse: takes 1/8 of the target's current HP, whatever its stats.",
-        "descKo": "재앙의 힘: 상대의 능력과 상관없이 현재 HP의 1/8을 빼앗는다."
+        "desc": "A ruinous curse: takes 1/4 of the target's current HP, whatever its stats.",
+        "descKo": "재앙의 힘: 상대의 능력과 상관없이 현재 HP의 1/4을 빼앗는다."
       },
       "cinema": {
         "backdrop": {
@@ -14072,8 +14072,8 @@
       },
       "shake": 7,
       "extra": {
-        "desc": "Leaps up and brings its heel down. 30% confusion. If it misses it crashes and loses half its HP.",
-        "descKo": "뛰어올라 발뒤꿈치를 내리찍는다. 30% 혼란. 빗나가면 HP 절반을 잃는다."
+        "desc": "Leaps up and brings its heel down. 30% confusion. If it misses it crashes and loses a quarter of its HP.",
+        "descKo": "뛰어올라 발뒤꿈치를 내리찍는다. 30% 혼란. 빗나가면 HP 1/4을 잃는다."
       }
     },
     "circlethrow": {
@@ -15104,8 +15104,8 @@
       },
       "shake": 7,
       "extra": {
-        "desc": "A huge beam of concentrated chlorophyll. The user loses half its max HP.",
-        "descKo": "응축한 엽록소로 거대한 광선. 자신의 최대 HP 절반을 잃는다."
+        "desc": "A huge beam of concentrated chlorophyll. The user loses a quarter its max HP.",
+        "descKo": "응축한 엽록소로 거대한 광선. 자신의 최대 HP 1/4을 잃는다."
       },
       "cinema": {
         "backdrop": {
@@ -15738,8 +15738,8 @@
         "scale": 1.0
       },
       "extra": {
-        "desc": "Sharp fangs: takes 1/8 of the target's current HP, whatever its stats.",
-        "descKo": "날카로운 앞니: 상대의 능력과 상관없이 현재 HP의 1/8을 빼앗는다."
+        "desc": "Sharp fangs: takes 1/4 of the target's current HP, whatever its stats.",
+        "descKo": "날카로운 앞니: 상대의 능력과 상관없이 현재 HP의 1/4을 빼앗는다."
       }
     },
     "dreameater": {
@@ -16414,8 +16414,8 @@
         "alpha": 0.8
       },
       "extra": {
-        "desc": "Sheds its own body: loses half its HP for Attack, Sp. Atk and Speed +2.",
-        "descKo": "자신의 몸을 깎아 HP 절반을 쓰고 공격·특수공격·스피드 +2."
+        "desc": "Sheds its own body: loses a quarter of its HP for Attack, Sp. Atk and Speed +2.",
+        "descKo": "자신의 몸을 깎아 HP 1/4을 쓰고 공격·특수공격·스피드 +2."
       },
       "under": {
         "fx": "Puff_Red.None",
@@ -16505,8 +16505,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "In Trio: pays half its HP to leave a substitute, then switches out — the teammate coming in hides behind it.",
-        "descKo": "트리오: HP 절반을 써서 분신을 남기고 교체된다. 다음 포켓몬이 그 분신 뒤에 숨는다."
+        "desc": "In Trio: pays a quarter of its HP to leave a substitute, then switches out — the teammate coming in hides behind it.",
+        "descKo": "트리오: HP 1/4을 써서 분신을 남기고 교체된다. 다음 포켓몬이 그 분신 뒤에 숨는다."
       },
       "under": {
         "fx": "Stat_Green_Ring.None",
@@ -18896,8 +18896,8 @@
         "scale": 2.6
       },
       "extra": {
-        "desc": "Explosive powder for 4 s: if the target uses a Fire move, it blows up in its face (−25% HP) and fails. Grass types are immune.",
-        "descKo": "4초 동안 폭발하는 가루: 상대가 불꽃 기술을 쓰면 터져서 실패하고 HP 25%를 잃는다. 풀 타입에게는 통하지 않는다."
+        "desc": "Explosive powder for 4 s: if the target uses a Fire move, it blows up in its face (−12.5% HP) and fails. Grass types are immune.",
+        "descKo": "4초 동안 폭발하는 가루: 상대가 불꽃 기술을 쓰면 터져서 실패하고 HP 12.5%를 잃는다. 풀 타입에게는 통하지 않는다."
       },
       "hit2": {
         "fx": "Puff_Red.None",
@@ -19423,8 +19423,8 @@
         "scale": 1.3
       },
       "extra": {
-        "desc": "Jumps and kicks down onto the mark. If it misses, the user crashes (−25% HP).",
-        "descKo": "뛰어올라 표시된 곳을 찬다. 빗나가면 땅에 부딪혀 HP 25%를 잃는다."
+        "desc": "Jumps and kicks down onto the mark. If it misses, the user crashes (−12.5% HP).",
+        "descKo": "뛰어올라 표시된 곳을 찬다. 빗나가면 땅에 부딪혀 HP 12.5%를 잃는다."
       }
     },
     "spark": {
@@ -21013,8 +21013,8 @@
       },
       "shake": 8,
       "extra": {
-        "desc": "Fires its whole body as a steel beam: the user loses half its max HP.",
-        "descKo": "온몸을 강철 빔으로 쏜다: 자신의 최대 HP 절반을 잃는다."
+        "desc": "Fires its whole body as a steel beam: the user loses a quarter its max HP.",
+        "descKo": "온몸을 강철 빔으로 쏜다: 자신의 최대 HP 1/4을 잃는다."
       }
     },
     "throatchop": {
@@ -23656,8 +23656,8 @@
         "scale": 2.4
       },
       "extra": {
-        "desc": "Pays 1/3 of its HP: all its stats +1.",
-        "descKo": "HP의 1/3을 깎아 모든 능력 +1."
+        "desc": "Pays 1/6 of its HP: all its stats +1.",
+        "descKo": "HP의 1/6을 깎아 모든 능력 +1."
       },
       "cinema": {
         "backdrop": {
@@ -24406,8 +24406,8 @@
         "scale": 1.3
       },
       "extra": {
-        "desc": "A sleeping target has nightmares: it loses 6% HP every second while asleep.",
-        "descKo": "잠든 상대가 악몽을 꾼다: 자는 동안 매초 HP 6%를 잃는다."
+        "desc": "A sleeping target has nightmares: it loses 3% HP every second while asleep.",
+        "descKo": "잠든 상대가 악몽을 꾼다: 자는 동안 매초 HP 3%를 잃는다."
       },
       "hit2": {
         "fx": "Sleep_Z.None",
@@ -25243,8 +25243,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "Nature's fury: cuts the foes' HP in half.",
-        "descKo": "자연의 분노: 상대의 HP를 절반으로 깎는다."
+        "desc": "Nature's fury: takes a quarter of the foes' HP.",
+        "descKo": "자연의 분노: 상대의 HP를 1/4 깎는다."
       },
       "cinema": {
         "backdrop": {

@@ -2,7 +2,7 @@
 // weather, move side effects (secondary chances, drain, recoil...) and abilities.
 // Data: data/moves.json (original effects from @pkmn/dex), data/movefx.json `extra`
 // (this game's extra properties) and data/abilityfx.json (ability texts).
-import { DB, effectiveness, LEVEL } from './combat.js';
+import { DB, effectiveness, LEVEL, HP_FX } from './combat.js';
 import { MOVEFX } from './moves.js';
 import { Effect, FloatText } from './vfx.js';
 import { t } from './i18n.js';
@@ -274,7 +274,7 @@ function flinch(game, f, source) {
 /** Loses HP outside of attacks (burn, poison, sand...). Magic Guard is immune. */
 function hurt(game, f, frac, color = '#c878f8') {
   if (ab(f, 'magicguard') || !f.alive) return;
-  const dmg = Math.max(1, Math.round(f.maxHp * frac));
+  const dmg = Math.max(1, Math.round(f.maxHp * frac * HP_FX)); // HP-based effects are halved
   f.hp = Math.max(0, f.hp - dmg);
   game.addEffect(new FloatText(String(dmg), f.x + 6, f.y - 18, color));
   if (f.hp <= 0) f.faint();
@@ -760,7 +760,7 @@ export function adjustDamage(game, att, def, dmg) {
     def.disguiseBroken = true;
     ability(game, def);
     game.ui?.log(t('disguiseBusted', { who: game.who(def) }));
-    return Math.floor(def.maxHp / 8);
+    return Math.floor((def.maxHp / 8) * HP_FX);
   }
   return dmg;
 }
@@ -1470,7 +1470,7 @@ export function damageMods(game, att, def, cast) {
     eff: weatherNow(game) === 'strongwinds' && def.types.includes('Flying') && effectiveness(type, ['Flying']) > 1 ? effectiveness(type, def.types) / 2 : m.id === 'flyingpress' ? effectiveness('Fighting', def.types) * effectiveness('Flying', def.types) : defAb(att, def, 'terashell') && def.hp >= def.maxHp && eff > 0 && !typeless ? ((def.shellPop = true), 0.5) : scrappy || typeless ? eff : undefined,
     offFrom: m.id === 'foulplay' ? 'def' : null, // Foul Play uses the target's Attack
     // Seismic Toss: damage equal to the user's level. Ruination: 1/8 of the target's current HP.
-    fixed: m.id === 'sonicboom' ? 20 : m.id === 'psywave' ? Math.round(LEVEL * (0.5 + Math.random())) : m.id === 'naturesmadness' ? Math.max(1, Math.floor(def.hp / 2)) : m.id === 'endeavor' ? Math.max(1, Math.ceil(def.hp - att.hp)) : m.id === 'dragonrage' ? 40 : OHKO.includes(m.id) ? Math.max(1, Math.ceil(def.hp)) : m.id === 'finalgambit' ? Math.max(1, Math.round(att.hp)) : m.id === 'seismictoss' || m.id === 'nightshade' ? LEVEL : m.id === 'ruination' || m.id === 'superfang' ? Math.max(1, Math.floor(def.hp / 8)) : m.id === 'comeuppance' ? Math.max(1, Math.round((att.lastHurtDmg || 0) * 1.5)) : 0,
+    fixed: m.id === 'sonicboom' ? 20 : m.id === 'psywave' ? Math.round(LEVEL * (0.5 + Math.random())) : m.id === 'naturesmadness' ? Math.max(1, Math.floor((def.hp / 2) * HP_FX)) : m.id === 'endeavor' ? Math.max(1, Math.ceil(def.hp - att.hp)) : m.id === 'dragonrage' ? 40 : OHKO.includes(m.id) ? Math.max(1, Math.ceil(def.hp)) : m.id === 'finalgambit' ? Math.max(1, Math.round(att.hp)) : m.id === 'seismictoss' || m.id === 'nightshade' ? LEVEL : m.id === 'ruination' || m.id === 'superfang' ? Math.max(1, Math.floor((def.hp / 2) * HP_FX)) : m.id === 'comeuppance' ? Math.max(1, Math.round((att.lastHurtDmg || 0) * 1.5)) : 0,
     noCrit: defAb(att, def, 'shellarmor') || defAb(att, def, 'battlearmor'),
     critMul: ab(att, 'sniper') ? 2.25 : 1.5,
     noKnock: ab(def, 'stalwart'),
@@ -2081,7 +2081,7 @@ export function onMoveUsed(game, c, id) {
     say(game, terrainEndKey(game.terrain.id));
     game.terrain = null;
   }
-  if (id === 'chloroblast' && !ab(c, 'magicguard')) game.after(0.5, () => game.recoil(c, Math.ceil(c.maxHp / 2)), null);
+  if (id === 'chloroblast' && !ab(c, 'magicguard')) game.after(0.5, () => game.recoil(c, Math.ceil((c.maxHp / 2) * HP_FX)), null);
   if (id === 'mistyexplosion') {
     const d2 = MOVEFX.moves[id];
     game.after((d2.delay || 0.5) + 0.05, () => {
@@ -2129,7 +2129,7 @@ export function onMoveUsed(game, c, id) {
       c.faint();
     }, null);
   }
-  if (id === 'struggle') game.after(0.4, () => game.recoil(c, Math.ceil(c.maxHp * 0.025)), null);
+  if (id === 'struggle') game.after(0.4, () => game.recoil(c, Math.ceil(c.maxHp * 0.025 * HP_FX)), null);
   (c.usedMoves ||= new Set()).add(id);
   if (PLEDGES.includes(id)) {
     // Pledges: a partner's different Pledge just before combines with this one.
@@ -2147,7 +2147,7 @@ export function onMoveUsed(game, c, id) {
     } else game.lastPledge = { id, team: c.team, by: c, at: now };
   }
   if (id === 'memento') game.after(0.6, () => c.alive && (c.hp = 0, c.faint()), null);
-  if (id === 'steelbeam' && !ab(c, 'magicguard')) game.recoil(c, Math.ceil(c.maxHp / 2), 'steelbeam', false);
+  if (id === 'steelbeam' && !ab(c, 'magicguard')) game.recoil(c, Math.ceil((c.maxHp / 2) * HP_FX), 'steelbeam', false);
   if (id === 'round') game.lastRound = { team: c.team, by: c, at: game.fightTime || 0 };
   if (id === 'electroshot' || id === 'meteorbeam') boost(game, c, { spa: 1 }, c);
   const xs = MOVEFX.moves[id]?.extra;
@@ -2160,7 +2160,7 @@ export function onMoveUsed(game, c, id) {
   if (id === 'mindblown' && !ab(c, 'magicguard')) {
     // Mind Blown: costs half its max HP.
     say(game, 'mindBlown', { who: game.who(c) });
-    game.recoil(c, Math.ceil(c.maxHp / 2), 'mindblown', false);
+    game.recoil(c, Math.ceil((c.maxHp / 2) * HP_FX), 'mindblown', false);
   }
   if (id === 'rapidspin') game.clearHazards?.(c);
   if (id === 'icespinner' && game.terrain) {
@@ -2199,8 +2199,8 @@ export function selfMove(game, c, cast) {
     return;
   }
   if (m.id === 'bellydrum') {
-    if (c.hp <= c.maxHp / 2 || stageOf(c, 'atk') >= 6) return float(game, c, t('failed'), '#c8c8c8');
-    const cost = Math.floor(c.maxHp / 2);
+    const cost = Math.floor((c.maxHp / 2) * HP_FX);
+    if (c.hp <= cost || stageOf(c, 'atk') >= 6) return float(game, c, t('failed'), '#c8c8c8');
     c.hp -= cost;
     game.addEffect(new FloatText(String(cost), c.x + 6, c.y - 18, '#f8a858'));
     say(game, 'bellyDrum', { who: game.who(c) });
@@ -2230,7 +2230,7 @@ export function selfMove(game, c, cast) {
     if (c.types.includes('Ghost')) {
       // Ghost Curse: cuts its own HP to lay a curse on the foe.
       if (!foe || foe.cursed) return float(game, c, t('failed'), '#c8c8c8');
-      const cost = Math.floor(c.maxHp / 4);
+      const cost = Math.floor((c.maxHp / 4) * HP_FX);
       c.hp = Math.max(1, c.hp - cost);
       game.addEffect(new FloatText(String(cost), c.x + 6, c.y - 18, '#a058f8'));
       foe.cursed = { by: c, t: 10 };
@@ -2267,8 +2267,8 @@ export function selfMove(game, c, cast) {
     return;
   }
   if (m.id === 'filletaway') {
-    if (c.hp <= c.maxHp / 2) return float(game, c, t('failed'), '#c8c8c8');
-    const cost = Math.floor(c.maxHp / 2);
+    const cost = Math.floor((c.maxHp / 2) * HP_FX);
+    if (c.hp <= cost) return float(game, c, t('failed'), '#c8c8c8');
     c.hp -= cost;
     game.addEffect(new FloatText(String(cost), c.x + 6, c.y - 18, '#f8a858'));
     return boost(game, c, { atk: 2, spa: 2, spe: 2 }, c);
@@ -2288,7 +2288,7 @@ export function selfMove(game, c, cast) {
   }
   if (m.id === 'shedtail') {
     // Pays half its HP to leave a substitute for the teammate coming in (Trio).
-    const cost = Math.floor(c.maxHp / 2);
+    const cost = Math.floor((c.maxHp / 2) * HP_FX);
     if (c.hp <= cost) return float(game, c, t('failed'), '#c8c8c8');
     c.hp -= cost;
     c.passSub = true;
@@ -2394,8 +2394,8 @@ export function selfMove(game, c, cast) {
   }
   if (m.id === 'chillyreception') return setWeather(game, 'snowscape', c);
   if (m.id === 'clangoroussoul') {
-    if (c.hp <= c.maxHp / 3) return float(game, c, t('failed'), '#c8c8c8');
-    const cost = Math.floor(c.maxHp / 3);
+    const cost = Math.floor((c.maxHp / 3) * HP_FX);
+    if (c.hp <= cost) return float(game, c, t('failed'), '#c8c8c8');
     c.hp -= cost;
     game.addEffect(new FloatText(String(cost), c.x + 6, c.y - 18, '#f8a858'));
     return boost(game, c, { atk: 1, def: 1, spa: 1, spd: 1, spe: 1 }, c);
@@ -2576,7 +2576,7 @@ export function selfMove(game, c, cast) {
     return say(game, 'teamCured', { who: game.who(c) });
   }
   if (m.id === 'substitute') {
-    const cost = Math.floor(c.maxHp / 4);
+    const cost = Math.floor((c.maxHp / 4) * HP_FX);
     if (c.hp <= cost || c.sub) return float(game, c, t('failed'), '#c8c8c8');
     c.hp -= cost;
     c.sub = { hp: cost };

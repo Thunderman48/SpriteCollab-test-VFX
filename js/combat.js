@@ -3,6 +3,7 @@
 export const LEVEL = 50;
 export const HP_SCALE = 2; // HP is the main-series value doubled (damage uses the original formula)
 export const HEAL_MUL = 0.5; // every heal restores half as much as in the main series
+export const HP_FX = 0.5; // every max-HP-based effect (chip damage, hazards, HP costs, Super Fang...) is half as strong
 export const DB = { pokedex: {}, moves: {}, typechart: {}, natures: {}, abilities: {} };
 
 /** Nature multiplier for a stat (×1.1 raised, ×0.9 lowered). */

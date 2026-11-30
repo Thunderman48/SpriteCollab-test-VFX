@@ -17,8 +17,8 @@
   },
   "baddreams": {
     "ko": "나이트메어",
-    "desc": "Sleeping foes lose 4% HP per second.",
-    "descKo": "잠든 상대의 HP가 1초마다 4%씩 줄어든다."
+    "desc": "Sleeping foes lose 2% HP per second.",
+    "descKo": "잠든 상대의 HP가 1초마다 2%씩 줄어든다."
   },
   "battlebond": {
     "ko": "유대변화",
@@ -152,8 +152,8 @@
   },
   "roughskin": {
     "ko": "까칠한피부",
-    "desc": "Foes that hit it with contact moves lose 6% of their HP.",
-    "descKo": "접촉 기술로 공격한 상대가 HP를 6% 잃는다."
+    "desc": "Foes that hit it with contact moves lose 3% of their HP.",
+    "descKo": "접촉 기술로 공격한 상대가 HP를 3% 잃는다."
   },
   "runaway": {
     "ko": "도주",
@@ -182,8 +182,8 @@
   },
   "solarpower": {
     "ko": "선파워",
-    "desc": "In sun, Sp. Atk ×1.5 but loses 1% HP per second.",
-    "descKo": "쾌청일 때 특수공격 1.5배, 대신 1초마다 HP 1%를 잃는다."
+    "desc": "In sun, Sp. Atk ×1.5 but loses 0.5% HP per second.",
+    "descKo": "쾌청일 때 특수공격 1.5배, 대신 1초마다 HP 0.5%를 잃는다."
   },
   "speedboost": {
     "ko": "가속",
@@ -302,8 +302,8 @@
   },
   "disguise": {
     "ko": "탈",
-    "desc": "The first hit is blocked by its disguise (it only loses 1/8 HP).",
-    "descKo": "첫 공격은 탈이 막아 준다 (HP 1/8만 잃는다)."
+    "desc": "The first hit is blocked by its disguise (it only loses 1/16 HP).",
+    "descKo": "첫 공격은 탈이 막아 준다 (HP 1/16만 잃는다)."
   },
   "levitate": {
     "ko": "부유",
@@ -742,8 +742,8 @@
   },
   "ironbarbs": {
     "ko": "철가시",
-    "desc": "Contact attackers lose 6% HP.",
-    "descKo": "접촉한 상대는 HP 6%를 잃는다."
+    "desc": "Contact attackers lose 3% HP.",
+    "descKo": "접촉한 상대는 HP 3%를 잃는다."
   },
   "victorystar": {
     "ko": "승리의별",
@@ -1012,8 +1012,8 @@
   },
   "aftermath": {
     "ko": "유폭",
-    "desc": "Knocked out by a contact move: the attacker loses 12% HP.",
-    "descKo": "접촉 기술로 쓰러지면 상대는 HP 12%를 잃는다."
+    "desc": "Knocked out by a contact move: the attacker loses 6% HP.",
+    "descKo": "접촉 기술로 쓰러지면 상대는 HP 6%를 잃는다."
   },
   "forecast": {
     "ko": "기분파",
@@ -1032,8 +1032,8 @@
   },
   "gulpmissile": {
     "ko": "그대로꿀꺽미사일",
-    "desc": "After Surf it holds a catch in its mouth; the next foe to hit it gets it spat at them (12% HP, Defense −1).",
-    "descKo": "파도타기 후 먹이를 물고 있다가, 다음에 공격한 상대에게 뱉는다 (HP 12%, 방어 −1)."
+    "desc": "After Surf it holds a catch in its mouth; the next foe to hit it gets it spat at them (6% HP, Defense −1).",
+    "descKo": "파도타기 후 먹이를 물고 있다가, 다음에 공격한 상대에게 뱉는다 (HP 6%, 방어 −1)."
   },
   "iceface": {
     "ko": "아이스페이스",

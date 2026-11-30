@@ -16,7 +16,7 @@
 // Hazards (behaviour "hazard"): Spikes, Toxic Spikes, Stealth Rock stay on the field until stepped on.
 import { MOVEFX, spawnFx, frontOf, aimOf, distToSegment, Projectile } from './moves.js';
 import { Beam, Telegraph, Effect, FloatText } from './vfx.js';
-import { effectiveness } from './combat.js';
+import { effectiveness, HP_FX } from './combat.js';
 import * as FXE from './effects.js';
 import { t, t as t2 } from './i18n.js';
 import { angleToDir } from './sprite.js';
@@ -644,7 +644,7 @@ class Hazard {
     }
     if (FXE.ab(e, 'magicguard')) return;
     const eff = k === 'stealthrock' ? effectiveness('Rock', e.types) : 1;
-    const dmg = Math.max(1, Math.round(e.maxHp * (this.def.dmg || 0.05) * eff));
+    const dmg = Math.max(1, Math.round(e.maxHp * (this.def.dmg || 0.05) * eff * HP_FX));
     e.hp = Math.max(0, e.hp - dmg);
     e.flash = 0.6;
     g.addEffect(new FloatText(String(dmg), e.x + 6, e.y - 18, eff > 1 ? '#f8f800' : '#f89858', eff > 1));

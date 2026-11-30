@@ -1,6 +1,6 @@
 // Pokémon Clash — boot, game loop, arena rendering, battles (Showdown / Trio / 2vs2), hits.
 import { loadJSON, loadImage, loadFighterArt, loadParticle, loadBeam } from './assets.js';
-import { DB, computeDamage } from './combat.js';
+import { DB, computeDamage, HP_FX } from './combat.js';
 import * as FXE from './effects.js';
 import { defaultBuild, loadTeam, saveTeam } from './builds.js';
 import { Fighter } from './fighter.js';
@@ -139,7 +139,7 @@ class Game {
     const prev = p.members[p.active];
     // Shed Tail: the one coming in hides behind a substitute.
     if (prev?.passSub && prev !== next) {
-      next.sub = { hp: Math.floor(next.maxHp / 4) };
+      next.sub = { hp: Math.floor((next.maxHp / 4) * HP_FX) };
       prev.passSub = false;
     }
     // Baton Pass: the stat changes go to the one coming in.
@@ -287,7 +287,7 @@ class Game {
   onMoveUsed(c, id) {
     const m = c.mods;
     if (m.metronome) c.metroStacks = Math.min(5, (c.metroStacks || 0) + 1);
-    if (m.lifeOrb && DB.moves[id]?.category !== 'Status') this.recoil(c, Math.round(c.maxHp * m.lifeOrb), `its ${c.item.name}`, false);
+    if (m.lifeOrb && DB.moves[id]?.category !== 'Status') this.recoil(c, Math.round(c.maxHp * m.lifeOrb * HP_FX), `its ${c.item.name}`, false);
     if (id) FXE.onMoveUsed(this, c, id);
   }
 
@@ -303,7 +303,7 @@ class Game {
   /** A foe stepped on a hazard trail (Flare Blitz fire, Wild Charge sparks): small damage + status chance. */
   hazardHit(owner, e, h) {
     if (!e.alive || FXE.ab(e, 'magicguard')) return;
-    const dmg = Math.max(1, Math.round(e.maxHp * (h.dmg || 0.01)));
+    const dmg = Math.max(1, Math.round(e.maxHp * (h.dmg || 0.01) * HP_FX));
     e.hp = Math.max(0, e.hp - dmg);
     this.addEffect(new FloatText(String(dmg), e.x + 6, e.y - 18, '#f89858'));
     if (h.status && Math.random() * 100 < (h.chance || 10)) FXE.inflict(this, e, h.status, owner);
@@ -405,7 +405,7 @@ class Game {
   crash(f, frac) {
     if (!f.alive || FXE.ab(f, 'magicguard')) return;
     this.ui.log(t('crashed', { who: this.who(f) }));
-    this.recoil(f, Math.round(f.maxHp * frac), 'crash', false);
+    this.recoil(f, Math.round(f.maxHp * frac * HP_FX), 'crash', false);
   }
 
   /** Self-damage from moves like Flare Blitz (and Life Orb). Magic Guard is immune. */
