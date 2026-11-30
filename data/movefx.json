@@ -9539,10 +9539,10 @@
       "range": 9999,
       "time": 0.5,
       "over": {
-        "fx": "Me_First_Rings.None",
+        "fx": "Materialize.None",
         "fps": 20,
-        "scale": 1.6,
-        "tint": "#f0a0f0"
+        "scale": 1.4,
+        "alpha": 0.85
       },
       "extra": {
         "desc": "Becomes an exact copy of the foe: its look, types, stats (except HP), skills, ability and stat changes.",
@@ -11908,16 +11908,16 @@
       "over": {
         "fx": "Swallow_Balls.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.8
       },
       "extra": {
         "desc": "Stockpiles power (up to 3): Defense and Sp. Def +1 each time. Spit Up and Swallow use it.",
         "descKo": "힘을 비축한다 (최대 3번): 방어·특수방어 +1. 토해내기·꿀꺽이 이것을 쓴다."
       },
       "under": {
-        "fx": "Wave_Circle_Yellow.Dir5",
+        "fx": "Stat_Blue_Ring.None",
         "fps": 16,
-        "scale": 1.8
+        "scale": 2.0
       }
     },
     "swallow": {
@@ -11991,9 +11991,10 @@
         "scale": 1.4
       },
       "under": {
-        "fx": "Copycat_Back.None",
-        "fps": 20,
-        "scale": 1.4
+        "fx": "Wave_Circle_White.Dir5",
+        "fps": 16,
+        "scale": 1.8,
+        "tint": "#f8d070"
       },
       "extra": {
         "desc": "Copies the skill the foe just used and uses it right back.",
@@ -12813,9 +12814,10 @@
       "range": 9999,
       "time": 0.4,
       "over": {
-        "fx": "Swallow_Balls.None",
+        "fx": "Natural_Gift.None",
         "fps": 20,
-        "scale": 1.4
+        "scale": 1.4,
+        "tint": "#f8a060"
       },
       "extra": {
         "desc": "Eats its held berry right away (heals), then Defense +2.",
@@ -19619,22 +19621,29 @@
       "anim": "Shoot",
       "range": 260,
       "projectile": {
-        "fx": "Psycho_Shift_Charge.None",
-        "fps": 24,
-        "scale": 1.0,
+        "fx": "Kinesis_Spoon.None",
+        "fps": 12,
+        "scale": 1.6,
         "loop": true,
         "speed": 300,
         "radius": 13,
-        "life": 1.1
+        "life": 1.1,
+        "spin": 6
       },
       "hit": {
-        "fx": "Psycho_Shift_Hit.None",
-        "fps": 30,
-        "scale": 1.4
+        "fx": "Magnet_Rise_Line.Dir1",
+        "fps": 20,
+        "scale": 1.6,
+        "tint": "#f080d0"
       },
       "extra": {
         "desc": "Lifts the target into the air for 3 s: it can't dodge, but Ground moves miss it.",
         "descKo": "3초 동안 상대를 띄운다: 회피할 수 없지만 땅 기술은 맞지 않는다."
+      },
+      "hit2": {
+        "fx": "Psycho_Shift_Hit.None",
+        "fps": 30,
+        "scale": 1.2
       }
     },
     "magiccoat": {
