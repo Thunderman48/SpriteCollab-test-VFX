@@ -330,7 +330,7 @@ body[data-screen='lobby'] #lobby, body[data-screen='setup'] #setup { display: fl
 .mon-filter { display: flex; gap: calc(3 * var(--u)); margin-top: calc(2 * var(--u)); align-items: stretch; }
 .mon-search { flex: 1; min-width: 0; font: inherit; color: #fff; background: #000; border: var(--u) solid var(--yellow); padding: var(--u) calc(3 * var(--u)); outline: none; }
 .mon-search::placeholder { color: #888; }
-.type-filter { white-space: nowrap; padding: var(--u) calc(3 * var(--u)); }
+
 .mon-grid { display: grid; grid-template-columns: repeat(12, calc(18 * var(--u))); gap: calc(2 * var(--u)); margin-top: calc(2 * var(--u)); }
 /* 200 Pokémon: 13 rows show, the rest scroll inside the list. */
 .mon-grid { max-height: calc(258 * var(--u)); overflow-y: auto; overflow-x: hidden; padding: calc(2 * var(--u)) calc(4 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)); scrollbar-width: thin; scrollbar-color: var(--yellow) #000; }
@@ -426,3 +426,29 @@ html[lang='ko'] .nat-cell, html[lang='ko'] .nat-chart > span { font-size: calc(1
 .hud-mid { display: flex; flex-direction: column; align-items: center; gap: calc(2 * var(--u)); }
 .weather-chip { display: none; padding: 0 calc(3 * var(--u)); background: rgba(0, 0, 0, 0.6); white-space: nowrap; }
 .weather-chip.on { display: block; }
+
+/* ---------- Editor drop-downs (type filter, skill filters) — open downwards like the mode menu ---------- */
+.ed-dd { position: relative; display: inline-flex; }
+.ed-dd .dd-btn { white-space: nowrap; padding: var(--u) calc(3 * var(--u)); background: rgba(255, 255, 255, 0.08); }
+.ed-dd .dd-list { min-width: 0; width: max-content; top: calc(100% + var(--u)); z-index: 30; padding: calc(2 * var(--u)) calc(4 * var(--u)); }
+.ed-dd .dd-list.dd-left { left: 0; right: auto; }
+.ed-dd .dd-list.dd-right { right: 0; left: auto; }
+.ed-dd.open .dd-list { display: block; }
+.ed-dd.open .dd-arrow { transform: rotate(180deg); }
+.ed-dd .menu.cols3 { display: grid; grid-template-columns: repeat(3, auto); column-gap: calc(6 * var(--u)); }
+.ed-dd .menu li { padding: 0 calc(2 * var(--u)) var(--u); }
+.mon-filter .mon-type-dd { display: flex; }
+
+/* Skill picker: filters + confirm, range tags */
+.pick-btns { display: inline-flex; gap: calc(3 * var(--u)); }
+.pick-ok { color: var(--yellow); padding: 0 calc(5 * var(--u)); background: rgba(248, 248, 0, 0.15); }
+.pick-filters { justify-content: flex-start; gap: calc(3 * var(--u)); margin: var(--u) 0; }
+.move-opt { display: flex; align-items: center; gap: calc(2 * var(--u)); }
+.move-opt .mo-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.move-opt .slot-tag { position: static; }
+.no-match { grid-column: 1 / -1; padding: calc(2 * var(--u)); }
+.rtag { font-size: 0.8em; padding: 0 var(--u); border-radius: calc(2 * var(--u)); background: rgba(255, 255, 255, 0.1); white-space: nowrap; }
+.rtag.r-melee { color: #f89058; }
+.rtag.r-mid { color: #f8d848; }
+.rtag.r-ranged { color: #58d0f8; }
+.rtag.r-self { color: #98f898; }

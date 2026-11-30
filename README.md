@@ -15,7 +15,7 @@ own window borders, portrait frames, cursor, fonts and type icons, so it looks l
   Korean uses the official Korean Pokémon, move, type and item names, and the Galmuri pixel font for Hangul.
 - **Team setup:** a versus screen. Pick the battle mode from the **Mode** dropdown (top right). Each player panel shows the Pokémon on a stage,
   a **Player / CPU** switch, a **Random** button and (in Trio) the party of three. Click or tap a Pokémon to open the **editor**:
-  all 1149 Pokémon in one scrolling grid, plus tabs for **Stats**, **Skills**, **Equipment** and **Personality** (see *Customizing a Pokémon* below).
+  all 1149 Pokémon in one scrolling grid (search by name, or pick a type from the drop-down list), plus tabs for **Stats**, **Skills**, **Equipment** and **Personality** (see *Customizing a Pokémon* below).
   Builds and the team are saved in the browser: picking a Pokémon again brings back its last build, and **Reset to default** clears it.
 - Everything works with the mouse, touch, the keyboard (arrows / WASD move the cursor, Enter / Space choose, Esc goes back, Tab changes editor tab) or any gamepad.
 
@@ -24,7 +24,7 @@ own window borders, portrait frames, cursor, fonts and type icons, so it looks l
 | Tab | What you change |
 |---|---|
 | **Stats** | **Stat Points**, like Pokémon Champions: 66 points per Pokémon, at most 32 in one stat, and each point adds +1 to that stat (Lv. 50). Use −/+ (hold to repeat), ←/→ on a row, or tap a row to fill / empty it. Stat names raised by the nature are red, lowered ones blue. |
-| **Skills** | 4 skills **in priority order**: skill 1 is used first, then 2, 3, 4 (▲▼ reorders). Pick a slot to choose from every skill that Pokémon can learn in the main games. The info box shows the original effect and the ★ extra property. |
+| **Skills** | 4 skills **in priority order**: skill 1 is used first, then 2, 3, 4 (▲▼ reorders). Pick a slot to choose from every skill that Pokémon can learn in the main games, narrowed with the **Type / Kind (Physical, Special, Status) / Range** drop-down filters. Tap a skill to see it, then **Confirm** (or tap it again) to put it in the slot. Every skill carries a **range tag** — **Melee** (touching distance), **Mid** (dashes, short bursts and short shots), **Ranged** or **Self** — since the main games have no such thing. The info box shows the original effect and the ★ extra property. |
 | **Equipment** | One held item (38 PMD items). |
 | **Personality** | **Nature** from the 25-nature chart (rows: +10% stat, columns: −10% stat; the diagonal is neutral) and **Ability** from the Pokémon's real abilities (including the hidden one). |
 

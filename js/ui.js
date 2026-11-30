@@ -4,7 +4,7 @@
 import { DB, statsFor, HP_SCALE, effectiveness, PACES, PACE_ORDER, setPace } from './combat.js';
 import { moveEffectText } from './movetext.js';
 import { SpriteAnimator } from './sprite.js';
-import { MOVEFX } from './moves.js';
+import { MOVEFX, rangeClass, RANGE_ORDER } from './moves.js';
 import { DODGE_COOLDOWN } from './fighter.js';
 import { ITEMS, itemSprite } from './items.js';
 import { MODES, MODE_ORDER, RULES, RULE_ORDER, makeMember, partyFor, teamOf, canPick, enforceRules, effectiveBase, randomParty, isMirrorCopy, isLegendary } from './modes.js';
@@ -20,7 +20,7 @@ const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const TYPE_ORDER = ['???', 'Bug', 'Dark', 'Dragon', 'Electric', 'Fairy', 'Fighting', 'Fire', 'Flying', 'Ghost', 'Grass', 'Ground', 'Ice', 'Normal', 'Poison', 'Psychic', 'Rock', 'Steel', 'Water'];
 const TABS = ['Stats', 'Skills', 'Equipment', 'Personality'];
 const OVERLAYS = ['settings', 'credits', 'info', 'editor', 'pause', 'result'];
-export const VERSION = 'v3.14';
+export const VERSION = 'v3.15';
 
 const KEYS = {
   up: ['ArrowUp', 'KeyW'],
@@ -60,6 +60,7 @@ export class UI {
     // Clicking anywhere else closes the mode dropdown.
     document.addEventListener('click', (e) => {
       if (this.ddOpen && !e.target.closest('.mode-dd')) this.toggleDropdown(false);
+      if (this.edDd && !e.target.closest('.ed-dd')) this.closeEdDd(false);
     });
   }
 
@@ -292,6 +293,53 @@ export class UI {
       <div class="plate-build dim">${natureName(DB.natures[m.nature])} · ${abilityName(m.ability, d.abilityNames[m.ability])}</div>`;
   }
 
+  /**
+   * Editor drop-down list (opens downwards like the mode menu): [value, label] options, the current value,
+   * the number of columns and which edge it lines up with.
+   */
+  ddHTML(key, opts, cur, cols = 1, align = 'right') {
+    const curOpt = opts.find(([v]) => v === cur) || opts[0];
+    return `<span class="ed-dd ${this.edDd === key ? 'open' : ''}" data-dd="${key}">
+      <button class="nav dd-btn" type="button" aria-haspopup="listbox">${curOpt[1]} <i class="dd-arrow"></i></button>
+      <div class="win solid dd-list dd-${align}" role="listbox"><ul class="menu cols${cols}">${opts
+        .map(([v, label]) => `<li class="nav ${v === cur ? 'sel' : ''}" data-val="${v}" role="option">${label}</li>`)
+        .join('')}</ul></div></span>`;
+  }
+
+  bindDd(box, onPick) {
+    const dd = $('.ed-dd', box);
+    const key = dd.dataset.dd;
+    $('.dd-btn', dd).addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (this.edDd === key) return this.closeEdDd();
+      if (this.edDd) this.closeEdDd(false);
+      this.edDd = key;
+      dd.classList.add('open');
+      this.game.sfx('tick');
+      this.setFocus($('li.sel', dd) || $('li', dd), false);
+    });
+    $$('li', dd).forEach((li) =>
+      li.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.edDd = null;
+        this.game.sfx('tick');
+        onPick(li.dataset.val);
+        this.setFocus($(`#editor .ed-dd[data-dd="${key}"] .dd-btn`), false);
+      }),
+    );
+  }
+
+  closeEdDd(refocus = true) {
+    const dd = $(`#editor .ed-dd[data-dd="${this.edDd}"]`);
+    this.edDd = null;
+    if (!dd) return;
+    dd.classList.remove('open');
+    if (refocus) {
+      this.game.sfx('tick');
+      this.setFocus($('.dd-btn', dd), false);
+    }
+  }
+
   toggleDropdown(open) {
     this.ddOpen = open;
     $('#setup .mode-dd')?.classList.toggle('open', open);
@@ -309,12 +357,13 @@ export class UI {
   // ---------- Pokémon editor (Stats / Skills / Equipment / Personality) ----------
   openEditor(slot, idx, tab = this.edit?.tab || 'Stats') {
     this.edit = { slot, idx, tab, pick: null };
+    this.edDd = null;
     this.shown[slot] = idx;
     const root = $('#editor');
     root.innerHTML = `<div class="win solid editor">
       <div class="ed-left">
         <div class="cyan ed-label"></div>
-        <div class="mon-filter"><input class="mon-search" type="search" autocomplete="off" spellcheck="false"><button class="nav type-filter" type="button"></button></div>
+        <div class="mon-filter"><input class="mon-search" type="search" autocomplete="off" spellcheck="false"><span class="mon-type-dd"></span></div>
         <div class="mon-grid">${this.roster
           .map((k) => `<button class="nav mon-cell" type="button" data-species="${k}"><img src="${this.arts[k].portraits.Normal}" alt="" loading="lazy"></button>`)
           .join('')}</div>
@@ -340,13 +389,17 @@ export class UI {
     // Search by name (English or Korean) and filter by type: 1000+ Pokémon in one grid.
     this.monFilter ||= { q: '', type: '' };
     const search = $('.mon-search', root);
-    const typeBtn = $('.type-filter', root);
     search.placeholder = t('searchMon');
     search.value = this.monFilter.q;
     const applyFilter = () => {
       const q = this.monFilter.q.trim().toLowerCase();
       const ty = this.monFilter.type;
-      typeBtn.innerHTML = ty ? `${orb(ty)}${typeName(ty)}` : t('allTypes');
+      const box = $('.mon-type-dd', root);
+      box.innerHTML = this.ddHTML('montype', [['', t('allTypes')], ...TYPE_ORDER.filter((x) => x !== '???').map((x) => [x, `${orb(x)}${typeName(x)}`])], ty, 3, 'left');
+      this.bindDd(box, (v) => {
+        this.monFilter.type = v;
+        applyFilter();
+      });
       for (const b of $$('.mon-cell', root)) {
         const k = b.dataset.species;
         const d = DB.pokedex[k];
@@ -361,17 +414,12 @@ export class UI {
     search.addEventListener('input', onSearch);
     search.addEventListener('search', onSearch); // the box's own clear (Esc / ×)
     search.addEventListener('blur', onSearch);
-    typeBtn.addEventListener('click', () => {
-      const list = ['', ...TYPE_ORDER.filter((x) => x !== '???')];
-      this.monFilter.type = list[(list.indexOf(this.monFilter.type) + 1) % list.length];
-      this.game.sfx('tick');
-      applyFilter();
-    });
     applyFilter();
     $$('.tab', root).forEach((b) =>
       b.addEventListener('click', () => {
         this.edit.tab = b.dataset.tab;
         this.edit.pick = null;
+        this.edDd = null;
         this.renderEditor();
       }),
     );
@@ -553,17 +601,19 @@ export class UI {
       const mv = DB.moves[id];
       return `${mv.category === 'Physical' ? t('phys') : mv.category === 'Special' ? t('spec') : t('stat')}${mv.power ? ' ' + mv.power : ''} · ${mv.cooldown}s`;
     };
+    const rtag = (id) => `<span class="rtag r-${rangeClass(id)}">${t('r_' + rangeClass(id))}</span>`;
     if (pick == null) {
       panel.innerHTML = `<div class="dim skill-hint">${t('skillOrder')}</div>
         <ul class="slot-list">${m.moves.map((id, i) => `<li>
           <span class="slot-n yellow">${i + 1}</span>
-          <button class="nav skill-slot" type="button" data-i="${i}" data-move="${id}"><span>${moveLabel(id)}</span><span class="dim">${meta(id)}</span></button>
+          <button class="nav skill-slot" type="button" data-i="${i}" data-move="${id}"><span>${moveLabel(id)}</span><span class="dim">${rtag(id)} ${meta(id)}</span></button>
           <button class="nav ord-btn" type="button" data-i="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''}>▲</button><button class="nav ord-btn" type="button" data-i="${i}" data-d="1" ${i === 3 ? 'disabled' : ''}>▼</button>
         </li>`).join('')}</ul>
         <div class="move-info"></div>`;
       $$('.skill-slot', panel).forEach((b) =>
         b.addEventListener('click', () => {
           this.edit.pick = Number(b.dataset.i);
+          this.edit.pending = m.moves[this.edit.pick];
           this.game.sfx('tick');
           this.renderSkillsTab(panel, m);
           this.setFocus($(`#editor .move-opt[data-move="${m.moves[this.edit.pick]}"]`) || $('#editor .move-opt'), false);
@@ -591,29 +641,61 @@ export class UI {
       const rank = (x) => (x.category === 'Status' ? 2 : types.includes(x.type) ? 0 : 1);
       return rank(A) - rank(B) || A.type.localeCompare(B.type) || B.power - A.power;
     });
-    panel.innerHTML = `<div class="row pick-head"><span><span class="yellow">${t('slotN', { n: pick + 1 })}</span> <span class="dim">·</span> <span class="cyan">${t('learnable', { n: list.length })}</span></span><button class="nav pick-back" type="button">← ${t('back')}</button></div>
-      <div class="move-grid">${list.map((id) => {
+    // Filters (type / kind / range), kept while the editor is open.
+    const f = (this.mvFilter ||= { type: '', cat: '', range: '' });
+    const listTypes = TYPE_ORDER.filter((x) => list.some((id) => DB.moves[id].type === x));
+    if (f.type && f.type !== 'own' && !listTypes.includes(f.type)) f.type = '';
+    const shown = list.filter((id) => {
+      const mv = DB.moves[id];
+      return (!f.type || (f.type === 'own' ? types.includes(mv.type) : mv.type === f.type)) && (!f.cat || mv.category === f.cat) && (!f.range || rangeClass(id) === f.range);
+    });
+    const pending = this.edit.pending ?? m.moves[pick];
+    panel.innerHTML = `<div class="row pick-head"><span><span class="yellow">${t('slotN', { n: pick + 1 })}</span> <span class="dim">·</span> <span class="cyan">${t('learnable', { n: shown.length === list.length ? list.length : `${shown.length}/${list.length}` })}</span></span>
+        <span class="pick-btns"><button class="nav pick-back" type="button">← ${t('back')}</button><button class="nav pick-ok" type="button">${t('confirm')}</button></span></div>
+      <div class="row pick-filters">
+        <span class="f-type"></span><span class="f-cat"></span><span class="f-range"></span>
+      </div>
+      <div class="move-grid">${shown.map((id) => {
         const j = m.moves.indexOf(id);
-        return `<button class="nav move-opt ${j === pick ? 'sel' : ''}" type="button" data-move="${id}">${moveLabel(id)}${j >= 0 ? `<span class="slot-tag">${j + 1}</span>` : ''}</button>`;
-      }).join('')}</div>
+        return `<button class="nav move-opt ${id === pending ? 'sel' : ''}" type="button" data-move="${id}"><span class="mo-name">${moveLabel(id)}</span>${rtag(id)}${j >= 0 ? `<span class="slot-tag">${j + 1}</span>` : ''}</button>`;
+      }).join('') || `<div class="dim no-match">${t('noMatch')}</div>`}</div>
       <div class="move-info"></div>`;
+    const refilter = (k) => (v) => {
+      f[k] = v;
+      this.renderSkillsTab(panel, m);
+    };
+    this.bindDd(Object.assign($('.f-type', panel), { innerHTML: this.ddHTML('mvtype', [['', t('allTypes')], ['own', `${types.map(orb).join('')}${t('ownTypes')}`], ...listTypes.map((x) => [x, `${orb(x)}${typeName(x)}`])], f.type, 3, 'left') }), refilter('type'));
+    this.bindDd(Object.assign($('.f-cat', panel), { innerHTML: this.ddHTML('mvcat', [['', t('allKinds')], ['Physical', t('Physical')], ['Special', t('Special')], ['Status', t('Status')]], f.cat, 1, 'left') }), refilter('cat'));
+    this.bindDd(Object.assign($('.f-range', panel), { innerHTML: this.ddHTML('mvrange', [['', t('allRanges')], ...RANGE_ORDER.map((r) => [r, `<span class="rtag r-${r}">${t('r_' + r)}</span>`])], f.range, 1, 'right') }), refilter('range'));
+    const confirm = () => {
+      const id = this.edit.pending ?? m.moves[pick];
+      const j = m.moves.indexOf(id);
+      if (j >= 0) [m.moves[j], m.moves[pick]] = [m.moves[pick], m.moves[j]]; // already known: swap slots
+      else m.moves[pick] = id;
+      this.changed();
+      this.game.sfx('go');
+      this.closePicker();
+    };
     $('.pick-back', panel).addEventListener('click', () => this.closePicker());
+    $('.pick-ok', panel).addEventListener('click', confirm);
     $$('.move-opt', panel).forEach((b) =>
       b.addEventListener('click', () => {
-        const id = b.dataset.move;
-        const j = m.moves.indexOf(id);
-        if (j >= 0) [m.moves[j], m.moves[pick]] = [m.moves[pick], m.moves[j]]; // already known: swap slots
-        else m.moves[pick] = id;
-        this.changed();
-        this.closePicker();
+        // First tap picks it (and shows its info); tapping it again, or Confirm, puts it in the slot.
+        if (this.edit.pending === b.dataset.move) return confirm();
+        this.edit.pending = b.dataset.move;
+        $$('.move-opt', panel).forEach((o) => o.classList.toggle('sel', o === b));
+        this.renderMoveInfo(b.dataset.move);
+        this.game.sfx('tick');
       }),
     );
-    this.renderMoveInfo(m.moves[pick]);
+    this.renderMoveInfo(pending);
   }
 
   closePicker() {
     const i = this.edit.pick;
     this.edit.pick = null;
+    this.edit.pending = null;
+    this.edDd = null;
     this.renderSkillsTab($('#editor .tab-panel'), this.member());
     this.setFocus($(`#editor .skill-slot[data-i="${i}"]`), false);
   }
@@ -625,7 +707,7 @@ export class UI {
     const fx = MOVEFX.moves[id];
     const extra = fx.extra ? (I18N.lang === 'ko' ? fx.extra.descKo : fx.extra.desc) : '';
     const effect = moveEffectText(mv);
-    box.innerHTML = `<div>${orb(mv.type)}<span class="yellow">${moveName(id, mv.name)}</span> <span class="dim">${typeName(mv.type)} · ${t(mv.category)}${mv.power ? ` · ${t('power')} ${mv.power}` : ''} · ${t('cooldown')} ${mv.cooldown}s · ${t('b_' + fx.behavior)}</span></div>
+    box.innerHTML = `<div>${orb(mv.type)}<span class="yellow">${moveName(id, mv.name)}</span> <span class="dim">${typeName(mv.type)} · ${t(mv.category)}${mv.power ? ` · ${t('power')} ${mv.power}` : ''} · ${t('cooldown')} ${mv.cooldown}s · ${t('b_' + fx.behavior)}</span> <span class="rtag r-${rangeClass(id)}">${t('r_' + rangeClass(id))}</span></div>
       <div>${effect || (extra ? '' : `<span class="dim">${t('e_none')}</span>`)}</div>${extra ? `<div class="extra">★ ${esc(extra)}</div>` : ''}`;
   }
 
@@ -744,7 +826,7 @@ export class UI {
   layers() {
     for (const id of OVERLAYS) {
       const el = $(`#${id}`);
-      if (el.classList.contains('show')) return [el];
+      if (el.classList.contains('show')) return id === 'editor' && this.edDd ? [$('#editor .ed-dd.open .dd-list')] : [el];
     }
     const s = this.game.state;
     if (s === 'lobby') return [$('#lobby')];
@@ -755,7 +837,7 @@ export class UI {
   navItems() {
     return this.layers()
       .flatMap((l) => $$('.nav', l))
-      .filter((el) => el.offsetParent !== null && !el.disabled && (this.ddOpen || !el.closest('.dd-list')));
+      .filter((el) => el.offsetParent !== null && !el.disabled && (this.ddOpen || this.edDd || !el.closest('.dd-list')));
   }
 
   setFocus(el, sound = true) {
@@ -849,6 +931,7 @@ export class UI {
       $('#info').classList.remove('show');
       return this.refocus();
     }
+    if (this.edDd) return this.closeEdDd();
     if ($('#editor').classList.contains('show')) return this.edit?.pick != null ? this.closePicker() : this.closeEditor();
     if (this.ddOpen) return this.toggleDropdown(false);
     if (this.game.state === 'paused') return this.game.togglePause();

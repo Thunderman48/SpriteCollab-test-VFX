@@ -8,6 +8,19 @@ import { PROJ, BEAMS, BURSTS, zone, pull, hazardMove, drawChain, delayedMove } f
 import { inflict } from './effects.js';
 
 export const MOVEFX = { common: {}, moves: {} };
+
+/**
+ * How far a skill reaches (the main games have no such thing, so this is shown as a tag):
+ * 'melee' (touching distance), 'mid' (dashes, short bursts and short shots), 'ranged' (the rest) or 'self'.
+ */
+export function rangeClass(id) {
+  const fx = MOVEFX.moves[id];
+  if (!fx || fx.behavior === 'self') return 'self';
+  if (fx.behavior === 'dash') return 'mid';
+  const r = fx.range || 0;
+  return r <= 130 ? 'melee' : r <= 240 ? 'mid' : 'ranged';
+}
+export const RANGE_ORDER = ['melee', 'mid', 'ranged', 'self'];
 /** Pause after every attack before the next one can start. */
 export const CAST_GAP = 0.5;
 
