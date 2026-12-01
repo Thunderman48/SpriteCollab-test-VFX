@@ -14,6 +14,7 @@
 // Area extras: pillar (Photon Geyser: a column rises from the ground) · zone (Thunder Cage / Fire Spin: stays and
 //   traps) · pull (Hyperspace Hole: drags foes into the portal)
 // Hazards (behaviour "hazard"): Spikes, Toxic Spikes, Stealth Rock stay on the field until stepped on.
+import { addHD, ShurikenShot, Glow, Ring } from './hdfx.js';
 import { MOVEFX, spawnFx, frontOf, aimOf, distToSegment, Projectile } from './moves.js';
 import { Beam, Telegraph, Effect, FloatText } from './vfx.js';
 import { effectiveness, HP_FX } from './combat.js';
@@ -65,6 +66,12 @@ export const PROJ = {
     if (pd.chain && !FXE.ab(c, 'skilllink')) for (n = 1; n < pd.max && Math.random() < pd.chain; n++);
     if (!mh) n = pd.max || 3; // a single move split into shots (Ember, Air Cutter): always the full set
     const hits = { n: 0 };
+    if (cast.move.id === 'watershuriken') {
+      // Water gathers in its hand: a glow and a ripple (Ash-Greninja: a bigger surge of water).
+      const big = c.ash === true;
+      addHD(new Glow(c.x, c.y - 10, big ? 26 : 14, 0.3));
+      addHD(new Ring(c.x, c.y + 4, 6, big ? 40 : 22, 0.4, [120, 210, 255], big ? 2.6 : 1.6));
+    }
     for (let k = 0; k < n; k++) {
       game.after(k * (pd.gap || 0.1), () => {
         if (c.ko) return;
@@ -72,6 +79,8 @@ export const PROJ = {
         const q = frontOf(c, aim);
         const proj = new Projectile(game, c, t, cast, aim + (Math.random() - 0.5) * (pd.spread || 0.12), q.x, q.y);
         proj.onLand = () => hits.n++;
+        // Water Shuriken: a smooth, glowing water star (Ash-Greninja's twice as big) on the high-resolution layer.
+        if (cast.move.id === 'watershuriken') proj.hdShot = addHD(new ShurikenShot(proj, c.ash === true));
         if (pd.factor && !mh) proj.factor = pd.factor; // Air Cutter: one move split into blades; real multi-hits are full hits
         game.addObject(proj);
         game.sfx?.('shoot');

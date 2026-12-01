@@ -4,6 +4,7 @@ import { statsFor, HP_SCALE, HEAL_MUL, DB, effectiveness } from './combat.js';
 import { effectiveBase } from './modes.js';
 import { startCast, cancelCast, MOVEFX } from './moves.js';
 import { Effect, FloatText } from './vfx.js';
+import { drawShuriken } from './hdfx.js';
 import { equip, unequip, baseMods } from './items.js';
 import { t, itemName, abilityName } from './i18n.js';
 import { ab, stageOf, stageMul, tickFighter, beforeCast, wantsMove, weatherNow, loseFocus, trapped, sideOn, trickRoom, terrainNow } from './effects.js';
@@ -14,43 +15,7 @@ const DODGE_SPEED = 400;
 const DODGE_INVULN = 0.3;
 export const DODGE_COOLDOWN = 1.2;
 
-/** Pixel-art Water Shuriken for Ash-Greninja (27×27, dark rim, blue body, pale core, hole in the middle). */
-let ASH_STAR = null;
 const MEGA_ICON = typeof Image !== 'undefined' ? new Image() : {};
-function ashShuriken() {
-  if (ASH_STAR) return ASH_STAR;
-  const N = 27, C = 13, R = 13;
-  const cv = document.createElement('canvas');
-  cv.width = cv.height = N;
-  const g = cv.getContext('2d');
-  const inBlade = (px, py, grow) => {
-    const r = Math.hypot(px, py);
-    if (r > R + grow || r < 2.2 - grow) return false;
-    if (r < 5.5 + grow) return true; // hub
-    const th = Math.atan2(py, px);
-    for (let k = 0; k < 4; k++) {
-      const centre = (k * Math.PI) / 2 + 0.55 * (r / R); // blades sweep back as they reach out
-      const half = 0.62 * (1 - r / (R + 1)) + 0.05 + grow / Math.max(r, 1);
-      let d = th - centre;
-      d = Math.atan2(Math.sin(d), Math.cos(d));
-      if (Math.abs(d) < half) return true;
-    }
-    return false;
-  };
-  for (let yy = 0; yy < N; yy++)
-    for (let xx = 0; xx < N; xx++) {
-      const px = xx - C, py = yy - C;
-      let col = null;
-      if (inBlade(px, py, -1.6)) col = Math.hypot(px, py) < 7 || (px + py) < -4 ? '#c8f0ff' : '#58b8f8';
-      else if (inBlade(px, py, -0.5)) col = '#2f86e0';
-      else if (inBlade(px, py, 0.6)) col = '#183870';
-      if (col) {
-        g.fillStyle = col;
-        g.fillRect(xx, yy, 1, 1);
-      }
-    }
-  return (ASH_STAR = cv);
-}
 
 export class Fighter {
   /**
@@ -573,19 +538,6 @@ export class Fighter {
     return (this._cantHurt ??= this.moves.every((id) => DB.moves[id].category === 'Status' || MOVEFX.moves[id]?.stance));
   }
 
-  /** Ash-Greninja's giant Water Shuriken: four swept blades of water spinning slowly on its back (pixel art, made once). */
-  drawAshShuriken(ctx, x, y, alpha) {
-    const img = ashShuriken();
-    const spin = Math.round((this.game.time * 2.2) / (Math.PI / 16)) * (Math.PI / 16); // stepped, like sprite frames
-    ctx.save();
-    ctx.globalAlpha *= 0.92 * alpha;
-    ctx.imageSmoothingEnabled = false;
-    ctx.translate(x, y);
-    ctx.rotate(spin);
-    ctx.drawImage(img, -img.width / 2, -img.height / 2);
-    ctx.restore();
-  }
-
   draw(ctx) {
     if (this.sneaking) return this.drawSneak(ctx);
     if (this.burrowing) return this.drawBurrow(ctx);
@@ -610,7 +562,7 @@ export class Fighter {
     const tint = frozen ? '#a8e0ff' : this.protectT > 0 ? '#88f8f8' : st === 'brn' ? '#f86030' : st === 'par' ? '#f8e048' : st === 'psn' || st === 'tox' ? '#b048f8' : null;
     const tintAmt = frozen ? 0.6 : this.protectT > 0 ? 0.35 : tint ? 0.15 + 0.15 * pulse : 0;
     // Ash-Greninja: a huge Water Shuriken spins on its back.
-    if (this.ash === true && !this.ko) this.drawAshShuriken(ctx, Math.round(this.x - Math.cos(this.facing) * 3), Math.round(sy - 13), alpha);
+    if (this.ash === true && !this.ko) drawShuriken(ctx, this.x - Math.cos(this.facing) * 3, sy - 13, 15, this.game.time * 2.2, 0.95 * alpha); // smooth art (js/hdfx.js)
     // The Mega Evolution symbol floats above it for a moment after it Mega Evolves.
     if (this.megaMark != null && this.game.time - this.megaMark < 1.6 && !this.ko) {
       const k = this.game.time - this.megaMark;

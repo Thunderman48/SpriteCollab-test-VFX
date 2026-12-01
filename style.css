@@ -144,6 +144,8 @@ body.touch .kb-only { display: none; }
   aspect-ratio: 16 / 9;
 }
 #arena { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+/* High-resolution effects layer (js/hdfx.js): smooth, glowing effects drawn at the screen's real resolution. */
+#fxhd { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 
 #hud { position: absolute; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: flex-start; padding: calc(2 * var(--u)); pointer-events: none; z-index: 3; }
 .hud-side { display: flex; gap: calc(2 * var(--u)); }

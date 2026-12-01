@@ -298,6 +298,7 @@ export class Projectile {
 
   draw(ctx) {
     if (this.chainFrom && !this.chainFrom.ko) drawChain(ctx, this.chainFrom, this, this.pd.chainColor);
+    if (this.hdShot) return; // drawn on the high-resolution layer (js/hdfx.js)
     if (this.pd.stack) return this.drawStack(ctx);
     if (this.itemImg?.complete && this.itemImg.naturalWidth) {
       // Fling: the held item itself spins through the air.

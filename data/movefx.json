@@ -10940,14 +10940,9 @@
         "spin": 14,
         "tint": "#58b0f8"
       },
-      "hit": {
-        "fx": "Bubble_Pop_Blue.None",
-        "fps": 20,
-        "scale": 1.2
-      },
       "extra": {
-        "desc": "Priority: 2-5 water shuriken in a row.",
-        "descKo": "선제공격: 물의 수리검을 2~5번 연속으로 던진다."
+        "desc": "Priority: 2-5 spinning shuriken of water in a row. Ash-Greninja: 20 power, always 3, and twice as big.",
+        "descKo": "선제공격: 회전하는 물의 수리검을 2~5번 연속으로 던진다. 지우개굴닌자: 위력 20, 항상 3번, 크기 2배."
       },
       "cinema": {
         "backdrop": {
@@ -10955,21 +10950,7 @@
           "time": 1.0,
           "fade": 0.2
         },
-        "seq": [
-          {
-            "t": 0.0,
-            "at": "ringSelf",
-            "fx": {
-              "fx": "Swift_Star.None",
-              "fps": 20,
-              "scale": 1.2,
-              "tint": "#58b0f8"
-            },
-            "n": 4,
-            "r": 30,
-            "every": 0.05
-          }
-        ]
+        "seq": []
       }
     },
     "scaleshot": {

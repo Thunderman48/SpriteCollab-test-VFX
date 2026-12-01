@@ -13,6 +13,7 @@ import { clearHazards, hazardCount, placeHazard } from './patterns.js';
 import { FX, Effect, FloatText, BannerFont } from './vfx.js';
 import { Input } from './input.js';
 import { UI } from './ui.js';
+import { initHD, updateHD, renderHD, clearHD } from './hdfx.js';
 import { setMegas, isBattleForme, formesFor, megaOf, megaEvolve } from './mega.js';
 import { setItems } from './items.js';
 import { Bot } from './bot.js';
@@ -33,6 +34,7 @@ class Game {
     canvas.width = W * RES;
     canvas.height = H * RES;
     this.ctx = canvas.getContext('2d');
+    initHD(document.getElementById('fxhd')); // smooth high-resolution effects on top of the pixel arena
     this.bounds = { x0: 18, x1: W - 18, y0: 74, y1: H - 14 };
     this.objects = [];
     this.timers = [];
@@ -515,6 +517,7 @@ class Game {
     this.pace = setPace(setup.pace); // Normal / Dogfight: HP, heal and HP-effect scales for this battle
     this.lastSetup = JSON.parse(JSON.stringify(setup));
     this.objects = [];
+    clearHD();
     this.timers = [];
     this.updaters = [];
     this.tints = [];
@@ -580,6 +583,7 @@ class Game {
   }
 
   leaveBattle() {
+    clearHD();
     this.gravity = null;
     this.healWish = {};
     this.weather = null;
@@ -718,6 +722,7 @@ class Game {
 
     this.updaters = this.updaters.filter((u) => !u.fn(dt));
     for (const o of this.objects) o.update(dt);
+    updateHD(dt);
     this.objects = this.objects.filter((o) => !o.dead);
     this.shakeT -= dt;
     for (const t of this.tints) t.t += dt;
@@ -732,9 +737,14 @@ class Game {
     ctx.setTransform(RES, 0, 0, RES, 0, 0);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(this.arena, 0, 0);
+    let sx = 0;
+    let sy = 0;
     if (this.shakeT > 0) {
-      ctx.translate(Math.round((Math.random() - 0.5) * this.shakeAmt), Math.round((Math.random() - 0.5) * this.shakeAmt));
+      sx = Math.round((Math.random() - 0.5) * this.shakeAmt);
+      sy = Math.round((Math.random() - 0.5) * this.shakeAmt);
+      ctx.translate(sx, sy);
     }
+    this.renderShake = [sx, sy];
     const layer = (name) => {
       for (const o of this.objects) if ((o.layer || 'over') === name) o.draw(ctx);
     };
@@ -773,6 +783,7 @@ class Game {
       ctx.restore();
     }
     layer('text');
+    renderHD(...(this.renderShake || [0, 0]));
     if (this.bannerState && this.bannerFont) {
       const b = this.bannerState;
       const pop = Math.min(1, b.t / 0.08);
