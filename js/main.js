@@ -894,6 +894,7 @@ async function boot() {
     Object.assign(DB, { pokedex, moves, typechart, natures: Object.fromEntries(natures.map((n) => [n.id, n])), abilities });
     Object.assign(MOVEFX, movefx);
     setMegas(megas); // Mega Stones / orbs join the items; Mega formes leave the Pokémon list
+    FXE.halveStatEffects(DB.moves); // attacking skills' stat changes: half as likely / half as big
 
     const particles = new Set();
     const beams = new Set();

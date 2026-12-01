@@ -21,7 +21,7 @@ const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const TYPE_ORDER = ['???', 'Bug', 'Dark', 'Dragon', 'Electric', 'Fairy', 'Fighting', 'Fire', 'Flying', 'Ghost', 'Grass', 'Ground', 'Ice', 'Normal', 'Poison', 'Psychic', 'Rock', 'Steel', 'Water'];
 const TABS = ['Stats', 'Skills', 'Equipment', 'Personality'];
 const OVERLAYS = ['settings', 'credits', 'info', 'editor', 'pause', 'result'];
-export const VERSION = 'v3.20';
+export const VERSION = 'v3.21';
 
 const KEYS = {
   up: ['ArrowUp', 'KeyW'],

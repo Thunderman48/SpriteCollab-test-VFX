@@ -1589,8 +1589,8 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
     if (m.id === 'secretpower' && def.alive && chance(30 * sg)) {
       const tr = terrainNow(game);
       if (tr === 'grassy') inflict(game, def, 'slp', att);
-      else if (tr === 'misty') boost(game, def, { spa: -1 }, att);
-      else if (tr === 'psychic') boost(game, def, { spe: -1 }, att);
+      else if (tr === 'misty' && chance(50)) boost(game, def, { spa: -1 }, att); // stat drops: half as likely
+      else if (tr === 'psychic' && chance(50)) boost(game, def, { spe: -1 }, att);
     }
     if (m.id === 'eeriespell' && def.alive && def.lastMove && def.cd[def.lastMove] !== undefined) {
       def.cd[def.lastMove] = Math.max(def.cd[def.lastMove], 0) + 3;
@@ -1598,7 +1598,7 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
     }
     if (m.id === 'ceaselessedge' && first) for (let i = 0; i < 2; i++) game.placeHazard?.(att, 'spikes', def.x + (Math.random() - 0.5) * 60, def.y + (Math.random() - 0.5) * 36);
     if (m.id === 'triplearrows' && first && def.alive) {
-      if (chance(50 * sg)) boost(game, def, { def: -1 }, att);
+      if (chance(25 * sg)) boost(game, def, { def: -1 }, att); // 50% → 25% (stat changes halved)
       if (chance(30 * sg)) flinch(game, def, att);
     }
     if (def.shellPop) {
@@ -1607,7 +1607,7 @@ export function afterHit(game, att, def, cast, dmg, { angle = 0, crit = false } 
     }
     if (OHKO.includes(m.id) && def.ko) say(game, 'ohko');
     if (m.id === 'alluringvoice' && def.alive && Object.values(def.boosts).some((b) => b.n > 0)) confuse(game, def);
-    if (m.id === 'orderup' && att.alive && allies(game, att).some((o) => o.commanding === att)) boost(game, att, { atk: 1 }, att);
+    if (m.id === 'orderup' && att.alive && allies(game, att).some((o) => o.commanding === att)) boost(game, att, halfBoost({ atk: 1 }), att);
     if (m.id === 'psychicnoise' && def.alive) {
       def.healBlockT = 4;
       say(game, 'healBlocked', { who: game.who(def) });
@@ -2064,11 +2064,78 @@ export function flushAfterAttack(game, cast, delay = 0) {
   }, null);
 }
 
+/**
+ * Real-time balance: an attacking skill's stat changes are half as likely, or half as big.
+ * - A chance is halved (Psychic: 10% Sp. Def −1 → 5%; Diamond Storm: 50% → 25%).
+ * - A sure change is halved (Draco Meteor −2 → −1); an odd stage left over becomes a 50% roll per stat
+ *   (Snarl / Close Combat / Power-Up Punch: −1 / +1 → 50% chance). Status ("change") skills keep theirs.
+ * Applied once to the move data at load, so the editor's descriptions show the same numbers.
+ */
+export function halveStatEffects(moves) {
+  const split = (b) => {
+    const sure = {};
+    const half = {};
+    for (const [k, v] of Object.entries(b)) {
+      const n = Math.trunc(v / 2);
+      if (n) sure[k] = n;
+      if (v % 2) half[k] = Math.sign(v);
+    }
+    return { sure, half };
+  };
+  const empty = (o) => !Object.keys(o).length;
+  for (const m of Object.values(moves)) {
+    if (m.category === 'Status' || m.statsHalved) continue;
+    m.statsHalved = true;
+    const out = [];
+    for (const s of m.secondary || []) {
+      if (!s.boosts && !s.selfBoosts) {
+        out.push(s);
+        continue;
+      }
+      if (s.chance < 100) {
+        out.push({ ...s, chance: s.chance / 2 });
+        continue;
+      }
+      for (const key of ['boosts', 'selfBoosts']) {
+        if (!s[key]) continue;
+        const { sure, half } = split(s[key]);
+        if (!empty(sure)) out.push({ chance: 100, [key]: sure });
+        for (const [k, v] of Object.entries(half)) out.push({ chance: 50, [key]: { [k]: v } });
+      }
+    }
+    if (m.secondary) m.secondary = out;
+    if (m.selfBoosts) {
+      if (m.selfChance) m.selfChance /= 2;
+      else {
+        const { sure, half } = split(m.selfBoosts);
+        if (empty(sure)) delete m.selfBoosts;
+        else m.selfBoosts = sure;
+        if (!empty(half)) m.selfHalf = half; // each stat rolled at 50% (Serene Grace / Sheer Force don't touch it)
+      }
+    }
+  }
+}
+
+/** Hand-coded stat changes of attacking skills (Skull Bash, Meteor Beam, Fell Stinger...): half as big, odd stage = 50%. */
+export function halfBoost(b) {
+  const out = {};
+  for (const [k, v] of Object.entries(b)) {
+    const n = Math.trunc(v / 2) + (v % 2 && Math.random() < 0.5 ? Math.sign(v) : 0);
+    if (n) out[k] = n;
+  }
+  return out;
+}
+
 /** Once per cast, when the move is used: self stat changes (Close Combat, Draco Meteor...), Outrage lock. */
 export function onMoveUsed(game, c, id) {
   const m = DB.moves[id];
   // Diamond Storm: its self boost only happens half the time.
   if (m.selfBoosts && (!m.selfChance || chance(m.selfChance * (ab(c, 'serenegrace') ? 2 : 1)))) afterAttack(game, c, () => c.alive && boost(game, c, m.selfBoosts, c));
+  if (m.selfHalf) {
+    // Halved sure changes: each odd stage is a 50% roll (Close Combat's Def −1 and Sp. Def −1 separately).
+    const rolled = Object.fromEntries(Object.entries(m.selfHalf).filter(() => Math.random() < 0.5));
+    if (Object.keys(rolled).length) afterAttack(game, c, () => c.alive && boost(game, c, rolled, c));
+  }
   if (id === 'glaiverush') c.glaiveT = 2;
   c.lastMove = id;
   c.lastMoveAt = game.fightTime || 0;
@@ -2133,7 +2200,7 @@ export function onMoveUsed(game, c, id) {
     c.presentPower = r < 0.4 ? 40 : r < 0.7 ? 80 : r < 0.8 ? 120 : 0; // 0 = it heals the target
   }
   if (id === 'rage') c.rageT = 3;
-  if (id === 'skullbash') boost(game, c, { def: 1 }, c);
+  if (id === 'skullbash') boost(game, c, halfBoost({ def: 1 }), c);
   if (id === 'trumpcard') c.trumpN = (c.trumpN || 0) + 1;
   if (id === 'magnitude') {
     // Magnitude: rolls its strength when it goes off.
@@ -2179,9 +2246,9 @@ export function onMoveUsed(game, c, id) {
   if (id === 'memento') game.after(0.6, () => c.alive && (c.hp = 0, c.faint()), null);
   if (id === 'steelbeam' && !ab(c, 'magicguard')) game.recoil(c, Math.ceil((c.maxHp / 2) * HP_FX), 'steelbeam', false);
   if (id === 'round') game.lastRound = { team: c.team, by: c, at: game.fightTime || 0 };
-  if (id === 'electroshot' || id === 'meteorbeam') boost(game, c, { spa: 1 }, c);
+  if (id === 'electroshot' || id === 'meteorbeam') boost(game, c, halfBoost({ spa: 1 }), c);
   const xs = MOVEFX.moves[id]?.extra;
-  if (xs?.afterBoost) game.after(0.6, () => c.alive && boost(game, c, xs.afterBoost, c), null);
+  if (xs?.afterBoost) game.after(0.6, () => c.alive && boost(game, c, halfBoost(xs.afterBoost), c), null); // Scale Shot
   // Relic Song: Meloetta switches between Aria and Pirouette Forme.
   if (id === 'relicsong' && c.data.key === 'meloetta') {
     afterAttack(game, c, () => {
@@ -2730,7 +2797,7 @@ export function onKnockOut(game, killer, move = null, victim = null) {
     ability(game, killer);
     boost(game, killer, { atk: 1 }, killer);
   }
-  if (move?.id === 'fellstinger') boost(game, killer, { atk: 3 }, killer);
+  if (move?.id === 'fellstinger') boost(game, killer, halfBoost({ atk: 3 }), killer); // +3 → +1, 50% +2
   if (ab(killer, 'grimneigh')) {
     ability(game, killer);
     boost(game, killer, { spa: 1 }, killer);

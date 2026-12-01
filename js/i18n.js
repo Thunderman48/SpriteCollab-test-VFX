@@ -79,7 +79,7 @@ const STR = {
     e_confusion: 'confusion', e_flinch: 'flinch (interrupts a wind-up)', e_foe: "foe's {stats}", e_self: 'own {stats}',
     e_drain: 'Heals {n}% of the damage dealt', e_recoil: 'Recoil: {n}% of the damage dealt', e_crit: 'High critical-hit ratio',
     e_priority: 'Priority: winds up faster', e_recharge: 'Must rest 1.2 s afterwards', e_locked: 'Keeps raging for 2 more uses, then confused',
-    e_heal: 'Restores {n}% HP', e_weather: 'Weather for 20 s: {w}', e_buff: 'Timed buff (20 s): {stats}', e_inflict: 'Inflicts {what}',
+    e_heal: 'Restores {n}% HP', e_weather: 'Weather for 20 s: {w}', e_buff: 'Raises (until it switches out): {stats}', e_inflict: 'Inflicts {what}',
     e_switch: 'Switches out after hitting (Trio)', e_none: 'No extra effect.',
     rain_d: 'Water ×1.5, Fire ×0.5', sun_d: 'Fire ×1.5, Water ×0.5', sand_d: '0.5% HP/s to non Rock/Ground/Steel; Rock Sp. Def ×1.5',
     // credits
@@ -161,7 +161,7 @@ const STR = {
     e_confusion: '혼란', e_flinch: '풀죽음 (준비 중인 공격을 끊는다)', e_foe: '상대 {stats}', e_self: '자신의 {stats}',
     e_drain: '준 데미지의 {n}%만큼 회복', e_recoil: '반동: 준 데미지의 {n}%', e_crit: '급소에 맞기 쉽다',
     e_priority: '선제공격: 빠르게 발동', e_recharge: '사용 후 1.2초 동안 쉬어야 한다', e_locked: '2번 더 연속으로 쓴 뒤 혼란에 빠진다',
-    e_heal: 'HP를 {n}% 회복', e_weather: '20초 동안 날씨: {w}', e_buff: '20초 버프: {stats}', e_inflict: '상대를 {what} 상태로 만든다',
+    e_heal: 'HP를 {n}% 회복', e_weather: '20초 동안 날씨: {w}', e_buff: '능력 상승 (교체할 때까지): {stats}', e_inflict: '상대를 {what} 상태로 만든다',
     e_switch: '공격 후 교체된다 (트리오)', e_none: '추가 효과 없음.',
     rain_d: '물 ×1.5, 불꽃 ×0.5', sun_d: '불꽃 ×1.5, 물 ×0.5', sand_d: '바위·땅·강철 외 매초 HP 0.5%, 바위 특방 ×1.5',
     cr_sprites: '스프라이트 & 초상화', cr_spritesText: 'PMDCollab/SpriteCollab (CC BY-NC 4.0) — CHUNSOFT와 PMDCollab 아티스트들. 모든 아티스트는 CREDITS.md에 있습니다.',

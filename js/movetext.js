@@ -29,8 +29,13 @@ export function moveEffectText(m) {
     if (m.target !== 'self' && m.status) parts.push(t('e_inflict', { what: t('e_' + m.status) }));
     if (m.target !== 'self' && m.volatile === 'confusion') parts.push(t('e_inflict', { what: t('e_confusion') }));
   }
-  for (const s of m.secondary || []) parts.push(t('e_chance', { n: s.chance, what: what(s) }));
-  if (m.selfBoosts) parts.push(t('e_self', { stats: stats(m.selfBoosts), n: '' }).trim());
+  for (const s of m.secondary || []) if (what(s)) parts.push(t('e_chance', { n: s.chance, what: what(s) }));
+  if (m.selfBoosts) {
+    const self = t('e_self', { stats: stats(m.selfBoosts), n: '' }).trim();
+    parts.push(m.selfChance ? t('e_chance', { n: m.selfChance, what: self }) : self);
+  }
+  // Halved sure self changes: each stat is a 50% roll (Close Combat, Superpower...).
+  for (const [k, v] of Object.entries(m.selfHalf || {})) parts.push(t('e_chance', { n: 50, what: t('e_self', { stats: stats({ [k]: v }), n: '' }).trim() }));
   if (m.drain) parts.push(t('e_drain', { n: Math.round(m.drain * HEAL_MUL * 100) }));
   if (m.recoil) parts.push(t('e_recoil', { n: Math.round(m.recoil * 100) }));
   if (m.critRatio > 1) parts.push(t('e_crit'));

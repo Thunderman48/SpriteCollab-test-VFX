@@ -3613,8 +3613,8 @@
         "scale": 1.3
       },
       "extra": {
-        "desc": "Slices past with steel wings. 10% Defense +1.",
-        "descKo": "강철 날개로 스쳐 벤다. 10% 방어 +1."
+        "desc": "Slices past with steel wings.",
+        "descKo": "강철 날개로 스쳐 벤다."
       }
     },
     "headsmash": {
@@ -4686,8 +4686,8 @@
       },
       "shake": 4,
       "extra": {
-        "desc": "Drumming roots strike the target. Speed −1.",
-        "descKo": "드럼 소리에 뿌리가 공격한다. 스피드 −1."
+        "desc": "Drumming roots strike the target.",
+        "descKo": "드럼 소리에 뿌리가 공격한다."
       },
       "cinema": {
         "backdrop": {
@@ -5258,8 +5258,8 @@
       },
       "shake": 3,
       "extra": {
-        "desc": "Dances in a circle around the target and strikes from the side. Speed +1.",
-        "descKo": "상대 주위를 춤추듯 돌다가 옆에서 공격한다. 스피드 +1."
+        "desc": "Dances in a circle around the target and strikes from the side.",
+        "descKo": "상대 주위를 춤추듯 돌다가 옆에서 공격한다."
       },
       "cinema": {
         "backdrop": {
@@ -5380,8 +5380,8 @@
       },
       "ghostTint": "#d0d0d0",
       "extra": {
-        "desc": "Spins through the target, hitting 3 times. Speed +1.",
-        "descKo": "회전하며 3번 공격한다. 스피드 +1."
+        "desc": "Spins through the target, hitting 3 times.",
+        "descKo": "회전하며 3번 공격한다."
       }
     },
     "flamecharge": {
@@ -5417,8 +5417,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "Zig-zags in wrapped in flames, leaving embers. Speed +1.",
-        "descKo": "불꽃을 두르고 지그재그로 파고든다. 지나간 자리에 불씨가 남는다. 스피드 +1."
+        "desc": "Zig-zags in wrapped in flames, leaving embers.",
+        "descKo": "불꽃을 두르고 지그재그로 파고든다. 지나간 자리에 불씨가 남는다."
       }
     },
     "acrobatics": {
@@ -5470,8 +5470,8 @@
         "scale": 1.3
       },
       "extra": {
-        "desc": "Cuts a path through the target. Speed +1.",
-        "descKo": "상대를 가르며 길을 연다. 스피드 +1."
+        "desc": "Cuts a path through the target.",
+        "descKo": "상대를 가르며 길을 연다."
       }
     },
     "sacredsword": {
@@ -5686,8 +5686,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "Sweeps the legs: the target trips and falls (0.5 s). Speed −1.",
-        "descKo": "다리를 걸어 넘어뜨린다 (0.5초). 스피드 −1."
+        "desc": "Sweeps the legs: the target trips and falls (0.5 s).",
+        "descKo": "다리를 걸어 넘어뜨린다 (0.5초)."
       },
       "hit2": {
         "fx": "Print_Foot.None",
@@ -6079,8 +6079,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "A wide, chilling wind in 3 directions. Speed −1.",
-        "descKo": "3방향으로 퍼지는 차가운 바람. 스피드 −1."
+        "desc": "A wide, chilling wind in 3 directions.",
+        "descKo": "3방향으로 퍼지는 차가운 바람."
       }
     },
     "hex": {
@@ -6274,8 +6274,8 @@
         "scale": 1.3
       },
       "extra": {
-        "desc": "A blazing song of fireballs. Sp. Atk +1 every time.",
-        "descKo": "불꽃 노래를 부른다. 쓸 때마다 특수공격 +1."
+        "desc": "A blazing song of fireballs.",
+        "descKo": "불꽃 노래를 부른다."
       },
       "cinema": {
         "backdrop": {
@@ -6730,8 +6730,8 @@
       },
       "shake": 6,
       "extra": {
-        "desc": "Stomps the ground around the user. Speed −1.",
-        "descKo": "주위 땅을 밟아 흔든다. 스피드 −1."
+        "desc": "Stomps the ground around the user.",
+        "descKo": "주위 땅을 밟아 흔든다."
       }
     },
     "makeitrain": {
@@ -6770,8 +6770,8 @@
       "damageFactor": 0.5,
       "shake": 4,
       "extra": {
-        "desc": "A shower of gold coins over a wide area. Sp. Atk −1.",
-        "descKo": "넓은 범위에 금화를 쏟아붓는다. 특수공격 −1."
+        "desc": "A shower of gold coins over a wide area.",
+        "descKo": "넓은 범위에 금화를 쏟아붓는다."
       },
       "cinema": {
         "backdrop": {
@@ -7855,8 +7855,8 @@
       },
       "shake": 4,
       "extra": {
-        "desc": "A flash that rolls outwards as a ring: dodge through it! 40% Sp. Def −2.",
-        "descKo": "고리 모양의 섬광이 바깥으로 퍼진다: 회피로 빠져나가자! 40% 특수방어 −2."
+        "desc": "A flash that rolls outwards as a ring: dodge through it!",
+        "descKo": "고리 모양의 섬광이 바깥으로 퍼진다: 회피로 빠져나가자!"
       },
       "cinema": {
         "backdrop": {
@@ -7939,8 +7939,8 @@
       "tint": "rgba(255,190,240,0.2)",
       "shake": 4,
       "extra": {
-        "desc": "A storm of diamonds whirls outwards as a ring. 50%: its Defense +2.",
-        "descKo": "다이아몬드 폭풍이 고리 모양으로 퍼진다. 50%로 자신의 방어 +2."
+        "desc": "A storm of diamonds whirls outwards as a ring.",
+        "descKo": "다이아몬드 폭풍이 고리 모양으로 퍼진다."
       },
       "cinema": {
         "backdrop": {
@@ -8010,8 +8010,8 @@
       "tint": "rgba(200,235,255,0.25)",
       "shake": 4,
       "extra": {
-        "desc": "Rows of ice burst up one after another in a wide cone in front. Speed −1.",
-        "descKo": "앞쪽 넓은 부채꼴에 얼음이 줄지어 솟아오른다. 스피드 −1."
+        "desc": "Rows of ice burst up one after another in a wide cone in front.",
+        "descKo": "앞쪽 넓은 부채꼴에 얼음이 줄지어 솟아오른다."
       },
       "hit2": {
         "fx": "Ice_Shard_Hit_Sparkle.None",
@@ -9044,8 +9044,8 @@
         "scale": 1.0
       },
       "extra": {
-        "desc": "A sharp sting. If it knocks the target out: Attack +3.",
-        "descKo": "날카롭게 찌른다. 상대를 쓰러뜨리면 공격 +3."
+        "desc": "A sharp sting. If it knocks the target out: Attack +1 (50%: +2).",
+        "descKo": "날카롭게 찌른다. 상대를 쓰러뜨리면 공격 +1 (50% 확률로 +2)."
       }
     },
     "tropkick": {
@@ -10344,8 +10344,8 @@
       },
       "shake": 3,
       "extra": {
-        "desc": "A freezing twister roams after the target, dragging foes in and hitting up to 3 times. 30% Speed −1.",
-        "descKo": "얼어붙은 회오리가 상대를 쫓아가며 끌어당겨 최대 3번 공격한다. 30% 스피드 −1."
+        "desc": "A freezing twister roams after the target, dragging foes in and hitting up to 3 times.",
+        "descKo": "얼어붙은 회오리가 상대를 쫓아가며 끌어당겨 최대 3번 공격한다."
       },
       "cinema": {
         "backdrop": {
@@ -10484,8 +10484,8 @@
       },
       "shake": 3,
       "extra": {
-        "desc": "A twister of love and hate roams after the target, dragging foes in and hitting up to 3 times. 30% Attack −1.",
-        "descKo": "사랑과 미움의 회오리가 상대를 쫓아가며 끌어당겨 최대 3번 공격한다. 30% 공격 −1."
+        "desc": "A twister of love and hate roams after the target, dragging foes in and hitting up to 3 times.",
+        "descKo": "사랑과 미움의 회오리가 상대를 쫓아가며 끌어당겨 최대 3번 공격한다."
       },
       "cinema": {
         "backdrop": {
@@ -10738,8 +10738,8 @@
         "scale": 1.0
       },
       "extra": {
-        "desc": "An electric net that widens as it flies, catching every foe it touches. Speed −1.",
-        "descKo": "날아가며 넓게 퍼지는 전기 그물. 닿는 모든 상대를 붙잡는다. 스피드 −1."
+        "desc": "An electric net that widens as it flies, catching every foe it touches.",
+        "descKo": "날아가며 넓게 퍼지는 전기 그물. 닿는 모든 상대를 붙잡는다."
       }
     },
     "anchorshot": {
@@ -11002,8 +11002,8 @@
           "spe": 1,
           "def": -1
         },
-        "desc": "Fires 2-5 scales in a row, then Speed +1 and Defense −1.",
-        "descKo": "비늘을 2~5번 연속으로 쏜 뒤 스피드 +1, 방어 −1."
+        "desc": "Fires 2-5 scales in a row, then 50% chance each of Speed +1 and Defense −1.",
+        "descKo": "비늘을 2~5번 연속으로 쏜 뒤 각각 50% 확률로 스피드 +1, 방어 −1."
       },
       "hit2": {
         "fx": "Dragon_Pulse_Particle_Purple.Dir2",
@@ -11253,8 +11253,8 @@
       },
       "shake": 6,
       "extra": {
-        "desc": "A huge beam of pink light. Sp. Atk −2.",
-        "descKo": "거대한 분홍빛 광선. 특수공격 −2."
+        "desc": "A huge beam of pink light.",
+        "descKo": "거대한 분홍빛 광선."
       },
       "cinema": {
         "backdrop": {
@@ -11453,8 +11453,8 @@
       "shake": 6,
       "extra": {
         "noChargeRain": true,
-        "desc": "Charges electricity (Sp. Atk +1), then fires a bolt. In rain it fires with no charge.",
-        "descKo": "전기를 모은 뒤 (특수공격 +1) 번개를 쏜다. 비가 오면 바로 쏜다."
+        "desc": "Charges electricity (50%: Sp. Atk +1), then fires a bolt. In rain it fires with no charge.",
+        "descKo": "전기를 모은 뒤 (50% 확률로 특수공격 +1) 번개를 쏜다. 비가 오면 바로 쏜다."
       },
       "cinema": {
         "backdrop": {
@@ -11686,8 +11686,8 @@
       },
       "shake": 2,
       "extra": {
-        "desc": "Spins in a dance while flames spiral outwards. 50%: Sp. Atk +1.",
-        "descKo": "춤추며 회전해 불꽃이 나선형으로 퍼진다. 50% 특수공격 +1."
+        "desc": "Spins in a dance while flames spiral outwards.",
+        "descKo": "춤추며 회전해 불꽃이 나선형으로 퍼진다."
       },
       "cinema": {
         "backdrop": {
@@ -12058,8 +12058,8 @@
       },
       "shake": 7,
       "extra": {
-        "desc": "Swings its heavy fist down with a shockwave of ice. Speed −1.",
-        "descKo": "무거운 주먹을 내려쳐 얼음 충격파를 일으킨다. 스피드 −1."
+        "desc": "Swings its heavy fist down with a shockwave of ice.",
+        "descKo": "무거운 주먹을 내려쳐 얼음 충격파를 일으킨다."
       }
     },
     "crushgrip": {
@@ -12477,8 +12477,8 @@
       },
       "ghostTint": "#a0a0b0",
       "extra": {
-        "desc": "Spins its wheels hard into the target, hitting 3 times. Speed −2.",
-        "descKo": "바퀴를 세게 돌려 3번 부딪친다. 스피드 −2."
+        "desc": "Spins its wheels hard into the target, hitting 3 times.",
+        "descKo": "바퀴를 세게 돌려 3번 부딪친다."
       },
       "cinema": {
         "seq": [
@@ -12576,8 +12576,8 @@
       "ghostTint": "#70f070",
       "shake": 8,
       "extra": {
-        "desc": "Soars to the sky and plunges down on the marked spot. Defense and Sp. Def −1.",
-        "descKo": "하늘 높이 날아올랐다가 표시된 곳으로 내리꽂힌다. 방어·특수방어 −1."
+        "desc": "Soars to the sky and plunges down on the marked spot.",
+        "descKo": "하늘 높이 날아올랐다가 표시된 곳으로 내리꽂힌다."
       },
       "hit2": {
         "fx": "Mega_Background_White.None",
@@ -13596,8 +13596,8 @@
       },
       "shake": 7,
       "extra": {
-        "desc": "A huge blast of fire. Sp. Atk −2.",
-        "descKo": "거대한 불꽃을 날린다. 특수공격 −2."
+        "desc": "A huge blast of fire.",
+        "descKo": "거대한 불꽃을 날린다."
       }
     },
     "present": {
@@ -13908,8 +13908,8 @@
       },
       "ghostTint": "#f8e060",
       "extra": {
-        "desc": "Rolls in on a wheel of energy. Speed +1. Hunger Switch: Electric, then Dark, every other use.",
-        "descKo": "에너지 바퀴를 굴려 돌진한다. 스피드 +1. 꼬르륵스위치: 쓸 때마다 전기 ↔ 악 타입."
+        "desc": "Rolls in on a wheel of energy. Hunger Switch: Electric, then Dark, every other use.",
+        "descKo": "에너지 바퀴를 굴려 돌진한다. 꼬르륵스위치: 쓸 때마다 전기 ↔ 악 타입."
       },
       "cinema": {
         "seq": [
@@ -14509,8 +14509,8 @@
         "scale": 1.0
       },
       "extra": {
-        "desc": "A punch that powers it up: Attack +1 every hit.",
-        "descKo": "때릴 때마다 강해지는 주먹: 공격 +1."
+        "desc": "A punch that powers it up.",
+        "descKo": "때릴 때마다 강해지는 주먹."
       }
     },
     "thief": {
@@ -14759,8 +14759,8 @@
       },
       "shake": 3,
       "extra": {
-        "desc": "Swoops through on wings of aura. Speed +1; high critical-hit ratio.",
-        "descKo": "오라의 날개로 스치며 공격한다. 스피드 +1, 급소에 맞기 쉽다."
+        "desc": "Swoops through on wings of aura. High critical-hit ratio.",
+        "descKo": "오라의 날개로 스치며 공격한다. 급소에 맞기 쉽다."
       },
       "hit2": {
         "fx": "Psycho_Shift_Hit.None",
@@ -14969,8 +14969,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "Skitters in from behind. Sp. Atk −1.",
-        "descKo": "뒤로 기어와 공격한다. 특수공격 −1."
+        "desc": "Skitters in from behind.",
+        "descKo": "뒤로 기어와 공격한다."
       }
     },
     "fling": {
@@ -15855,8 +15855,8 @@
         "scale": 1.3
       },
       "extra": {
-        "desc": "A stream of bubbles. 10% Speed −1.",
-        "descKo": "거품을 연속으로 쏜다. 10% 스피드 −1."
+        "desc": "A stream of bubbles.",
+        "descKo": "거품을 연속으로 쏜다."
       }
     },
     "mudshot": {
@@ -15884,8 +15884,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "A ball of mud: Speed −1.",
-        "descKo": "진흙 덩어리: 스피드 −1."
+        "desc": "A ball of mud.",
+        "descKo": "진흙 덩어리를 던진다."
       }
     },
     "magicalleaf": {
@@ -16763,8 +16763,8 @@
         "tintAmt": 0.7
       },
       "extra": {
-        "desc": "Charges behind a psychic shield. Defense +1.",
-        "descKo": "염력의 방패를 두르고 돌진한다. 방어 +1."
+        "desc": "Charges behind a psychic shield.",
+        "descKo": "염력의 방패를 두르고 돌진한다."
       },
       "hit2": {
         "fx": "Psycho_Shift_Hit.None",
@@ -16812,8 +16812,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "A long burning whip that hits everything in an arc. Defense −1.",
-        "descKo": "불타는 채찍으로 넓게 후려친다. 방어 −1."
+        "desc": "A long burning whip that hits everything in an arc.",
+        "descKo": "불타는 채찍으로 넓게 후려친다."
       }
     },
     "direclaw": {
@@ -17008,8 +17008,8 @@
         "scale": 1.6
       },
       "extra": {
-        "desc": "A tart apple of acid. Sp. Def −1.",
-        "descKo": "신맛 나는 사과 산. 특수방어 −1."
+        "desc": "A tart apple of acid.",
+        "descKo": "신맛 나는 사과 산."
       },
       "cinema": {
         "seq": [
@@ -17055,8 +17055,8 @@
       },
       "shake": 6,
       "extra": {
-        "desc": "Drops a giant apple from above. Defense −1; ×1.5 under Gravity.",
-        "descKo": "위에서 거대한 사과를 떨어뜨린다. 방어 −1. 중력 상태에서 1.5배."
+        "desc": "Drops a giant apple from above. ×1.5 under Gravity.",
+        "descKo": "위에서 거대한 사과를 떨어뜨린다. 중력 상태에서 1.5배."
       },
       "cinema": {
         "backdrop": {
@@ -17628,8 +17628,8 @@
       },
       "shake": 2,
       "extra": {
-        "desc": "Sound: a fierce snarl all around. Sp. Atk −1.",
-        "descKo": "소리 기술: 사납게 으르렁거린다. 특수공격 −1."
+        "desc": "Sound: a fierce snarl all around.",
+        "descKo": "소리 기술: 사납게 으르렁거린다."
       }
     },
     "paraboliccharge": {
@@ -17770,8 +17770,8 @@
         "scale": 1.8
       },
       "extra": {
-        "desc": "Sprays acid that melts the target's Sp. Def −2.",
-        "descKo": "산을 뿌려 상대의 특수방어 −2."
+        "desc": "Sprays acid.",
+        "descKo": "산을 뿌린다."
       }
     },
     "venoshock": {
@@ -18491,8 +18491,8 @@
         "tintAmt": 0.7
       },
       "extra": {
-        "desc": "Charges in. With a commanding Tatsugiri inside, Attack +1.",
-        "descKo": "돌진한다. 안에 사령탑 싸리용이 있으면 공격 +1."
+        "desc": "Charges in. With a commanding Tatsugiri inside, 50%: Attack +1.",
+        "descKo": "돌진한다. 안에 사령탑 싸리용이 있으면 50% 확률로 공격 +1."
       },
       "hit2": {
         "fx": "Dragon_Pulse_Particle_Red.Dir2",
@@ -18774,8 +18774,8 @@
       "tint": "rgba(230,230,255,0.2)",
       "shake": 2,
       "extra": {
-        "desc": "A wind of silver scales. 10%: all its stats +1.",
-        "descKo": "은빛 비늘의 바람. 10% 확률로 자신의 모든 능력 +1."
+        "desc": "A wind of silver scales.",
+        "descKo": "은빛 비늘의 바람."
       }
     },
     "ominouswind": {
@@ -18801,8 +18801,8 @@
       "tint": "rgba(120,60,160,0.25)",
       "shake": 2,
       "extra": {
-        "desc": "An eerie wind. 10%: all its stats +1.",
-        "descKo": "괴상한 바람. 10% 확률로 자신의 모든 능력 +1."
+        "desc": "An eerie wind.",
+        "descKo": "괴상한 바람."
       }
     },
     "gust": {
@@ -19016,8 +19016,8 @@
       "tint": "rgba(255,220,180,0.2)",
       "shake": 7,
       "extra": {
-        "desc": "Gathers cosmic power (Sp. Atk +1), then fires a huge beam.",
-        "descKo": "우주의 힘을 모은 뒤 (특수공격 +1) 거대한 빔을 쏜다."
+        "desc": "Gathers cosmic power (50%: Sp. Atk +1), then fires a huge beam.",
+        "descKo": "우주의 힘을 모은 뒤 (50% 확률로 특수공격 +1) 거대한 빔을 쏜다."
       }
     },
     "dragonbreath": {
@@ -19136,8 +19136,8 @@
       "tint": "rgba(255,200,240,0.15)",
       "shake": 3,
       "extra": {
-        "desc": "A rainbow beam. 10%: the target's Attack −1.",
-        "descKo": "무지개빛 빔. 10% 확률로 상대의 공격 −1."
+        "desc": "A rainbow beam.",
+        "descKo": "무지개빛 빔."
       }
     },
     "frostbreath": {
@@ -19233,8 +19233,8 @@
       },
       "shake": 3,
       "extra": {
-        "desc": "Pounces on the target: Speed −1.",
-        "descKo": "덤벼들어 상대의 스피드 −1."
+        "desc": "Pounces on the target.",
+        "descKo": "덤벼든다."
       }
     },
     "powertrip": {
@@ -20919,8 +20919,8 @@
         "scale": 1.4
       },
       "extra": {
-        "desc": "An electric beam. 70%: its Sp. Atk +1.",
-        "descKo": "전기 빔. 70% 확률로 자신의 특수공격 +1."
+        "desc": "An electric beam.",
+        "descKo": "전기 빔."
       },
       "hit2": {
         "fx": "Charge_Beam_Particle.None",
@@ -21798,8 +21798,8 @@
       },
       "shake": 2,
       "extra": {
-        "desc": "Struggles in a cone: Sp. Atk −1.",
-        "descKo": "부채꼴로 저항한다: 특수공격 −1."
+        "desc": "Struggles in a cone.",
+        "descKo": "부채꼴로 저항한다."
       }
     },
     "armthrust": {
@@ -22257,8 +22257,8 @@
       },
       "style": "basic",
       "extra": {
-        "desc": "A rock-breaking punch. 50%: the target's Defense −1.",
-        "descKo": "바위 깨기 펀치. 50% 확률로 상대의 방어 −1."
+        "desc": "A rock-breaking punch.",
+        "descKo": "바위 깨기 펀치."
       }
     },
     "quash": {
@@ -22411,8 +22411,8 @@
       },
       "shake": 5,
       "extra": {
-        "desc": "Rocks drop around the target: Speed −1.",
-        "descKo": "바위가 상대를 둘러싸며 떨어진다: 스피드 −1."
+        "desc": "Rocks drop around the target.",
+        "descKo": "바위가 상대를 둘러싸며 떨어진다."
       }
     },
     "brickbreak": {
@@ -22563,8 +22563,8 @@
         "scale": 1.5
       },
       "extra": {
-        "desc": "Ice-cold water: Attack −1.",
-        "descKo": "차가운 물을 끼얹어 공격 −1."
+        "desc": "Ice-cold water.",
+        "descKo": "차가운 물을 끼얹는다."
       }
     },
     "defensecurl": {
@@ -22758,8 +22758,8 @@
       },
       "shake": 4,
       "extra": {
-        "desc": "A wide tail swipe: Attack −1.",
-        "descKo": "꼬리로 넓게 휩쓸어 공격 −1."
+        "desc": "A wide tail swipe.",
+        "descKo": "꼬리로 넓게 휩쓴다."
       }
     },
     "sweetscent": {
@@ -23045,8 +23045,8 @@
       "reach": 44,
       "arc": 1.1,
       "extra": {
-        "desc": "Crushing claws. 50%: Defense −1.",
-        "descKo": "단단한 손톱. 50% 확률로 방어 −1."
+        "desc": "Crushing claws.",
+        "descKo": "단단한 손톱."
       }
     },
     "poisontail": {
@@ -23359,8 +23359,8 @@
       "shake": 7,
       "extra": {
         "breakProtect": true,
-        "desc": "Countless arms from a portal: goes through and breaks Protect. Defense −1.",
-        "descKo": "고리에서 수많은 팔이 나와 방어를 뚫고 깨뜨린다. 자신의 방어 −1."
+        "desc": "Countless arms from a portal: goes through and breaks Protect.",
+        "descKo": "고리에서 수많은 팔이 나와 방어를 뚫고 깨뜨린다."
       },
       "cinema": {
         "backdrop": {
@@ -24071,8 +24071,8 @@
         "scale": 1.3
       },
       "extra": {
-        "desc": "30% added effect that depends on the terrain: paralysis (none / Electric), sleep (Grassy), Sp. Atk −1 (Misty), Speed −1 (Psychic).",
-        "descKo": "30% 추가 효과가 필드에 따라 다르다: 마비(없음/일렉트릭), 잠듦(그래스), 특수공격 −1(미스트), 스피드 −1(사이코)."
+        "desc": "Added effect that depends on the terrain: paralysis (none / Electric) or sleep (Grassy) at 30%, Sp. Atk −1 (Misty) or Speed −1 (Psychic) at 15%.",
+        "descKo": "필드에 따라 다른 추가 효과: 마비(없음/일렉트릭)·잠듦(그래스) 30%, 특수공격 −1(미스트)·스피드 −1(사이코) 15%."
       },
       "hit2": {
         "fx": "Seven_Treasures.None",
@@ -24286,8 +24286,8 @@
         "scale": 1.5
       },
       "extra": {
-        "desc": "Tucks its head in (Defense +1) during a long wind-up, then rams.",
-        "descKo": "긴 준비 동안 머리를 숙여 방어 +1, 그리고 돌진한다."
+        "desc": "Tucks its head in (50%: Defense +1) during a long wind-up, then rams.",
+        "descKo": "긴 준비 동안 머리를 숙이고 (50% 확률로 방어 +1) 돌진한다."
       },
       "hit2": {
         "fx": "Iron_Head.None",
@@ -25593,8 +25593,8 @@
         "scale": 1.6
       },
       "extra": {
-        "desc": "Acid. 10%: Sp. Def −1.",
-        "descKo": "산성액. 10% 확률로 특수방어 −1."
+        "desc": "Acid.",
+        "descKo": "산성액."
       }
     },
     "sludge": {
@@ -25701,8 +25701,8 @@
       },
       "shake": 6,
       "extra": {
-        "desc": "Clubs with a bone wrapped in spirit fire. 20%: Defense −1.",
-        "descKo": "혼이 깃든 뼈로 내리친다. 20% 확률로 방어 −1."
+        "desc": "Clubs with a bone wrapped in spirit fire.",
+        "descKo": "혼이 깃든 뼈로 내리친다."
       },
       "cinema": {
         "backdrop": {
@@ -25960,8 +25960,8 @@
         "tintAmt": 0.7
       },
       "extra": {
-        "desc": "A lightning-fast kick: Defense −1.",
-        "descKo": "번개처럼 빠른 킥: 방어 −1."
+        "desc": "A lightning-fast kick.",
+        "descKo": "번개처럼 빠른 킥."
       },
       "hit2": {
         "fx": "Spark.None",
@@ -26187,8 +26187,8 @@
         "scale": 1.6
       },
       "extra": {
-        "desc": "A chilling resentment: Attack −1.",
-        "descKo": "오싹한 원한: 공격 −1."
+        "desc": "A chilling resentment.",
+        "descKo": "오싹한 원한."
       },
       "hit2": {
         "fx": "Smoke_White.None",
@@ -26281,8 +26281,8 @@
         "tintAmt": 0.7
       },
       "extra": {
-        "desc": "Three arrows. High critical-hit ratio; 50%: Defense −1; 30% flinch.",
-        "descKo": "화살 세 발. 급소에 맞기 쉽고, 50% 방어 −1, 30% 풀죽음."
+        "desc": "Three arrows. High critical-hit ratio; 25%: Defense −1; 30% flinch.",
+        "descKo": "화살 세 발. 급소에 맞기 쉽고, 25% 방어 −1, 30% 풀죽음."
       },
       "hit2": {
         "fx": "Print_Foot.None",
