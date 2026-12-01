@@ -1412,7 +1412,7 @@
     "pp": 20,
     "priority": 0,
     "target": "self",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Attack by 2.",
     "boosts": {
       "atk": 2
@@ -1432,7 +1432,7 @@
     "pp": 20,
     "priority": 0,
     "target": "self",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Attack and Speed by 1.",
     "boosts": {
       "atk": 1,
@@ -1453,7 +1453,7 @@
     "pp": 20,
     "priority": 0,
     "target": "self",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Sp. Atk by 2.",
     "boosts": {
       "spa": 2
@@ -1470,7 +1470,7 @@
     "pp": 20,
     "priority": 0,
     "target": "self",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Sp. Atk and Sp. Def by 1.",
     "boosts": {
       "spa": 1,
@@ -1488,7 +1488,7 @@
     "pp": 20,
     "priority": 0,
     "target": "self",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Attack and Defense by 1.",
     "boosts": {
       "atk": 1,
@@ -1506,7 +1506,7 @@
     "pp": 15,
     "priority": 0,
     "target": "self",
-    "cooldown": 10,
+    "cooldown": 20,
     "shortDesc": "Raises the user's Defense by 2.",
     "boosts": {
       "def": 2
@@ -1523,7 +1523,7 @@
     "pp": 30,
     "priority": 0,
     "target": "self",
-    "cooldown": 5,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Speed by 2.",
     "boosts": {
       "spe": 2
@@ -1540,7 +1540,7 @@
     "pp": 15,
     "priority": 0,
     "target": "self",
-    "cooldown": 10,
+    "cooldown": 20,
     "shortDesc": "Lowers Def, SpD by 1; raises Atk, SpA, Spe by 2.",
     "boosts": {
       "def": -1,
@@ -1561,7 +1561,7 @@
     "pp": 30,
     "priority": 0,
     "target": "self",
-    "cooldown": 5,
+    "cooldown": 15,
     "shortDesc": "Raises the user's critical hit ratio by 2.",
     "volatile": "focusenergy"
   },
@@ -2153,7 +2153,7 @@
     "pp": 20,
     "priority": 0,
     "target": "self",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Sp. Atk, Sp. Def, Speed by 1.",
     "boosts": {
       "spa": 1,
@@ -3820,7 +3820,7 @@
     "pp": 10,
     "priority": 0,
     "target": "self",
-    "cooldown": 15,
+    "cooldown": 30,
     "shortDesc": "User loses 50% max HP. Maximizes Attack."
   },
   "geomancy": {
@@ -3834,7 +3834,7 @@
     "pp": 10,
     "priority": 0,
     "target": "self",
-    "cooldown": 15,
+    "cooldown": 30,
     "shortDesc": "Charges, then raises SpA, SpD, Spe by 2 turn 2.",
     "boosts": {
       "spa": 2,
@@ -5045,7 +5045,7 @@
     "pp": 10,
     "priority": 0,
     "target": "self",
-    "cooldown": 15,
+    "cooldown": 30,
     "shortDesc": "User +1 Atk, Spe. Clears all substitutes/hazards."
   },
   "shiftgear": {
@@ -5059,7 +5059,7 @@
     "pp": 10,
     "priority": 0,
     "target": "self",
-    "cooldown": 15,
+    "cooldown": 30,
     "shortDesc": "Raises the user's Speed by 2 and Attack by 1.",
     "boosts": {
       "spe": 2,
@@ -6062,7 +6062,7 @@
     "pp": 10,
     "priority": 0,
     "target": "normal",
-    "cooldown": 15,
+    "cooldown": 30,
     "shortDesc": "Curses if Ghost, else -1 Spe, +1 Atk, +1 Def.",
     "volatile": "curse"
   },
@@ -6740,7 +6740,7 @@
     "pp": 20,
     "priority": 0,
     "target": "self",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Sp. Atk by 3.",
     "boosts": {
       "spa": 3
@@ -6757,7 +6757,7 @@
     "pp": 20,
     "priority": 0,
     "target": "self",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Speed by 2.",
     "boosts": {
       "spe": 2
@@ -6774,7 +6774,7 @@
     "pp": 20,
     "priority": 0,
     "target": "self",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises user's Attack, Defense, accuracy by 1.",
     "boosts": {
       "atk": 1,
@@ -6793,7 +6793,7 @@
     "pp": 20,
     "priority": 0,
     "target": "self",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises user's Attack and Sp. Atk by 1; 2 in Sun.",
     "boosts": {
       "atk": 1,
@@ -6811,7 +6811,7 @@
     "pp": 30,
     "priority": 0,
     "target": "self",
-    "cooldown": 5,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Attack and Sp. Atk by 1.",
     "boosts": {
       "atk": 1,
@@ -6829,7 +6829,7 @@
     "pp": 10,
     "priority": 0,
     "target": "self",
-    "cooldown": 15,
+    "cooldown": 30,
     "shortDesc": "Raises the user's Attack, Defense, Speed by 1.",
     "boosts": {
       "atk": 1,
@@ -6851,7 +6851,7 @@
     "pp": 10,
     "priority": 0,
     "target": "self",
-    "cooldown": 15,
+    "cooldown": 30,
     "shortDesc": "Raises the user's Defense by 3.",
     "boosts": {
       "def": 3
@@ -6868,7 +6868,7 @@
     "pp": 20,
     "priority": 0,
     "target": "self",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Sp. Def by 2.",
     "boosts": {
       "spd": 2
@@ -6885,7 +6885,7 @@
     "pp": 10,
     "priority": 0,
     "target": "adjacentAlly",
-    "cooldown": 15,
+    "cooldown": 30,
     "shortDesc": "Raises an ally's Attack and Defense by 1.",
     "boosts": {
       "atk": 1,
@@ -7520,7 +7520,7 @@
     "pp": 20,
     "priority": 0,
     "target": "self",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises user's Defense, Sp. Def by 1. Max 3 uses.",
     "volatile": "stockpile"
   },
@@ -8080,7 +8080,7 @@
     "pp": 20,
     "priority": 0,
     "target": "self",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Defense and Sp. Def by 1.",
     "boosts": {
       "def": 1,
@@ -8098,7 +8098,7 @@
     "pp": 10,
     "priority": 0,
     "target": "self",
-    "cooldown": 15,
+    "cooldown": 30,
     "shortDesc": "Raises the user's Defense and Sp. Def by 1.",
     "boosts": {
       "def": 1,
@@ -8131,7 +8131,7 @@
     "pp": 10,
     "priority": 0,
     "target": "self",
-    "cooldown": 15,
+    "cooldown": 30,
     "shortDesc": "+2 Attack, Sp. Atk, Speed for 1/2 user's max HP.",
     "boosts": {
       "atk": 2,
@@ -8150,7 +8150,7 @@
     "pp": 10,
     "priority": 0,
     "target": "self",
-    "cooldown": 15,
+    "cooldown": 30,
     "shortDesc": "Must hold Berry to use. User eats Berry, Def +2."
   },
   "decorate": {
@@ -8164,7 +8164,7 @@
     "pp": 15,
     "priority": 0,
     "target": "normal",
-    "cooldown": 10,
+    "cooldown": 20,
     "shortDesc": "Raises the target's Attack and Sp. Atk by 2.",
     "boosts": {
       "atk": 2,
@@ -8577,7 +8577,7 @@
     "pp": 20,
     "priority": 0,
     "target": "self",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "+1 SpD, user's next Electric move 2× power.",
     "boosts": {
       "spd": 1
@@ -8595,7 +8595,7 @@
     "pp": 15,
     "priority": 0,
     "target": "self",
-    "cooldown": 10,
+    "cooldown": 20,
     "shortDesc": "Raises the user's Speed by 2; user loses 100 kg.",
     "boosts": {
       "spe": 2
@@ -9323,7 +9323,7 @@
     "pp": 40,
     "priority": 0,
     "target": "allies",
-    "cooldown": 3.75,
+    "cooldown": 15,
     "shortDesc": "Raises the user's and ally's Attack by 1.",
     "boosts": {
       "atk": 1
@@ -9416,7 +9416,7 @@
     "pp": 20,
     "priority": 0,
     "target": "allySide",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises Atk, Sp. Atk of allies with Plus/Minus by 1."
   },
   "aurorabeam": {
@@ -9606,7 +9606,7 @@
     "pp": 15,
     "priority": 0,
     "target": "adjacentAlly",
-    "cooldown": 10,
+    "cooldown": 20,
     "shortDesc": "Ally: Crit ratio +1, or +2 if ally is Dragon type.",
     "volatile": "dragoncheer"
   },
@@ -9879,7 +9879,7 @@
     "pp": 40,
     "priority": 0,
     "target": "self",
-    "cooldown": 3.75,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Defense by 1.",
     "boosts": {
       "def": 1
@@ -10114,7 +10114,7 @@
     "pp": 20,
     "priority": 0,
     "target": "self",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Defense by 2.",
     "boosts": {
       "def": 2
@@ -10148,7 +10148,7 @@
     "pp": 15,
     "priority": 0,
     "target": "self",
-    "cooldown": 10,
+    "cooldown": 20,
     "shortDesc": "Raises the user's Attack and accuracy by 1.",
     "boosts": {
       "atk": 1,
@@ -10831,7 +10831,7 @@
     "pp": 15,
     "priority": 0,
     "target": "self",
-    "cooldown": 10,
+    "cooldown": 20,
     "shortDesc": "Raises the user's evasiveness by 1.",
     "boosts": {
       "evasion": 1
@@ -10848,7 +10848,7 @@
     "pp": 10,
     "priority": 0,
     "target": "self",
-    "cooldown": 15,
+    "cooldown": 30,
     "shortDesc": "Raises the user's evasiveness by 2.",
     "boosts": {
       "evasion": 2
@@ -11606,7 +11606,7 @@
     "pp": 40,
     "priority": 0,
     "target": "self",
-    "cooldown": 3.75,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Defense by 1.",
     "boosts": {
       "def": 1
@@ -11803,7 +11803,7 @@
     "pp": 30,
     "priority": 0,
     "target": "adjacentAllyOrSelf",
-    "cooldown": 5,
+    "cooldown": 15,
     "shortDesc": "Raises a random stat of the user or an ally by 2."
   },
   "simplebeam": {
@@ -12037,7 +12037,7 @@
     "pp": 15,
     "priority": 0,
     "target": "self",
-    "cooldown": 10,
+    "cooldown": 20,
     "shortDesc": "Cures user's status, raises Sp. Atk, Sp. Def by 1."
   },
   "magneticflux": {
@@ -12051,7 +12051,7 @@
     "pp": 20,
     "priority": 0,
     "target": "allySide",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises Def, Sp. Def of allies with Plus/Minus by 1."
   },
   "flyingpress": {
@@ -12630,7 +12630,7 @@
     "pp": 20,
     "priority": 0,
     "target": "self",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Defense by 2.",
     "boosts": {
       "def": 2
@@ -13042,7 +13042,7 @@
     "pp": 30,
     "priority": 0,
     "target": "self",
-    "cooldown": 5,
+    "cooldown": 15,
     "shortDesc": "Raises the user's Defense by 1.",
     "boosts": {
       "def": 1
@@ -13091,7 +13091,7 @@
     "pp": 20,
     "priority": 0,
     "target": "adjacentAlly",
-    "cooldown": 7.5,
+    "cooldown": 15,
     "shortDesc": "Raises an ally's Sp. Def by 1.",
     "boosts": {
       "spd": 1
@@ -13415,7 +13415,7 @@
     "pp": 10,
     "priority": 0,
     "target": "self",
-    "cooldown": 15,
+    "cooldown": 30,
     "shortDesc": "Raises the user's Defense by 2.",
     "boosts": {
       "def": 2

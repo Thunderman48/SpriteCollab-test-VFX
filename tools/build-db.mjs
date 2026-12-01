@@ -70,6 +70,13 @@ function effectsOf(m) {
   return e;
 }
 
+// Rank-up skills (status moves that raise stats) recharge twice as slowly, 15-30 s: in real time they fire
+// between attacks for free, so without this a set-up (Nasty Plot, Swords Dance...) could be kept up forever.
+const RANK_UP_EXTRA = new Set(['bellydrum', 'stockpile', 'curse', 'acupressure', 'focusenergy', 'magneticflux', 'gearup', 'decorate', 'tidyup', 'dragoncheer', 'takeheart', 'stuffcheeks']);
+const RANK_UP_TARGETS = ['self', 'adjacentAllyOrSelf', 'allySide', 'allies', 'adjacentAlly'];
+const isRankUp = (mv) => mv.category === 'Status' && (RANK_UP_EXTRA.has(mv.id) || (RANK_UP_TARGETS.includes(mv.target) && Object.values(mv.boosts || {}).some((v) => v > 0)));
+const rankUpCooldown = (cd) => Math.min(30, Math.max(15, Math.round(cd * 2 * 100) / 100));
+
 // Every move with a VFX definition is in the game; each Pokémon can pick the ones it learns.
 const moves = {};
 for (const id of Object.keys(movefx.moves)) {
@@ -91,6 +98,7 @@ for (const id of Object.keys(movefx.moves)) {
     shortDesc: m.shortDesc || m.desc || '',
     ...effectsOf(m),
   };
+  if (isRankUp(moves[id])) moves[id].cooldown = rankUpCooldown(moves[id].cooldown);
 }
 
 const pokedex = {};
