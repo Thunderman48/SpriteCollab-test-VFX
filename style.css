@@ -196,57 +196,28 @@ body.touch #log { bottom: auto; top: calc(62 * var(--u)); height: calc(16 * var(
 /* ---------- Touch controls ---------- */
 .touch-zone { position: fixed; inset: 0; display: none; touch-action: none; z-index: 2; }
 body.touch[data-screen='fight'] .touch-zone { display: block; }
-/* Fixed joystick in each player's corner, with round Dodge / Switch / Mega buttons in an arc around it.
-   --s scales the whole cluster (smaller when the screen is split into four). */
-.joy { position: fixed; --s: 1; width: calc(120px * var(--s)); height: calc(120px * var(--s)); border-radius: 50%; border: 3px solid var(--p1); box-shadow: 0 0 0 2px #000, inset 0 0 0 2px #000; background: radial-gradient(circle, rgba(16, 16, 24, 0.25) 0 35%, rgba(16, 16, 24, 0.55) 70%); pointer-events: none; z-index: 4; display: none; place-items: center; opacity: 0.55; transition: opacity 0.1s; }
+/* Touch controls: a big fixed joystick in each player's outer corner; the Dodge button (big) with Switch and Mega
+   fanned around it on the other side. Positions and sizes are set by Input.layout() (js/input.js); --s scales icons. */
+.joy { position: fixed; --s: 1; border-radius: 50%; border: 3px solid var(--p1); box-shadow: 0 0 0 2px #000, inset 0 0 0 2px #000; background: radial-gradient(circle, rgba(16, 16, 24, 0.25) 0 35%, rgba(16, 16, 24, 0.55) 70%); pointer-events: none; z-index: 4; display: none; place-items: center; opacity: 0.55; transition: opacity 0.1s; }
 body.touch[data-screen='fight'] .joy[data-pos]:not([data-pos='']) { display: grid; }
 .joy.active { opacity: 1; }
-.joy .knob { width: calc(48px * var(--s)); height: calc(48px * var(--s)); border-radius: 50%; background: rgba(248, 248, 248, 0.85); border: 3px solid #000; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.25); }
+.joy .knob { width: 40%; height: 40%; border-radius: 50%; background: rgba(248, 248, 248, 0.85); border: 3px solid #000; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.25); }
 .joy-p2 { border-color: var(--p2); }
 .joy-p3 { border-color: var(--green); }
 .joy-p4 { border-color: #f8e860; }
 .joy.t0 { border-color: var(--p1); }
 .joy.t1 { border-color: var(--p2); }
-.touch-btn { display: none; position: fixed; --s: 1; --b: 56px; width: calc(var(--b) * var(--s)); height: calc(var(--b) * var(--s)); z-index: 4; touch-action: none; border-radius: 50%; border: 3px solid var(--p1); box-shadow: 0 0 0 2px #000, inset 0 0 0 2px #000, inset 0 -6px 0 rgba(0, 0, 0, 0.35); background: rgba(16, 16, 24, 0.72); flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0; opacity: 0.9; font-size: 11px; line-height: 11px; text-align: center; }
-.touch-btn.dodge-btn { --b: 84px; }
+.touch-btn { display: none; position: fixed; --s: 1; z-index: 4; touch-action: none; border-radius: 50%; border: 3px solid var(--p1); box-shadow: 0 0 0 2px #000, inset 0 0 0 2px #000, inset 0 -6px 0 rgba(0, 0, 0, 0.35); background: rgba(16, 16, 24, 0.72); flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0; opacity: 0.9; font-size: 11px; line-height: 11px; text-align: center; }
 .touch-btn.t1 { border-color: var(--p2); }
 .touch-btn.mega-btn { border-color: #f8a0f8; animation: mega-glow 1s ease-in-out infinite alternate; }
 @keyframes mega-glow { to { box-shadow: 0 0 0 2px #000, inset 0 0 0 2px #000, 0 0 12px 3px rgba(248, 160, 248, 0.8); } }
 body.touch[data-screen='fight'] .touch-btn:not([hidden]) { display: flex; }
 .tb-ico { width: calc(28px * var(--s)); height: calc(28px * var(--s)); image-rendering: pixelated; }
 .dodge-btn .tb-ico { width: calc(40px * var(--s)); height: calc(40px * var(--s)); }
-.dodge-btn .tb-label { font-size: 12px; }
 .tb-label { font-size: 11px; line-height: 11px; }
+.dodge-btn .tb-label { font-size: 12px; }
 .touch-btn.pressed { transform: scale(0.9); filter: brightness(1.5); }
-/* Cluster geometry (scale 1): joystick 120 px, centre 60 px in from the corner; Switch and Mega 104 px out
-   from that centre at 20° and 65°. Dodge is big and on its own, away from the joystick, for the other thumb. */
-.joy, .touch-btn { --edge: max(14px, env(safe-area-inset-bottom)); --side: max(18px, env(safe-area-inset-left), env(safe-area-inset-right)); }
-.joy[data-pos='l'], .joy[data-pos='bl'], .joy[data-pos='tl'] { left: var(--side); }
-.joy[data-pos='r'], .joy[data-pos='br'], .joy[data-pos='tr'] { right: var(--side); }
-.joy[data-pos='l'], .joy[data-pos='r'], .joy[data-pos='bl'], .joy[data-pos='br'] { bottom: var(--edge); }
-.touch-btn { --cx: calc(var(--side) + 60px * var(--s)); --cy: calc(var(--edge) + 60px * var(--s)); --dx: 0px; --dy: 0px; }
-.swap-btn { --dx: calc(98px * var(--s)); --dy: calc(36px * var(--s)); }
-.mega-btn { --dx: calc(44px * var(--s)); --dy: calc(94px * var(--s)); }
-.touch-btn[data-pos='l'], .touch-btn[data-pos='bl'], .touch-btn[data-pos='tl'] { left: calc(var(--cx) + var(--dx) - var(--b) * var(--s) / 2); }
-.touch-btn[data-pos='r'], .touch-btn[data-pos='br'], .touch-btn[data-pos='tr'] { right: calc(var(--cx) + var(--dx) - var(--b) * var(--s) / 2); }
-.touch-btn[data-pos] { bottom: calc(var(--cy) + var(--dy) - var(--b) * var(--s) / 2); }
-/* Four players: smaller clusters so each fits its quarter. The bottom players' buttons fan upwards;
-   the top players' cluster hangs just under the HUD (--hud-bottom, measured by the HUD) and fans downwards. */
-body[data-touch-layout='quad'] .joy, body[data-touch-layout='quad'] .touch-btn { --s: 0.66; }
-body[data-touch-layout='quad'] .swap-btn { --dx: calc(100px * var(--s)); --dy: calc(24px * var(--s)); }
-body[data-touch-layout='quad'] .mega-btn { --dx: calc(46px * var(--s)); --dy: calc(90px * var(--s)); }
-.joy[data-pos='tl'], .joy[data-pos='tr'] { bottom: auto; top: calc(var(--hud-bottom, 72px) + 4px); }
-.touch-btn[data-pos='tl'], .touch-btn[data-pos='tr'] { bottom: auto; top: calc(var(--hud-bottom, 72px) + 4px + 60px * var(--s) + var(--dy) - var(--b) * var(--s) / 2); }
-/* Dodge: one player → bottom-right corner (right thumb); two → the inner edge of your half; four → the inner
-   edge of your quarter, level with your joystick. */
-body .dodge-btn.touch-btn[data-pos] { bottom: calc(var(--edge) + 22px); }
-body[data-touch-layout='single'] .dodge-btn.touch-btn[data-pos='l'] { left: auto; right: calc(var(--side) + 28px); }
-body .dodge-btn.touch-btn[data-pos='l'] { left: calc(50% - var(--b) * var(--s) - 40px); }
-body .dodge-btn.touch-btn[data-pos='r'] { right: calc(50% - var(--b) * var(--s) - 40px); }
-body .dodge-btn.touch-btn[data-pos='bl'], body .dodge-btn.touch-btn[data-pos='tl'] { left: calc(50% - var(--b) * var(--s) - 26px); }
-body .dodge-btn.touch-btn[data-pos='br'], body .dodge-btn.touch-btn[data-pos='tr'] { right: calc(50% - var(--b) * var(--s) - 26px); }
-body .dodge-btn.touch-btn[data-pos='bl'], body .dodge-btn.touch-btn[data-pos='br'] { bottom: calc(var(--edge) + 60px * var(--s) - var(--b) * var(--s) / 2); }
-body .dodge-btn.touch-btn[data-pos='tl'], body .dodge-btn.touch-btn[data-pos='tr'] { bottom: auto; top: calc(var(--hud-bottom, 72px) + 4px + 60px * var(--s) - var(--b) * var(--s) / 2); }
+.safe-probe { position: fixed; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 body.touch[data-touch-layout='quad'][data-screen='fight'] #stage::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed rgba(255, 255, 255, 0.25); pointer-events: none; }
 #rotate-hint { display: none; position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 6; pointer-events: none; white-space: nowrap; }
 @media (orientation: portrait) { body.touch[data-screen='fight'] #rotate-hint { display: block; } }

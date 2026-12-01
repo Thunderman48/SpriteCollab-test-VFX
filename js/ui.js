@@ -21,7 +21,7 @@ const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const TYPE_ORDER = ['???', 'Bug', 'Dark', 'Dragon', 'Electric', 'Fairy', 'Fighting', 'Fire', 'Flying', 'Ghost', 'Grass', 'Ground', 'Ice', 'Normal', 'Poison', 'Psychic', 'Rock', 'Steel', 'Water'];
 const TABS = ['Stats', 'Skills', 'Equipment', 'Personality'];
 const OVERLAYS = ['settings', 'credits', 'info', 'editor', 'pause', 'result'];
-export const VERSION = 'v3.23';
+export const VERSION = 'v3.24';
 
 const KEYS = {
   up: ['ArrowUp', 'KeyW'],
@@ -994,7 +994,7 @@ export class UI {
     const g = this.game;
     const hud = $('#hud');
     // Top players' touch controls hang just under the HUD (4-player touch layout).
-    requestAnimationFrame(() => document.body.style.setProperty('--hud-bottom', `${Math.round(hud.getBoundingClientRect().bottom)}px`));
+    requestAnimationFrame(() => g.input?.layout?.()); // top players' touch controls hang just under the HUD
     const compact = g.parties.length > 2;
     const panel = (p) => {
       const f = p.members[p.active];

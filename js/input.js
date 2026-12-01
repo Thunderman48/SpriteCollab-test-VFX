@@ -76,6 +76,10 @@ export class Input {
     };
     this.btns = [0, 1, 2, 3].map((i) => ({ dodge: mkBtn(i, 'dodge'), swap: mkBtn(i, 'swap'), mega: mkBtn(i, 'mega') }));
     this.megaReady = [false, false, false, false];
+    this.safe = document.createElement('div');
+    this.safe.className = 'safe-probe';
+    root.appendChild(this.safe);
+    addEventListener('resize', () => this.layout());
 
     const lastTap = [0, 0, 0, 0];
     this.zone.addEventListener('pointerdown', (e) => {
@@ -91,8 +95,7 @@ export class Input {
       lastTap[i] = now;
       // The joystick stays where it is: touching anywhere in your area steers from its centre.
       const r = this.joyEls[i].getBoundingClientRect();
-      const k = r.width / 120;
-      p.touch = { id: e.pointerId, ox: r.left + r.width / 2, oy: r.top + r.height / 2, rad: JOY_RADIUS * (k || 1) };
+      p.touch = { id: e.pointerId, ox: r.left + r.width / 2, oy: r.top + r.height / 2, rad: r.width * 0.38 || JOY_RADIUS };
       this.zone.setPointerCapture?.(e.pointerId);
       this.steer(i, e.clientX, e.clientY);
       e.preventDefault();
@@ -171,6 +174,61 @@ export class Input {
         el.classList.toggle('t1', teams[i] === 1);
         if (kind === 'swap') el.firstChild.src = `assets/ui/icon-switch-${teams[i] === 1 ? 'pink' : 'blue'}.png`;
       }
+    });
+    this.layout();
+  }
+
+  /**
+   * Place the touch controls. Each human gets an area (whole screen / half / quarter). The joystick (150 px) sits
+   * in the area's outer corner; the Dodge button (84 px) on the other side — the screen's bottom-right corner
+   * with one player, the inner edge of the area otherwise — with Switch and Mega (56 px) fanned around it,
+   * towards the middle of the area. Top players' controls hang just under the HUD and fan downwards.
+   */
+  layout() {
+    const slots = this.humans || [];
+    if (!slots.length) return;
+    const quad = slots.length > 2;
+    const s = quad ? 0.7 : 1;
+    const J = 150 * s;
+    const D = 84 * s;
+    const B = 56 * s;
+    const cs = getComputedStyle(this.safe);
+    const inset = (k) => parseFloat(cs[k]) || 0;
+    const L = Math.max(16, inset('paddingLeft'));
+    const R = Math.max(16, inset('paddingRight'));
+    const Bm = Math.max(12, inset('paddingBottom'));
+    const vw = innerWidth;
+    const vh = innerHeight;
+    const hud = document.getElementById('hud');
+    const hudBottom = hud ? hud.getBoundingClientRect().bottom : 70;
+    const place = (el, cx, cy, size) => {
+      Object.assign(el.style, { left: `${Math.round(cx - size / 2)}px`, top: `${Math.round(cy - size / 2)}px`, width: `${Math.round(size)}px`, height: `${Math.round(size)}px` });
+      el.style.setProperty('--s', String(s));
+    };
+    slots.forEach((i, k) => {
+      const left = quad ? k % 2 === 0 : k === 0; // which side of the screen this player's area is on
+      const top = quad && k >= 2;
+      const x0 = left ? 0 : vw / 2;
+      const x1 = slots.length === 1 ? vw : left ? vw / 2 : vw;
+      // joystick: outer corner
+      const jx = left ? L + J / 2 : vw - R - J / 2;
+      const jy = top ? hudBottom + 6 + J / 2 : (quad && !top ? vh : vh) - Bm - J / 2;
+      place(this.joyEls[i], jx, jy, J);
+      // Dodge: far side of the area
+      const solo = slots.length === 1;
+      const dx = solo ? vw - R - 24 - D / 2 : left ? x1 - 34 * s - D / 2 : x0 + 34 * s + D / 2;
+      const dy = top ? jy + (J - D) * 0.3 : solo ? vh - Bm - 14 - D / 2 : jy + (J - D) * 0.3;
+      const b = this.btns[i];
+      place(b.dodge, dx, dy, D);
+      // Switch and Mega: around Dodge, towards the middle of the area and away from the screen edge
+      const hs = dx > (x0 + x1) / 2 ? -1 : 1;
+      const vs = top ? 1 : -1;
+      const d = D / 2 + B / 2 + 10 * s;
+      const at = (deg) => [dx + hs * d * Math.cos((deg * Math.PI) / 180), dy + vs * d * Math.sin((deg * Math.PI) / 180)];
+      const [sx, sy] = at(18);
+      const [mx, my] = at(78);
+      place(b.swap, sx, sy, B);
+      place(b.mega, mx, my, B);
     });
   }
 
