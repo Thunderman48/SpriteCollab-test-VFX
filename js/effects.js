@@ -8,7 +8,7 @@ import { Effect, FloatText } from './vfx.js';
 import { t } from './i18n.js';
 import { checkPrimal } from './mega.js';
 
-export const BUFF_TIME = 20; // seconds a stat change lasts (recasting stacks + refreshes)
+export const BUFF_TIME = Infinity; // stat changes last until the Pokémon leaves the field (as in the games)
 export const STATUS_TIME = { brn: 8, psn: 8, tox: 8, par: 8, slp: 2.5, frz: 1.5 };
 const IMMUNE_AFTER = 3; // no new status for a moment after one ends (no stun-locks)
 const CONFUSE_TIME = 4;
@@ -348,7 +348,7 @@ export function weatherTint(game) {
 
 export function tickFighter(game, f, dt) {
   // Stat stage timers
-  for (const k of Object.keys(f.boosts)) if ((f.boosts[k].t -= dt) <= 0) delete f.boosts[k];
+  // Stat changes have no timer: they stay until the Pokémon switches out (or Haze / Clear Smog...).
   f.statusImmune = Math.max(0, f.statusImmune - dt);
   f.chillT = Math.max(0, f.chillT - dt);
   f.roostT = Math.max(0, f.roostT - dt);
