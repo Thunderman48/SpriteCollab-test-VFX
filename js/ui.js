@@ -21,7 +21,7 @@ const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const TYPE_ORDER = ['???', 'Bug', 'Dark', 'Dragon', 'Electric', 'Fairy', 'Fighting', 'Fire', 'Flying', 'Ghost', 'Grass', 'Ground', 'Ice', 'Normal', 'Poison', 'Psychic', 'Rock', 'Steel', 'Water'];
 const TABS = ['Stats', 'Skills', 'Equipment', 'Personality'];
 const OVERLAYS = ['settings', 'credits', 'info', 'editor', 'pause', 'result'];
-export const VERSION = 'v3.21';
+export const VERSION = 'v3.22';
 
 const KEYS = {
   up: ['ArrowUp', 'KeyW'],
@@ -526,7 +526,7 @@ export class UI {
 
   // Stats: nature colours + Stat Points (66 total, 32 max per stat; 1 SP = +1 at Lv50).
   renderStatsTab(panel, m) {
-    const base = effectiveBase(this.setup.rule, m.species); // Balanced scales non-legendaries to 600
+    const base = effectiveBase(this.setup.rule, m.species); // Balanced scales every Pokémon to 600
     const d = DB.pokedex[m.species];
     const st = statsFor(base, m);
     const nat = DB.natures[m.nature];

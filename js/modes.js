@@ -66,7 +66,7 @@ export const partyFor = (setup, slot) => setup.players[slot].party.slice(0, MODE
 export const RULE_ORDER = ['standard', 'balanced', 'legend', 'random', 'mirror'];
 export const RULES = {
   standard: { id: 'standard', limitLegend: true },
-  balanced: { id: 'balanced', limitLegend: true, bst: 600 }, // non-legendaries scaled to a 600 base stat total
+  balanced: { id: 'balanced', limitLegend: true, bst: 600 }, // every Pokémon (legendaries and Mega / Primal formes too) scaled to a 600 base stat total
   legend: { id: 'legend', limitLegend: false, onlyLegend: true },
   random: { id: 'random', limitLegend: true, randomTeams: true },
   mirror: { id: 'mirror', limitLegend: true, mirror: true }, // the Pink team copies the Blue team
@@ -82,7 +82,7 @@ const pick = (list) => list[Math.floor(Math.random() * list.length)];
 export function effectiveBase(rule, species) {
   const d = DB.pokedex[species];
   const r = RULES[rule] || RULES.standard;
-  if (!r.bst || d.legendary) return { ...d.baseStats };
+  if (!r.bst) return { ...d.baseStats };
   const k = r.bst / d.bst;
   const out = {};
   for (const [s, v] of Object.entries(d.baseStats)) out[s] = Math.round(v * k);

@@ -5,7 +5,7 @@
 // Mega and Primal formes are no longer picked as separate Pokémon. Data: data/megas.json.
 
 import { DB, statsFor } from './combat.js';
-import { RULES } from './modes.js';
+import { effectiveBase } from './modes.js';
 import { ITEMS, setItems } from './items.js';
 import { SpriteAnimator } from './sprite.js';
 import { Effect, FloatText } from './vfx.js';
@@ -89,16 +89,12 @@ export function formesFor(m) {
 /** Swap the fighter to the new forme: species data, art, types, ability and stats (HP stays). */
 function changeForme(game, f, e) {
   const d = DB.pokedex[e.mega];
-  const baseD = DB.pokedex[e.base];
   f.data = d;
   f.art = game.arts[e.mega];
   f.sprite = new SpriteAnimator(f.art);
   f.radius = d.hurtRadius;
-  // Balanced rule: the forme gets the same scaling as its base Pokémon (so Megas keep their +100).
-  const rule = RULES[game.rule] || RULES.standard;
-  const k = rule.bst && !baseD.legendary ? rule.bst / baseD.bst : 1;
-  const base = Object.fromEntries(Object.entries(d.baseStats).map(([s, v]) => [s, Math.round(v * k)]));
-  const ns = statsFor(base, f.member);
+  // Balanced rule: the forme is scaled to 600 like every other Pokémon (only its spread, type and ability change).
+  const ns = statsFor(effectiveBase(game.rule || 'standard', e.mega), f.member);
   for (const s of ['atk', 'def', 'spa', 'spd', 'spe']) f.stats[s] += ns[s] - f.rawStats[s]; // keep item modifiers
   f.rawStats = { ...ns, hp: f.rawStats.hp };
   f.ability = d.abilities[0];
@@ -163,10 +159,7 @@ export function checkPrimal(game, f) {
   f.art = game.arts[e.mega];
   f.sprite = new SpriteAnimator(f.art);
   f.radius = d.hurtRadius;
-  const baseD = DB.pokedex[e.base];
-  const rule = RULES[game.rule] || RULES.standard;
-  const k = rule.bst && !baseD.legendary ? rule.bst / baseD.bst : 1;
-  const ns = statsFor(Object.fromEntries(Object.entries(d.baseStats).map(([s, v]) => [s, Math.round(v * k)])), f.member);
+  const ns = statsFor(effectiveBase(game.rule || 'standard', e.mega), f.member);
   for (const s of ['atk', 'def', 'spa', 'spd', 'spe']) f.stats[s] += ns[s] - f.rawStats[s];
   f.rawStats = { ...ns, hp: f.rawStats.hp };
   f.ability = d.abilities[0];

@@ -112,7 +112,7 @@ Picked under **Rules** in the Mode dropdown, on top of any game mode:
 | Rule | Effect |
 |---|---|
 | **Standard** | Normal stats. |
-| **Balanced** | Every non-legendary's base stats are scaled to a **600** total (same proportions; e.g. Pikachu 320 → 600). Legendaries keep 680. |
+| **Balanced** | **Every** Pokémon's base stats are scaled to a **600** total, legendaries included (same proportions; e.g. Pikachu 320 → 600, Rayquaza 680 → 600). Mega Evolution and Primal Reversion are scaled to 600 too, so they change the stat spread, type and ability but not the total. Still one legendary per team. |
 | **All Legendary** | Only legendary / mythical Pokémon can be picked. |
 | **Random Battle** | Every battle (and rematch) each player gets random Pokémon with random builds (nature, ability, Stat Points, skills) and held items. |
 | **Mirror Match** | The Pink team copies the Blue team, builds included (P2 = P1's party, P4 = P3's). |
